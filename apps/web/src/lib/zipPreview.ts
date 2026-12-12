@@ -53,14 +53,16 @@ async function readZipEntries(buffer: ArrayBuffer): Promise<Map<string, string>>
     if (lh + 30 > bytes.length || view.getUint32(lh, true) !== 0x04034b50) continue;
     const fnLen = view.getUint16(lh + 26, true);
     const exLen = view.getUint16(lh + 28, true);
+    const localMethod = view.getUint16(lh + 8, true);
+    const method = entry.compressionMethod === 0 && localMethod !== 0 ? localMethod : entry.compressionMethod;
     const dataStart = lh + 30 + fnLen + exLen;
     const dataEnd = Math.min(bytes.length, dataStart + entry.compressedSize);
     const slice = bytes.subarray(dataStart, dataEnd);
 
     try {
-      if (entry.compressionMethod === 0) {
+      if (method === 0) {
         files.set(entry.name, decoder.decode(slice));
-      } else if (entry.compressionMethod === 8 && typeof DecompressionStream !== "undefined") {
+      } else if (method === 8 && typeof DecompressionStream !== "undefined") {
         const ds = new DecompressionStream("deflate-raw");
         const writer = ds.writable.getWriter();
         void writer.write(slice);
@@ -182,12 +184,23 @@ export async function parseXlsxPreview(
   });
 }
 
+function queryXmlElements(doc: Document, prefixedTag: string, localName: string): Element[] {
+  const prefixed = doc.getElementsByTagName(prefixedTag);
+  if (prefixed.length > 0) return Array.from(prefixed);
+  const byNs = doc.getElementsByTagNameNS("*", localName);
+  if (byNs.length > 0) return Array.from(byNs);
+  return Array.from(doc.getElementsByTagName(localName));
+}
+
 export async function parseDocxPreview(buffer: ArrayBuffer): Promise<string[]> {
   const files = await readZipEntries(buffer);
   const docXml = files.get("word/document.xml");
   if (!docXml) throw new Error("Missing word/document.xml");
   const doc = new DOMParser().parseFromString(docXml, "application/xml");
-  const pNodes = doc.getElementsByTagName("w:p");
+  if (doc.getElementsByTagName("parsererror").length > 0) {
+    throw new Error("Malformed DOCX XML content");
+  }
+  const pNodes = queryXmlElements(doc, "w:p", "p");
   const paragraphs: string[] = [];
   for (let i = 0; i < pNodes.length; i += 1) {
     const text = (pNodes[i]?.textContent ?? "").trim();
@@ -212,7 +225,7 @@ export async function parsePptxPreview(
   return slideKeys.map((key, idx) => {
     const xml = files.get(key) ?? "";
     const doc = parser.parseFromString(xml, "application/xml");
-    const pNodes = doc.getElementsByTagName("a:p");
+    const pNodes = queryXmlElements(doc, "a:p", "p");
     const lines: string[] = [];
     for (let i = 0; i < pNodes.length; i += 1) {
       const txt = (pNodes[i]?.textContent ?? "").trim();

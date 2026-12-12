@@ -1,0 +1,19 @@
+npm notice run genesis-research-lab@0.1.0 test:stage2
+npm notice run node --test --test-concurrency=1 tests/stage-2/*.test.mjs
+✔ DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas & preserves trueforge (134.327583ms)
+✔ DB-01b: invalid migration fails explicitly and rolls back atomically (28.1055ms)
+✔ DB-02: transactions, rollback, unique single-owner constraint, and append-only audit role (16.499583ms)
+✔ DB-03: live Ollama 1024-dim embedding verification and pgvector insert/similarity search (1528.844167ms)
+2026-12-12T08:52:12.698Z WARN [Better Auth]: Invalid password
+✔ AUTH-01, RBAC-01, API-01, PG RLS, and AUDIT-BASE-01 end-to-end suite (612.957834ms)
+✔ ART-01, QUEUE-BASE-01, SSE-01, and Python FastAPI integration suite (866.109583ms)
+✔ RESTORE-01: pg_dump + restore & container restart preserve schema, artifacts, and storage integrity (1123.605708ms)
+✔ Pre-Stage 3 Audit: CORS preflight, duplicate auth, concurrent active-run lock, & all Stage 3 endpoints (370.536042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6985.569875

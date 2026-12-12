@@ -1,0 +1,418 @@
+{
+  "formatMatrix": {
+    "pdf": {
+      "file": "doc.pdf",
+      "uploadStatus": 201,
+      "backendMime": "application/pdf",
+      "modalInfo": {
+        "text": "PDF\ndoc.pdf\nv1\n100%\nDownload",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": true,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": true
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "application/pdf"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "docx": {
+      "file": "doc.docx",
+      "uploadStatus": 201,
+      "backendMime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "modalInfo": {
+        "text": "DOCX\ndoc.docx\nv1\nDownload\n\nPreview Unavailable\n\nDocument contains no extractable paragraphs.\n\nDownload Original File",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "xlsx": {
+      "file": "sheet.xlsx",
+      "uploadStatus": 201,
+      "backendMime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "modalInfo": {
+        "text": "XLSX\nsheet.xlsx\nv1\nDownload\nSheet 1",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": true,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "pptx": {
+      "file": "deck.pptx",
+      "uploadStatus": 201,
+      "backendMime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "modalInfo": {
+        "text": "PPTX\ndeck.pptx\nv1\nCopy\nDownload\nSlide 1 of 1\nPrev\nNext",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "csv": {
+      "file": "data.csv",
+      "uploadStatus": 201,
+      "backendMime": "text/csv",
+      "modalInfo": {
+        "text": "CSV\ndata.csv\nv1\nCopy\nDownload\nCSV Data\nname\n\t\nscore\n\nAlpha\t91\nBeta\t85",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": true,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/csv"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "txt": {
+      "file": "notes.txt",
+      "uploadStatus": 201,
+      "backendMime": "text/plain",
+      "modalInfo": {
+        "text": "TXT\nnotes.txt\nv1\n100%\nCopy\nDownload\nPlain text sample line 1.\nLine 2.",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": true,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/plain"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "md": {
+      "file": "readme.md",
+      "uploadStatus": 201,
+      "backendMime": "text/markdown",
+      "modalInfo": {
+        "text": "MD\nreadme.md\nv1\n100%\nCopy\nDownload\n# Markdown Title\n\nBody paragraph.",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": true,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/markdown"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "json": {
+      "file": "config.json",
+      "uploadStatus": 201,
+      "backendMime": "application/json",
+      "modalInfo": {
+        "text": "JSON\nconfig.json\nv1\n100%\nCopy\nDownload\n{\n  \"a\": 1,\n  \"b\": \"two\"\n}",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": true,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "application/json"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "xml": {
+      "file": "meta.xml",
+      "uploadStatus": 201,
+      "backendMime": "text/plain",
+      "modalInfo": {
+        "text": "XML\nmeta.xml\nv1\n100%\nCopy\nDownload\n<experiment><id>42</id></experiment>",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": true,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/plain"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "code": {
+      "file": "script.py",
+      "uploadStatus": 201,
+      "backendMime": "text/plain",
+      "modalInfo": {
+        "text": "PY\nscript.py\nv1\n100%\nCopy\nDownload\ndef compute(x):\n    return x * 2\n",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": true,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/plain"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "png": {
+      "file": "img.png",
+      "uploadStatus": 201,
+      "backendMime": "image/png",
+      "modalInfo": {
+        "text": "PNG\nimg.png\nv1\n100%\nDownload",
+        "hasImg": true,
+        "imgComplete": true,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "image/png"
+      },
+      "consoleErrorsDelta": 0
+    },
+    "jpg": {
+      "file": "img.jpg",
+      "uploadStatus": 201,
+      "backendMime": "image/jpeg",
+      "modalInfo": {
+        "text": "JPG\nimg.jpg\nv1\n100%\nDownload",
+        "hasImg": true,
+        "imgComplete": true,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "image/jpeg"
+      },
+      "consoleErrorsDelta": 1
+    },
+    "webp": {
+      "file": "img.webp",
+      "uploadStatus": 201,
+      "backendMime": "audio/wav",
+      "modalInfo": {
+        "text": "WEBP\nimg.webp\nv1\n100%\nDownload",
+        "hasImg": true,
+        "imgComplete": true,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "audio/wav"
+      },
+      "consoleErrorsDelta": 1
+    },
+    "svg": {
+      "file": "diagram.svg",
+      "uploadStatus": 201,
+      "backendMime": "text/plain",
+      "modalInfo": {
+        "text": "SVG\ndiagram.svg\nv1\n100%\nDownload",
+        "hasImg": true,
+        "imgComplete": false,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/plain"
+      },
+      "consoleErrorsDelta": 1
+    },
+    "wav": {
+      "file": "clip.wav",
+      "uploadStatus": 201,
+      "backendMime": "audio/wav",
+      "modalInfo": {
+        "text": "WAV\nclip.wav\nv1\nDownload\n\nAudio Recording\n\nTranscript\n\nNo transcript attached yet. Automated speech-to-text transcription is scheduled for Stage 5.",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": true,
+        "audioSrc": "blob:http://127.0.0.1:3000/19b700d1-7574-4644-8425-3c542125f140",
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "audio/wav"
+      },
+      "consoleErrorsDelta": 1
+    },
+    "mp3": {
+      "file": "clip.mp3",
+      "uploadStatus": 201,
+      "backendMime": "audio/mpeg",
+      "modalInfo": {
+        "text": "MP3\nclip.mp3\nv1\nDownload\n\nAudio Recording\n\nTranscript\n\nNo transcript attached yet. Automated speech-to-text transcription is scheduled for Stage 5.",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": true,
+        "audioSrc": "blob:http://127.0.0.1:3000/5e06ebb3-8e69-4a4b-ac73-3c9fe425330d",
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "audio/mpeg"
+      },
+      "consoleErrorsDelta": 1
+    },
+    "webm": {
+      "file": "video.webm",
+      "uploadStatus": 422,
+      "backendMime": "Unsupported or unverified binary MIME type: video/webm",
+      "previewResult": "skipped (upload rejected by Stage 2)",
+      "consoleErrorsDelta": 0
+    },
+    "doc_ole": {
+      "file": "legacy.doc",
+      "uploadStatus": 422,
+      "backendMime": "Unsupported or unverified binary MIME type: application/msword",
+      "previewResult": "skipped (upload rejected by Stage 2)",
+      "consoleErrorsDelta": 0
+    },
+    "corrupt_docx": {
+      "file": "corrupt.docx",
+      "uploadStatus": 201,
+      "backendMime": "text/plain",
+      "modalInfo": {
+        "text": "DOCX\ncorrupt.docx\nv1\nDownload\n\nInvalid Office OpenXML archive\n\nDownload Original File",
+        "hasImg": false,
+        "imgComplete": null,
+        "hasIframe": false,
+        "hasAudio": false,
+        "audioSrc": null,
+        "hasPre": false,
+        "hasTable": false,
+        "hasOpenExt": false
+      },
+      "downloadCheck": {
+        "status": 200,
+        "disp": null,
+        "ctype": "text/plain"
+      },
+      "consoleErrorsDelta": 1
+    }
+  },
+  "audioChecks": {
+    "preUploadAudio": {
+      "src": "blob:http://127.0.0.1:3000/167ddfe2-6319-4434-b676-9ea9022f37f0",
+      "readyState": 4,
+      "error": null
+    },
+    "postUploadAudio": {
+      "src": "blob:http://127.0.0.1:3000/28ba7cc6-7ef2-4e42-9613-7a7773a58bf6",
+      "readyState": 4,
+      "duration": 1.2,
+      "error": null
+    },
+    "deniedPermissionHandled": "Microphone permission denied or unavailable. Check browser site permissions.",
+    "totalConsoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+      "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+      "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+      "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    ]
+  }
+}

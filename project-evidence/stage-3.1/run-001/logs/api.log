@@ -1,0 +1,19 @@
+@genesis/api (Stage 2) listening on http://127.0.0.1:3001
+2026-12-12T08:50:59.159Z WARN [Better Auth]: User not found
+file:///Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/apps/api/dist/routes/events.js:58
+                clearInterval(heartbeatTimer);
+                              ^
+
+ReferenceError: Cannot access 'heartbeatTimer' before initialization
+    at cleanup (file:///Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/apps/api/dist/routes/events.js:58:31)
+    at file:///Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/apps/api/dist/routes/events.js:63:22
+    at file:///Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/node_modules/hono/dist/utils/stream.js:67:22
+    at Array.forEach (<anonymous>)
+    at SSEStreamingApi.abort (file:///Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/node_modules/hono/dist/utils/stream.js:65:26)
+    at Object.cancel (file:///Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/node_modules/hono/dist/utils/stream.js:24:28)
+    at Object.<anonymous> (node:internal/webstreams/util:385:25)
+    at readableStreamDefaultControllerCancelSteps (node:internal/webstreams/readablestream:2831:37)
+    at [kCancel] (node:internal/webstreams/readablestream:1202:12)
+    at readableStreamCancel (node:internal/webstreams/readablestream:2339:39)
+
+Node.js v26.9.0

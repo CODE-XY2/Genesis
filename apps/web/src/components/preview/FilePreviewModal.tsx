@@ -17,6 +17,7 @@ import {
 import {
   fetchArtifactBlob,
   getArtifactDownloadUrl,
+  getArtifactPreviewUrl,
   getArtifactVersions,
 } from "@/lib/api";
 import type { ArtifactRecord, ArtifactVersionRecord } from "@/lib/types";
@@ -27,10 +28,34 @@ import {
   parseXlsxPreview,
 } from "@/lib/zipPreview";
 
+const IMAGE_MIME_BY_EXT: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+  gif: "image/gif",
+};
+
+const AUDIO_MIME_BY_EXT: Record<string, string> = {
+  wav: "audio/wav",
+  mp3: "audio/mpeg",
+  ogg: "audio/ogg",
+  m4a: "audio/mp4",
+  webm: "audio/webm",
+};
+
+const VIDEO_MIME_BY_EXT: Record<string, string> = {
+  webm: "video/webm",
+  mp4: "video/mp4",
+  mov: "video/quicktime",
+};
+
 type ParsedPreview =
   | { kind: "pdf"; url: string }
   | { kind: "image"; url: string }
   | { kind: "audio"; url: string; transcript?: string }
+  | { kind: "video"; url: string }
   | { kind: "text"; content: string; formattedJson?: boolean }
   | { kind: "docx"; paragraphs: string[] }
   | { kind: "table"; sheets: Array<{ sheetName: string; rows: string[][] }> }
@@ -111,16 +136,34 @@ export function FilePreviewModal({
         if (!active) return;
 
         const name = artifact.originalFilename.toLowerCase();
+        const fileExt = name.split(".").pop() ?? "";
         const mime = (contentType || artifact.mimeType || "").toLowerCase();
 
         if (mime.includes("pdf") || name.endsWith(".pdf")) {
-          objectUrl = URL.createObjectURL(blob);
+          const pdfBlob =
+            blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
+          objectUrl = URL.createObjectURL(pdfBlob);
           setPreview({ kind: "pdf", url: objectUrl });
-        } else if (mime.startsWith("image/") || /\.(png|jpe?g|webp|svg|gif)$/.test(name)) {
-          objectUrl = URL.createObjectURL(blob);
+        } else if (mime.startsWith("image/") || Boolean(IMAGE_MIME_BY_EXT[fileExt])) {
+          const normalizedImageMime =
+            IMAGE_MIME_BY_EXT[fileExt] || (mime.startsWith("image/") ? mime : "image/png");
+          const imgBlob =
+            blob.type.toLowerCase() === normalizedImageMime
+              ? blob
+              : new Blob([blob], { type: normalizedImageMime });
+          objectUrl = URL.createObjectURL(imgBlob);
           setPreview({ kind: "image", url: objectUrl });
-        } else if (mime.startsWith("audio/") || /\.(webm|wav|mp3|ogg|m4a)$/.test(name)) {
-          objectUrl = URL.createObjectURL(blob);
+        } else if (mime.startsWith("video/") || (fileExt === "webm" && !mime.startsWith("audio/")) || fileExt === "mp4" || fileExt === "mov") {
+          const videoMime = VIDEO_MIME_BY_EXT[fileExt] || (mime.startsWith("video/") ? mime : "video/webm");
+          const vidBlob =
+            blob.type.toLowerCase() === videoMime ? blob : new Blob([blob], { type: videoMime });
+          objectUrl = URL.createObjectURL(vidBlob);
+          setPreview({ kind: "video", url: objectUrl });
+        } else if (mime.startsWith("audio/") || Boolean(AUDIO_MIME_BY_EXT[fileExt])) {
+          const audioMime = AUDIO_MIME_BY_EXT[fileExt] || (mime.startsWith("audio/") ? mime : "audio/wav");
+          const audioTypedBlob =
+            blob.type.toLowerCase() === audioMime ? blob : new Blob([blob], { type: audioMime });
+          objectUrl = URL.createObjectURL(audioTypedBlob);
           const transcript =
             typeof artifact.provenanceJson?.transcript === "string"
               ? artifact.provenanceJson.transcript
@@ -133,29 +176,59 @@ export function FilePreviewModal({
             sheets: [{ sheetName: "CSV Data", rows: parseCsvText(text) }],
           });
         } else if (name.endsWith(".xlsx") || mime.includes("spreadsheetml")) {
-          const buf = await blob.arrayBuffer();
-          const sheets = await parseXlsxPreview(buf);
-          setPreview(
-            sheets.length > 0
-              ? { kind: "table", sheets }
-              : { kind: "unsupported", reason: "No readable worksheet found in workbook." },
-          );
+          try {
+            const buf = await blob.arrayBuffer();
+            const sheets = await parseXlsxPreview(buf);
+            setPreview(
+              sheets.length > 0
+                ? { kind: "table", sheets }
+                : { kind: "unsupported", reason: "No readable worksheet found in workbook." },
+            );
+          } catch (parseErr) {
+            setPreview({
+              kind: "unsupported",
+              reason:
+                parseErr instanceof Error
+                  ? `Workbook preview unavailable (${parseErr.message}). Open in a new tab or download the original file.`
+                  : "Workbook preview unavailable. Download original file to inspect.",
+            });
+          }
         } else if (name.endsWith(".docx") || mime.includes("wordprocessingml")) {
-          const buf = await blob.arrayBuffer();
-          const paragraphs = await parseDocxPreview(buf);
-          setPreview(
-            paragraphs.length > 0
-              ? { kind: "docx", paragraphs }
-              : { kind: "unsupported", reason: "Document contains no extractable paragraphs." },
-          );
+          try {
+            const buf = await blob.arrayBuffer();
+            const paragraphs = await parseDocxPreview(buf);
+            setPreview(
+              paragraphs.length > 0
+                ? { kind: "docx", paragraphs }
+                : { kind: "unsupported", reason: "Document contains no extractable paragraphs." },
+            );
+          } catch (parseErr) {
+            setPreview({
+              kind: "unsupported",
+              reason:
+                parseErr instanceof Error
+                  ? `Document preview unavailable (${parseErr.message}). Open in a new tab or download the original file.`
+                  : "Document preview unavailable. Download original file to inspect.",
+            });
+          }
         } else if (name.endsWith(".pptx") || mime.includes("presentationml")) {
-          const buf = await blob.arrayBuffer();
-          const slides = await parsePptxPreview(buf);
-          setPreview(
-            slides.length > 0
-              ? { kind: "slides", slides }
-              : { kind: "unsupported", reason: "No readable slide XML found in presentation." },
-          );
+          try {
+            const buf = await blob.arrayBuffer();
+            const slides = await parsePptxPreview(buf);
+            setPreview(
+              slides.length > 0
+                ? { kind: "slides", slides }
+                : { kind: "unsupported", reason: "No readable slide XML found in presentation." },
+            );
+          } catch (parseErr) {
+            setPreview({
+              kind: "unsupported",
+              reason:
+                parseErr instanceof Error
+                  ? `Presentation preview unavailable (${parseErr.message}). Open in a new tab or download the original file.`
+                  : "Presentation preview unavailable. Download original file to inspect.",
+            });
+          }
         } else if (
           mime.startsWith("text/") ||
           mime.includes("json") ||
@@ -194,6 +267,8 @@ export function FilePreviewModal({
     void load();
     return () => {
       active = false;
+      setPreview(null);
+      setError(null);
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [artifact, selectedVersion]);
@@ -227,6 +302,7 @@ export function FilePreviewModal({
   if (!artifact) return null;
 
   const downloadUrl = getArtifactDownloadUrl(artifact.id, selectedVersion);
+  const externalPreviewUrl = getArtifactPreviewUrl(artifact.id, selectedVersion);
   const ext = artifact.originalFilename.split(".").pop()?.toUpperCase() || "FILE";
 
   return (
@@ -314,17 +390,16 @@ export function FilePreviewModal({
               <span className="hidden sm:inline">Download</span>
             </a>
 
-            {preview?.kind === "pdf" && (
-              <a
-                href={preview.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open externally"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--genesis-border)] text-[var(--genesis-muted)] hover:text-[var(--genesis-text)]"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
+            <a
+              href={externalPreviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open externally"
+              title="Open in browser tab"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--genesis-border)] text-[var(--genesis-muted)] hover:text-[var(--genesis-text)]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
 
             <button
               type="button"
@@ -392,6 +467,14 @@ export function FilePreviewModal({
                     "No transcript attached yet. Automated speech-to-text transcription is scheduled for Stage 5."}
                 </p>
               </div>
+            </div>
+          ) : preview?.kind === "video" ? (
+            <div className="flex min-h-full items-center justify-center p-4">
+              <video
+                controls
+                src={preview.url}
+                className="max-h-[68vh] w-full max-w-4xl rounded-xl border border-[var(--genesis-border)] bg-black"
+              />
             </div>
           ) : preview?.kind === "docx" ? (
             <div
@@ -536,14 +619,25 @@ export function FilePreviewModal({
             <div className="mx-auto mt-10 max-w-md rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-surface)] p-6 text-center text-xs text-[var(--genesis-muted)]">
               <p className="font-semibold text-[var(--genesis-text)]">Preview Unavailable</p>
               <p className="mt-2">{preview.reason}</p>
-              <a
-                href={downloadUrl}
-                download={artifact.originalFilename}
-                className="mt-4 inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--genesis-accent)] px-4 font-semibold text-[#080B0A]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download Original File</span>
-              </a>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <a
+                  href={externalPreviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[var(--genesis-border)] px-4 font-semibold text-[var(--genesis-text)] hover:border-[var(--genesis-accent)]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Open in New Tab</span>
+                </a>
+                <a
+                  href={downloadUrl}
+                  download={artifact.originalFilename}
+                  className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--genesis-accent)] px-4 font-semibold text-[#080B0A]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download Original File</span>
+                </a>
+              </div>
             </div>
           ) : null}
         </div>

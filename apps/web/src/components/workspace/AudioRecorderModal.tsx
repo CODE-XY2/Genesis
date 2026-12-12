@@ -92,6 +92,24 @@ export function AudioRecorderModal({
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
+  const cancelledRef = useRef(false);
+  const audioUrlRef = useRef<string | null>(null);
+
+  const stopActiveCapture = () => {
+    const rec = recorderRef.current;
+    recorderRef.current = null;
+    if (rec && rec.state !== "inactive") {
+      try {
+        rec.stop();
+      } catch {
+        // Ignore already-stopped recorder
+      }
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((tr) => tr.stop());
+      streamRef.current = null;
+    }
+  };
 
   useEffect(() => {
     if (stage !== "recording") return;
@@ -100,18 +118,56 @@ export function AudioRecorderModal({
   }, [stage]);
 
   useEffect(() => {
-    return () => {
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((tr) => tr.stop());
-      }
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-    };
+    audioUrlRef.current = audioUrl;
   }, [audioUrl]);
+
+  useEffect(() => {
+    if (open) return;
+    cancelledRef.current = true;
+    stopActiveCapture();
+    if (audioUrlRef.current) {
+      URL.revokeObjectURL(audioUrlRef.current);
+      audioUrlRef.current = null;
+    }
+    chunksRef.current = [];
+    setAudioUrl(null);
+    setAudioBlob(null);
+    setTranscript("");
+    setSeconds(0);
+    setErrorMsg(null);
+    setStage("idle");
+  }, [open]);
+
+  useEffect(() => {
+    return () => {
+      cancelledRef.current = true;
+      stopActiveCapture();
+      if (audioUrlRef.current) {
+        URL.revokeObjectURL(audioUrlRef.current);
+      }
+    };
+  }, []);
 
   if (!open) return null;
 
+  const cancelRecording = () => {
+    cancelledRef.current = true;
+    stopActiveCapture();
+    chunksRef.current = [];
+    setSeconds(0);
+    setErrorMsg(null);
+    setStage(audioBlob ? "ready" : "idle");
+  };
+
+  const handleClose = () => {
+    cancelledRef.current = true;
+    stopActiveCapture();
+    onClose();
+  };
+
   const startRecording = async () => {
     setErrorMsg(null);
+    cancelledRef.current = false;
     setStage("requesting_permission");
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       setStage("failed");
@@ -121,6 +177,10 @@ export function AudioRecorderModal({
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (cancelledRef.current) {
+        stream.getTracks().forEach((tr) => tr.stop());
+        return;
+      }
       streamRef.current = stream;
       const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/ogg";
       const rec = new MediaRecorder(stream, { mimeType });
@@ -129,6 +189,13 @@ export function AudioRecorderModal({
         if (ev.data.size > 0) chunksRef.current.push(ev.data);
       };
       rec.onstop = async () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        if (streamRef.current === stream) streamRef.current = null;
+        if (recorderRef.current === rec) recorderRef.current = null;
+        if (cancelledRef.current) {
+          chunksRef.current = [];
+          return;
+        }
         const recorded = new Blob(chunksRef.current, { type: mimeType });
         let uploadCandidate = recorded;
         try {
@@ -136,11 +203,13 @@ export function AudioRecorderModal({
         } catch {
           // Keep original blob for local playback; unsupported upload guard handles non-WAV/MP3
         }
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        if (cancelledRef.current) return;
+        if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+        const nextUrl = URL.createObjectURL(uploadCandidate);
+        audioUrlRef.current = nextUrl;
         setAudioBlob(uploadCandidate);
-        setAudioUrl(URL.createObjectURL(uploadCandidate));
+        setAudioUrl(nextUrl);
         setStage("ready");
-        stream.getTracks().forEach((tr) => tr.stop());
       };
       recorderRef.current = rec;
       setSeconds(0);
@@ -153,6 +222,7 @@ export function AudioRecorderModal({
   };
 
   const stopRecording = () => {
+    cancelledRef.current = false;
     recorderRef.current?.stop();
   };
 
@@ -212,7 +282,7 @@ export function AudioRecorderModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close audio recorder"
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--genesis-muted)] hover:text-[var(--genesis-text)]"
           >
@@ -244,14 +314,23 @@ export function AudioRecorderModal({
             </div>
 
             {stage === "recording" ? (
-              <button
-                type="button"
-                onClick={stopRecording}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--genesis-error)] px-4 text-xs font-semibold text-white"
-              >
-                <Square className="h-3.5 w-3.5" />
-                <span>Stop</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={cancelRecording}
+                  className="inline-flex min-h-[40px] items-center rounded-lg border border-[var(--genesis-border)] px-3 text-xs font-medium text-[var(--genesis-muted)] hover:text-[var(--genesis-text)]"
+                >
+                  Cancel Recording
+                </button>
+                <button
+                  type="button"
+                  onClick={stopRecording}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--genesis-error)] px-4 text-xs font-semibold text-white"
+                >
+                  <Square className="h-3.5 w-3.5" />
+                  <span>Stop</span>
+                </button>
+              </div>
             ) : (
               <button
                 type="button"
@@ -337,7 +416,7 @@ export function AudioRecorderModal({
           <div className="flex justify-end gap-2.5 border-t border-[var(--genesis-border)] pt-3">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="min-h-[40px] rounded-lg border border-[var(--genesis-border)] px-4 text-xs"
             >
               Close
@@ -347,7 +426,7 @@ export function AudioRecorderModal({
                 type="button"
                 onClick={() => {
                   onTranscriptHandoff(transcript.trim());
-                  onClose();
+                  handleClose();
                 }}
                 className="min-h-[40px] rounded-lg border border-[var(--genesis-accent)] px-4 text-xs font-semibold text-[var(--genesis-accent)]"
               >
