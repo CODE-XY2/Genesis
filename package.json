@@ -24,5 +24,8 @@
     "verify:env": "node scripts/verify-env.mjs",
     "contracts:export": "node scripts/export-contract-schemas.mjs",
     "sci:check": "services/scientific/.venv/bin/python -m pytest tests/stage-1/test_scientific_foundation.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

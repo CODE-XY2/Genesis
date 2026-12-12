@@ -1,0 +1,17 @@
+✔ DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas & preserves trueforge (147.850333ms)
+✔ DB-01b: invalid migration fails explicitly and rolls back atomically (29.896125ms)
+✔ DB-02: transactions, rollback, unique single-owner constraint, and append-only audit role (16.730125ms)
+✔ DB-03: live Ollama 1024-dim embedding verification and pgvector insert/similarity search (81.502083ms)
+2026-12-12T07:02:25.340Z WARN [Better Auth]: Invalid password
+✔ AUTH-01, RBAC-01, API-01, PG RLS, and AUDIT-BASE-01 end-to-end suite (617.678833ms)
+✔ ART-01, QUEUE-BASE-01, SSE-01, and Python FastAPI integration suite (997.070708ms)
+✔ RESTORE-01: pg_dump + restore & container restart preserve schema, artifacts, and storage integrity (1003.023375ms)
+✔ Pre-Stage 3 Audit: CORS preflight, duplicate auth, concurrent active-run lock, & all Stage 3 endpoints (365.479459ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5460.855958

@@ -1,17 +1,130 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  /* Light theme tokens (Frontend Spec §02) */
+  --genesis-bg: #f7f8fa;
+  --genesis-surface: #ffffff;
+  --genesis-surface-elevated: #eef2f5;
+  --genesis-surface-glass: rgba(255, 255, 255, 0.84);
+  --genesis-text: #111827;
+  --genesis-text-strong: #080b0a;
+  --genesis-muted: #5f6b76;
+  --genesis-border: #dce2e8;
+  --genesis-accent: #168a4a;
+  --genesis-accent-soft: rgba(22, 138, 74, 0.12);
+  --genesis-info: #4a90e2;
+  --genesis-info-soft: rgba(74, 144, 226, 0.12);
+  --genesis-warning: #e6b83f;
+  --genesis-warning-soft: rgba(230, 184, 63, 0.14);
+  --genesis-error: #e65d63;
+  --genesis-error-soft: rgba(230, 93, 99, 0.12);
+  --genesis-cta-bg: #111827;
+  --genesis-cta-fg: #ffffff;
+  --genesis-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
+
+html.dark {
+  /* Dark theme tokens (Frontend Spec §02 — default visual reference) */
   --genesis-bg: #080b0a;
   --genesis-surface: #131917;
   --genesis-surface-elevated: #19221f;
-  --genesis-border: #22302b;
+  --genesis-surface-glass: rgba(19, 25, 23, 0.78);
+  --genesis-text: #f5f7f6;
+  --genesis-text-strong: #ffffff;
+  --genesis-muted: #a7b1aa;
+  --genesis-border: #2b3530;
   --genesis-accent: #28c76f;
-  --genesis-text: #eef4f1;
-  --genesis-muted: #93a39b;
+  --genesis-accent-soft: rgba(40, 199, 111, 0.14);
+  --genesis-info: #4a90e2;
+  --genesis-info-soft: rgba(74, 144, 226, 0.14);
+  --genesis-warning: #e6b83f;
+  --genesis-warning-soft: rgba(230, 184, 63, 0.16);
+  --genesis-error: #e65d63;
+  --genesis-error-soft: rgba(230, 93, 99, 0.15);
+  --genesis-cta-bg: #ffffff;
+  --genesis-cta-fg: #080b0a;
+  --genesis-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
+* {
+  border-color: var(--genesis-border);
+}
+
+html,
 body {
   background-color: var(--genesis-bg);
   color: var(--genesis-text);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.glass-surface {
+  background-color: var(--genesis-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--genesis-border);
+  box-shadow: var(--genesis-shadow);
+}
+
+.surface-panel {
+  background-color: var(--genesis-surface);
+  border: 1px solid var(--genesis-border);
+}
+
+/* Visible accessible focus ring without neon glow */
+:focus-visible {
+  outline: 2px solid var(--genesis-accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbar subtlety */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--genesis-muted) 28%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--genesis-muted) 48%, transparent);
+}
+
+/* Compact vs comfortable workspace density */
+html[data-density="compact"] .density-pad {
+  padding: 0.625rem;
+}
+
+html[data-density="comfortable"] .density-pad {
+  padding: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

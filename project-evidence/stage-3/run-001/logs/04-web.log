@@ -1,0 +1,14 @@
+npm notice run @genesis/web@0.1.0 start
+npm notice run next start --port 3000
+▲ Next.js 16.5.1
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.112:3000
+✓ Ready in 76ms
+✓ Running next.config.ts took 15ms
+npm error Lifecycle script `start` failed with error:
+npm error code 143
+npm error path /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/apps/web
+npm error workspace @genesis/web@0.1.0
+npm error location /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/apps/web
+npm error command failed
+npm error command sh -c next start --port 3000

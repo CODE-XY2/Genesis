@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-12T07:31:38.946Z",
+  "previewTests": {
+    "pdf": {
+      "uploaded": true,
+      "renderedOk": true,
+      "detail": "PDF iframe blob rendered"
+    },
+    "docx": {
+      "uploaded": true,
+      "renderedOk": true,
+      "detail": "DOCX text extracted"
+    },
+    "xlsx": {
+      "uploaded": true,
+      "renderedOk": false,
+      "detail": "XLSX\nsample.xlsx\nv1\nCopy\nDownload\nSheet 1\nMetric\n\t\n94.2\n\nEfficiency\t0.87"
+    },
+    "pptx": {
+      "uploaded": true,
+      "renderedOk": true,
+      "detail": "slide1->slide2 verified"
+    },
+    "csv": {
+      "uploaded": true,
+      "renderedOk": true,
+      "detail": "CSV table rendered"
+    },
+    "json": {
+      "uploaded": true,
+      "renderedOk": true,
+      "detail": "JSON formatted text rendered"
+    },
+    "png": {
+      "uploaded": true,
+      "renderedOk": true,
+      "detail": "PNG image blob rendered"
+    }
+  },
+  "audioFlow": {
+    "simulatedMicPermissionGranted": true,
+    "recordingStartedAndStopped": true,
+    "playbackBlobCreated": true,
+    "deferredWhisperNoticeShown": true,
+    "uploadAttemptResult": "Unsupported or unverified binary MIME type: audio/webm"
+  },
+  "modelLabelAudit": {
+    "rawTopCardText": "INTAKE & PLANNING\n•\nGENESIS (Research Coordinator)\nModel: Qwen 3.5 4B\nStream: Live\nDraft\nINPUT RECEIVED\n0 resources • Verify all 7 sample file previews and browser MediaRecorder.\nEXPECTED OUTPUT\nStructured Master Research Plan awaiting human approval\n\nPlans saved: 0 • Active run constraint: 1 active run per project\n\nSave Plan Draft\nInitialize Run"
+  }
+}
