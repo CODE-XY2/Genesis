@@ -84,9 +84,22 @@ export function createAuthInstance(db: GenesisDb, env: AppEnvConfig) {
       enabled: true,
       window: 60,
       max: env.NODE_ENV === "test" ? 1000 : 60,
+      customRules: {
+        "/sign-up/email": {
+          window: 10,
+          max: env.NODE_ENV === "test" ? 200 : 10,
+        },
+        "/sign-in/email": {
+          window: 10,
+          max: env.NODE_ENV === "test" ? 200 : 20,
+        },
+      },
     },
     advanced: {
       useSecureCookies: isProd,
+      ipAddress: {
+        ipAddressHeaders: ["x-forwarded-for", "x-real-ip"],
+      },
       defaultCookieAttributes: {
         httpOnly: true,
         sameSite: "lax",
