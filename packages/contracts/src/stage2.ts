@@ -4,7 +4,7 @@ import {
   ProjectRoleSchema,
   ResearchStageSchema,
   WorkflowRunStatusSchema,
-} from "./index.js";
+} from "./core.js";
 
 export const ApiErrorCodeSchema = z.enum([
   "VALIDATION_ERROR",
