@@ -1,119 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function PublicHeader({
-  showSectionLinks = false,
-  startHref = "/login",
+  startHref = "/login?next=%2Fapp",
   authenticated = false,
 }: {
-  showSectionLinks?: boolean;
   startHref?: string;
   authenticated?: boolean;
 }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--genesis-border)] bg-[var(--genesis-surface-glass)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="flex h-16 w-full items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[var(--genesis-text)] focus-visible:outline-2 focus-visible:outline-[var(--genesis-accent)]"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-tight text-[var(--genesis-text)] transition-colors hover:text-[var(--genesis-accent)] focus-visible:outline-2 focus-visible:outline-[var(--genesis-accent)] sm:gap-2.5 sm:text-sm"
         >
-          <BrandMark className="h-5 w-5" />
+          <BrandMark className="h-5 w-5 shrink-0" />
           <span>Genesis Research Lab</span>
         </Link>
 
-        {showSectionLinks && (
-          <nav
-            aria-label="Landing sections"
-            className="hidden items-center gap-6 text-xs font-medium text-[var(--genesis-muted)] md:flex"
-          >
-            <a href="#platform" className="hover:text-[var(--genesis-text)]">
-              Platform
-            </a>
-            <a href="#workflow" className="hover:text-[var(--genesis-text)]">
-              Workflow
-            </a>
-            <a href="#resources" className="hover:text-[var(--genesis-text)]">
-              Resources
-            </a>
-            <Link href="/contact" className="hover:text-[var(--genesis-text)]">
-              Contact
-            </Link>
-          </nav>
-        )}
-
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <ThemeToggle compact />
           <Link
             href={authenticated ? "/app" : startHref}
-            className="inline-flex min-h-[40px] items-center rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-surface)] px-4 text-xs font-semibold text-[var(--genesis-text)] transition-colors hover:border-[var(--genesis-accent)]"
+            data-testid="header-open-app-cta"
+            className="inline-flex min-h-[38px] shrink-0 items-center whitespace-nowrap rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-surface)] px-3 text-xs font-semibold text-[var(--genesis-text)] transition-colors hover:border-[var(--genesis-accent)] sm:min-h-[40px] sm:px-4"
           >
-            {authenticated ? "Open App" : "Log in"}
+            Open App
           </Link>
-          <button
-            type="button"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-surface)] text-[var(--genesis-text)] md:hidden"
-          >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
         </div>
       </div>
-
-      {mobileMenuOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          data-testid="public-mobile-nav"
-          className="border-t border-[var(--genesis-border)] bg-[var(--genesis-surface)] px-4 py-3 md:hidden"
-        >
-          <ul className="flex flex-col gap-1.5 text-sm font-medium text-[var(--genesis-text)]">
-            <li>
-              <Link
-                href={showSectionLinks ? "#platform" : "/#platform"}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
-              >
-                Platform
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={showSectionLinks ? "#workflow" : "/#workflow"}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
-              >
-                Workflow
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={showSectionLinks ? "#resources" : "/#resources"}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
-              >
-                Resources
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
-              >
-                Contact
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }

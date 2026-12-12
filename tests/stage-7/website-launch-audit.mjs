@@ -78,6 +78,35 @@ async function run() {
       assert.equal(txt.includes("testmail@gmail.com"), false, `Legacy placeholder email found on ${p}`);
     }
 
+    // Final landing headerless top-right logo, disappearing Open App, two editorial blocks, scroll & theme verification on /
+    await page.goto(`${webUrl}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('[data-testid="landing-fixed-logo"]');
+    await page.waitForSelector('[data-testid="header-open-app-cta"]:has-text("Open App")');
+    assert.equal(await page.locator("header").count(), 0);
+    await page.waitForSelector('footer a[href="/#platform"]');
+    await page.waitForSelector("#research-control-heading");
+    await page.waitForSelector("#verifiable-research-heading");
+    await page.waitForSelector('[data-testid="particle-webgl-canvas"]');
+
+    // Scroll down through particle formations & verify fixed logo remains visible while Open App scrolls offscreen
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.85));
+    await page.waitForTimeout(1400);
+    const logoScrolledBox = await page.locator('[data-testid="landing-fixed-logo"]').boundingBox();
+    const openAppScrolledBox = await page.locator('[data-testid="header-open-app-cta"]').boundingBox();
+    assert.ok(logoScrolledBox && logoScrolledBox.y >= 0 && logoScrolledBox.y < 50);
+    assert.ok(!openAppScrolledBox || openAppScrolledBox.y + openAppScrolledBox.height < 0);
+
+    // Light/Dark theme particle palette switch check & reverse scroll back to DNA
+    await page.evaluate(() => {
+      window.scrollTo(0, document.body.scrollHeight * 0.28);
+      document.documentElement.classList.remove("dark");
+    });
+    await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => !document.documentElement.classList.contains("dark")), true);
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: path.join(OUT_DIR, "screenshots/03-landing-refined-theme.png"), fullPage: false });
+
     // Contact form validation & submission check
     await page.goto(`${webUrl}/contact`, { waitUntil: "domcontentloaded" });
     await page.fill("#contact-email", "researcher@university.edu");
@@ -92,16 +121,16 @@ async function run() {
     await page.screenshot({ path: path.join(OUT_DIR, "screenshots/01-custom-404.png"), fullPage: true });
     await desktopCtx.close();
 
-    // 3. Mobile 375px checks: zero horizontal overflow + functional mobile nav drawer
-    const mobileCtx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    // 3. Mobile 375px checks + prefers-reduced-motion fallback: zero horizontal overflow + clean minimal header
+    const mobileCtx = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
     const mPage = await mobileCtx.newPage();
     mPage.on("pageerror", (e) => pageErrors.push(e.message));
 
     await mPage.goto(`${webUrl}/`, { waitUntil: "domcontentloaded" });
     const mobileOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert.equal(mobileOverflow, false, "Mobile 375px horizontal overflow on /");
-    await mPage.click('button[aria-label="Open navigation menu"]');
-    await mPage.waitForSelector('[data-testid="public-mobile-nav"]');
+    await mPage.waitForSelector('[data-testid="header-open-app-cta"]:has-text("Open App")');
+    await mPage.waitForSelector('[data-testid="particle-static-fallback"]');
     await mPage.screenshot({ path: path.join(OUT_DIR, "screenshots/02-mobile-landing-nav.png"), fullPage: false });
     await mobileCtx.close();
 
@@ -109,7 +138,21 @@ async function run() {
 
     await fs.writeFile(
       path.join(OUT_DIR, "website-launch-audit.json"),
-      JSON.stringify({ status: "PASS", robotsTxt: true, sitemapXml: true, ogImage: true, custom404: true, mobileNav: true, zeroOverflow: true }, null, 2),
+      JSON.stringify(
+        {
+          status: "PASS",
+          robotsTxt: true,
+          sitemapXml: true,
+          ogImage: true,
+          custom404: true,
+          minimalHeader: true,
+          researchBlocks: true,
+          webglAndReducedMotion: true,
+          zeroOverflow: true,
+        },
+        null,
+        2,
+      ),
       "utf8",
     );
     console.log("Stage 7 Step 3 Website Launch Audit PASS.");

@@ -2,13 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Database, Layers, Search, UserCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Database, Layers, Search, ShieldCheck, UserCheck } from "lucide-react";
 import { useGenesis } from "@/components/providers/GenesisProvider";
 import {
   ParticleMorphStage,
   type ParticleSceneIndex,
 } from "@/components/landing/ParticleMorphStage";
-import { PublicFooter, PublicHeader } from "@/components/landing/PublicHeaderFooter";
+import { PublicFooter } from "@/components/landing/PublicHeaderFooter";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 const NARRATIVE_SCENES = [
   {
@@ -53,7 +54,7 @@ const NARRATIVE_SCENES = [
 ];
 
 export default function LandingPage() {
-  const { authenticated, reduceMotion } = useGenesis();
+  const { authenticated, reduceMotion, systemReduceMotion } = useGenesis();
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -74,42 +75,59 @@ export default function LandingPage() {
   const activeScene: ParticleSceneIndex =
     scrollProgress < 0.22
       ? 0
-      : scrollProgress < 0.45
+      : scrollProgress < 0.48
         ? 1
-        : scrollProgress < 0.68
+        : scrollProgress < 0.74
           ? 2
           : 3;
 
   const startResearchHref = authenticated
     ? "/app/research?new=1"
     : "/login?next=%2Fapp%2Fresearch%3Fnew%3D1";
+  const openAppHref = authenticated ? "/app" : "/login?next=%2Fapp";
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[var(--genesis-bg)] text-[var(--genesis-text)]">
-      <PublicHeader
-        showSectionLinks
-        startHref="/login"
-        authenticated={authenticated}
-      />
+      {/* Persistent clickable Genesis logo at extreme top-right without boxed header bar or covering content */}
+      <Link
+        href="/"
+        data-testid="landing-fixed-logo"
+        aria-label="Genesis Research Lab Home"
+        className="fixed top-3.5 right-3 z-50 inline-flex items-center gap-2 text-xs font-semibold tracking-tight text-[var(--genesis-text)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[var(--genesis-accent)] sm:top-5 sm:right-5 sm:text-sm"
+      >
+        <BrandMark className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
+        <span className="hidden xl:inline">Genesis</span>
+      </Link>
 
       {/* Sticky centred particle stage behind scrolling content (never blocks clicks or text) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-16 bottom-0 z-0 flex items-center justify-center opacity-75"
+        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center opacity-75"
       >
         <div className="h-[min(74vh,640px)] w-[min(92vw,760px)]">
           <ParticleMorphStage
             scrollProgress={scrollProgress}
             activeScene={activeScene}
-            reducedMotion={reduceMotion}
+            reducedMotion={reduceMotion || systemReduceMotion}
           />
         </div>
       </div>
 
       {/* Foreground narrative content */}
       <div className="relative z-10">
+        {/* Top Open App action in normal document flow (disappears naturally on scroll) */}
+        <div className="mx-auto flex w-full max-w-[1140px] items-center justify-start px-9 pt-4 sm:px-12 sm:pt-5 lg:px-8">
+          <Link
+            href={openAppHref}
+            data-testid="header-open-app-cta"
+            className="inline-flex min-h-[38px] items-center rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-surface)] px-4 text-xs font-semibold text-[var(--genesis-text)] transition-colors hover:border-[var(--genesis-accent)]"
+          >
+            Open App
+          </Link>
+        </div>
+
         {/* Hero — Black/clean hero with single primary Start Research CTA */}
-        <section className="mx-auto flex min-h-[90svh] max-w-[1320px] flex-col justify-between px-4 pt-14 pb-10 sm:px-6 lg:pt-24">
+        <section className="mx-auto flex min-h-[86svh] max-w-[1140px] flex-col justify-between px-9 pt-8 pb-10 sm:px-12 lg:px-8 lg:pt-16">
           <div className="max-w-xl py-4">
             <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--genesis-accent)] uppercase">
               A General-Purpose Research Platform
@@ -147,8 +165,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Scenes 01, 02, 03 — alternating readable cards leaving centre visual stage unobstructed */}
-        <div className="mx-auto max-w-[1200px] space-y-16 px-4 py-12 sm:px-6 lg:space-y-32 lg:py-20">
+        {/* Scenes 01, 02, 03 — alternating readable cards leaving centre visual stage & top-right logo unobstructed */}
+        <div className="mx-auto max-w-[1140px] space-y-16 px-9 py-12 sm:px-12 lg:space-y-32 lg:px-8 lg:py-20">
           {NARRATIVE_SCENES.map((item) => (
             <section
               key={item.id}
@@ -181,7 +199,7 @@ export default function LandingPage() {
         </div>
 
         {/* Compact Feature Strip */}
-        <section className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
+        <section className="mx-auto max-w-[1140px] px-9 py-10 sm:px-12 lg:px-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="surface-panel rounded-xl p-5">
               <Layers className="h-4 w-4 text-[var(--genesis-accent)]" />
@@ -222,8 +240,103 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Two lightweight editorial blocks: Research Control & Verifiable Research */}
+        <section
+          id="research-control"
+          aria-labelledby="research-control-heading"
+          className="mx-auto max-w-[1140px] px-9 py-10 sm:px-12 lg:px-8"
+        >
+          <div className="surface-panel rounded-2xl p-6 sm:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-md">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-[var(--genesis-accent)] uppercase">
+                  <UserCheck className="h-3.5 w-3.5" />
+                  <span>Research Control</span>
+                </p>
+                <h2
+                  id="research-control-heading"
+                  className="mt-2 text-2xl font-semibold text-[var(--genesis-text-strong)]"
+                >
+                  Supervised Execution Across Every Stage
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--genesis-muted)]">
+                  Coordinate specialist agents under explicit human oversight with durable
+                  checkpoints before literature collection, simulation, or report sign-off.
+                </p>
+              </div>
+              <ul className="grid flex-1 grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+                <li className="rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-bg)]/80 p-4">
+                  <span className="font-semibold text-[var(--genesis-text)]">Approved Master Plans</span>
+                  <p className="mt-1 leading-relaxed text-[var(--genesis-muted)]">
+                    Every workflow waits for explicit researcher sign-off before execution begins.
+                  </p>
+                </li>
+                <li className="rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-bg)]/80 p-4">
+                  <span className="font-semibold text-[var(--genesis-text)]">Coordinated Specialists</span>
+                  <p className="mt-1 leading-relaxed text-[var(--genesis-muted)]">
+                    Seven bounded agents route tasks sequentially through one serialized runtime.
+                  </p>
+                </li>
+                <li className="rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-bg)]/80 p-4">
+                  <span className="font-semibold text-[var(--genesis-text)]">Isolated Simulation Runs</span>
+                  <p className="mt-1 leading-relaxed text-[var(--genesis-muted)]">
+                    Generated Python simulations execute inside ephemeral sandboxes with checkpoint recovery.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="verifiable-research"
+          aria-labelledby="verifiable-research-heading"
+          className="mx-auto max-w-[1140px] px-9 py-6 sm:px-12 lg:px-8"
+        >
+          <div className="surface-panel rounded-2xl p-6 sm:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-md">
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-[var(--genesis-accent)] uppercase">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>Verifiable Research</span>
+                </p>
+                <h2
+                  id="verifiable-research-heading"
+                  className="mt-2 text-2xl font-semibold text-[var(--genesis-text-strong)]"
+                >
+                  Reproducible Outputs &amp; Source Provenance
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--genesis-muted)]">
+                  Keep every figure, dataset, and citation linked back to original inputs,
+                  deterministic statistical validation, and cryptographic file checksums.
+                </p>
+              </div>
+              <ul className="grid flex-1 grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+                <li className="rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-bg)]/80 p-4">
+                  <span className="font-semibold text-[var(--genesis-text)]">Citation Traceability</span>
+                  <p className="mt-1 leading-relaxed text-[var(--genesis-muted)]">
+                    Bind conclusions to verified sources, extracted chunks, and versioned memory.
+                  </p>
+                </li>
+                <li className="rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-bg)]/80 p-4">
+                  <span className="font-semibold text-[var(--genesis-text)]">Reproducible Metrics</span>
+                  <p className="mt-1 leading-relaxed text-[var(--genesis-muted)]">
+                    Validate numerical claims through deterministic Python computation and logs.
+                  </p>
+                </li>
+                <li className="rounded-xl border border-[var(--genesis-border)] bg-[var(--genesis-bg)]/80 p-4">
+                  <span className="font-semibold text-[var(--genesis-text)]">SHA-256 Deliverables</span>
+                  <p className="mt-1 leading-relaxed text-[var(--genesis-muted)]">
+                    Export audited reports and datasets with tamper-evident hashes and revision control.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Bottom Closing CTA — Second and final Start Research CTA */}
-        <section className="mx-auto max-w-[1200px] px-4 py-16 text-center sm:px-6">
+        <section className="mx-auto max-w-[1140px] px-9 py-16 text-center sm:px-12 lg:px-8">
           <div className="glass-surface mx-auto max-w-2xl rounded-2xl px-6 py-10">
             <h2 className="text-2xl font-semibold text-[var(--genesis-text-strong)] sm:text-3xl">
               Ready to Organize Your Research?

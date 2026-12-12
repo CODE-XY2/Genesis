@@ -6,7 +6,7 @@ import { PublicFooter, PublicHeader } from "@/components/landing/PublicHeaderFoo
 export default function NotFoundPage() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden bg-[var(--genesis-bg)] text-[var(--genesis-text)]">
-      <PublicHeader showSectionLinks={false} startHref="/login" />
+      <PublicHeader startHref="/login?next=%2Fapp" />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
         <div className="glass-surface w-full rounded-2xl p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--genesis-accent)]/40 bg-[var(--genesis-accent-soft)] text-[var(--genesis-accent)]">

@@ -188,14 +188,52 @@ if ! curl -fsS --max-time 2 "${TF_URL}/healthz" >/dev/null 2>&1; then
   fi
 fi
 
-# 7. Start Python Scientific Service (:8001)
+# 7. Start Python Scientific Service (:8001) with strict contract & stale-process verification
+verify_scientific_contract() {
+  local tok="${SCI_INTERNAL_TOKEN:-}"
+  local hdr=()
+  if [[ -n "$tok" ]]; then
+    hdr=(-H "X-Genesis-Internal-Token: $tok")
+  fi
+  curl -fsS --max-time 2 ${hdr[@]+"${hdr[@]}"} "http://127.0.0.1:${SCI_PORT}/contracts/status" >/dev/null 2>&1 || return 1
+  local schema_json
+  schema_json="$(curl -fsS --max-time 2 ${hdr[@]+"${hdr[@]}"} "http://127.0.0.1:${SCI_PORT}/openapi.json" 2>/dev/null || true)"
+  echo "$schema_json" | grep -q '"/compute/analyze-dataset"' || return 1
+  echo "$schema_json" | grep -q '"/extract"' || return 1
+  return 0
+}
+
 status=0
 check_port_available_or_managed "scientific" "$SCI_PORT" || status=$?
-if [[ "$status" -eq 2 ]]; then
-  if ! curl -fsS --max-time 2 "http://127.0.0.1:${SCI_PORT}/health" >/dev/null 2>&1; then
-    fail "Port conflict on Python scientific port $SCI_PORT."
+if [[ "$status" -ne 0 ]]; then
+  if ! verify_scientific_contract; then
+    existing_sci_pids="$(lsof -tiTCP:"$SCI_PORT" -sTCP:LISTEN 2>/dev/null || true)"
+    all_genesis_sci=true
+    for spid in $existing_sci_pids; do
+      scmd="$(ps -p "$spid" -o command= 2>/dev/null || true)"
+      if [[ "$scmd" == *"genesis_scientific.app"* ]] && [[ "$scmd" == *"genesis-research-lab"* || "$scmd" == *"services/scientific"* ]]; then
+        continue
+      fi
+      all_genesis_sci=false
+    done
+    if [[ "$all_genesis_sci" == "true" ]] && [[ -n "$existing_sci_pids" ]]; then
+      echo "Restarting stale Genesis scientific service on :$SCI_PORT (PID $existing_sci_pids)..."
+      for spid in $existing_sci_pids; do
+        kill -TERM "$spid" 2>/dev/null || true
+      done
+      for _ in {1..16}; do
+        [[ -z "$(lsof -tiTCP:"$SCI_PORT" -sTCP:LISTEN 2>/dev/null || true)" ]] && break
+        sleep 0.25
+      done
+      rm -f "$PID_DIR/scientific.pid"
+      status=0
+    else
+      fail "Port conflict or incompatible process on scientific port $SCI_PORT (PID: ${existing_sci_pids:-unknown}). Stop it or adjust SCI_SERVICE_PORT."
+    fi
   fi
-elif [[ "$status" -eq 0 ]]; then
+fi
+
+if [[ "$status" -eq 0 ]]; then
   echo "Starting Python Scientific Service on 127.0.0.1:$SCI_PORT..."
   (
     cd "$REPO_ROOT/services/scientific"
@@ -210,6 +248,7 @@ elif [[ "$status" -eq 0 ]]; then
     sleep 0.25
   done
   curl -fsS --max-time 2 "http://127.0.0.1:${SCI_PORT}/health" >/dev/null 2>&1 || fail "Python Scientific Service failed health check."
+  verify_scientific_contract || fail "Python Scientific Service missing /contracts/status or /compute/analyze-dataset."
 fi
 
 # 8. Start Genesis API (:3001)

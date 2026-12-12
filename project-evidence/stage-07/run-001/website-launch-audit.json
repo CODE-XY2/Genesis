@@ -4,6 +4,8 @@
   "sitemapXml": true,
   "ogImage": true,
   "custom404": true,
-  "mobileNav": true,
+  "minimalHeader": true,
+  "researchBlocks": true,
+  "webglAndReducedMotion": true,
   "zeroOverflow": true
 }

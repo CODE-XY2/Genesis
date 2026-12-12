@@ -27,9 +27,10 @@ Genesis Research Lab has passed its Stage 7 release gate across security hardeni
 
 ## 3. Website Quality Status — **PASS**
 
-- Added responsive public mobile navigation drawer, clickable brand logo links, custom `not-found.tsx` (HTTP `404`), SVG icon (`icon.svg`), dynamic Open Graph card (`opengraph-image.tsx`), `robots.ts` & `X-Robots-Tag: noindex, nofollow, noarchive` on `/app/*` and auth routes, and `sitemap.ts`.
-- Removed all temporary demo contact placeholders (`testmail@gmail.com`) and added accessible contact validation, honeypot spam protection, and double-submit guard.
-- Playwright verified zero desktop (`1440px`) and mobile (`375px`) horizontal overflow, custom 404, mobile navigation, and zero console/page/5xx errors in workspace execution (`tests/stage-7/website-launch-audit.mjs`, `tests/stage-6/stage6-ui-verify.mjs`).
+- Removed the horizontal `<header>` bar on `/` in favor of a clickable Genesis logo pinned fixed at the extreme top-right without any boxed container (`[data-testid="landing-fixed-logo"]`, visible while scrolling without covering content) and a single top **Open App** CTA (`/app` or `/login?next=%2Fapp`) that scrolls away naturally, keeping all navigation links (`Platform`, `Workflow`, `Documentation / Resources`, policies, `Contact / Support`) in `PublicFooter`.
+- Upgraded WebGL scientific particle animations (`ParticleMorphStage.tsx`): ~1.3x individual oscillation amplitude with three smooth harmonics + moderate kinetic pace, extended gradual `~1.5–2.0s` scroll-synchronized transitions (`0.05..0.89` with outward swirl dispersal across Sphere -> `30°` rotating DNA Helix -> Scientific Flask -> centered Atom with 3 inclined rotating/revolving elliptical rings and gentle global rotation), dynamic light/dark theme color sync, and OS `prefers-reduced-motion` fallback (`-30°` SVG tilt).
+- Added concise **Research Control** and **Verifiable Research** editorial blocks on `/` (three points each), removed all temporary demo contact placeholders (`testmail@gmail.com`), and shipped custom `not-found.tsx` (`404`), `icon.svg`, `opengraph-image.tsx`, `robots.ts` & `X-Robots-Tag: noindex`, and `sitemap.ts`.
+- Playwright verified zero desktop (`1440px`) and mobile (`375px`) horizontal overflow, fixed top-right logo & scrolling-away `Open App`, WebGL & light/dark toggle contrast, `prefers-reduced-motion` fallback, custom 404, and zero console/page/5xx errors (`tests/stage-7/website-launch-audit.mjs`, `tests/stage-6/stage6-ui-verify.mjs`).
 
 ---
 
