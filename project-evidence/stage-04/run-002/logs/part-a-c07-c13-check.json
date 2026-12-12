@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-12-12T09:47:39.926Z",
+  "envCredentials": {
+    "DAYTONA_API_KEY": {
+      "present": true,
+      "configured": false,
+      "len": 28
+    },
+    "PARALLEL_API_KEY": {
+      "present": true,
+      "configured": false,
+      "len": 29
+    },
+    "TRUEFORGE_API_KEY": {
+      "present": true,
+      "configured": true,
+      "len": 40
+    },
+    "GENESIS_MCP_AUTH_TOKEN": {
+      "present": true,
+      "configured": true,
+      "len": 40
+    }
+  },
+  "standalone8790": {
+    "reachable": true,
+    "health": {
+      "status": "ok",
+      "version": "0.189.0"
+    },
+    "mcpNames": [
+      "deepwiki",
+      "exa",
+      "github",
+      "linear",
+      "parallel-web",
+      "sentry"
+    ],
+    "sandboxProviderType": "daytona",
+    "sandboxApiKeyRedactedPresent": true,
+    "webSearchProviderName": "parallel",
+    "webSearchApiKeyRedactedPresent": true
+  },
+  "hosted8791": {
+    "healthy": true,
+    "mcpServers": [
+      "deepwiki",
+      "exa",
+      "genesis-mcp",
+      "parallel-web"
+    ],
+    "sandboxProvider": "UNCONFIGURED",
+    "webSearchProvider": "UNCONFIGURED"
+  },
+  "c07": {
+    "status": "PARTIAL",
+    "daytonaCredentialConfigured": false,
+    "hostPathRejected": true,
+    "executionBoundaryRejectedWithoutHostFallback": true,
+    "outcome": {
+      "executed": false,
+      "code": "SERVICE_UNAVAILABLE",
+      "status": 503,
+      "message": "DAYTONA_API_KEY is missing or still set to a placeholder. Configure a real DAYTONA_API_KEY in .env to run hosted Daytona sandboxes; host execution is prohibited."
+    },
+    "ownerActionRequired": "Set real DAYTONA_API_KEY in .env (standalone :8790 holds owner masked key dtn-***-369; API redacts plaintext)."
+  },
+  "c13": {
+    "status": "PARTIAL",
+    "exa": {
+      "status": "PASS",
+      "registeredTools": [
+        "web_search_exa",
+        "web_fetch_exa"
+      ],
+      "liveBytes": 3064,
+      "isError": false
+    },
+    "deepwiki": {
+      "status": "PASS",
+      "registeredTools": [
+        "ask_wiki_question",
+        "read_wiki_contents",
+        "read_wiki_structure"
+      ],
+      "liveBytes": 1771,
+      "isError": false
+    },
+    "parallel": {
+      "status": "PARTIAL",
+      "envKeyConfigured": false,
+      "standalone8790Configured": true,
+      "hosted8791BuiltInWebSearchConfigured": false,
+      "remoteFreeTierMcpTools": [
+        "web_search",
+        "web_fetch",
+        "send_feedback"
+      ],
+      "remoteAnonymousMcpProbe": {
+        "ok": true,
+        "isError": false,
+        "liveBytes": 28853,
+        "sample": "[{\"type\":\"text\",\"text\":\"{\\n  \\\"search_id\\\": \\\"search_ce2f29a5aae01385fc650a41acdddb22\\\",\\n  \\\"results\\\": [\\n    {\\n      \\\"url\\\": \\\"https://www.iso.org/standard/78801.html\\\",\\n      \\\"title\\\": \\\" ISO 9806:2025 - Solar energy — Solar thermal collectors — Test methods\\\",\\n      \\\"publish_date\\\": \\\"202"
+      },
+      "ownerActionRequired": "Set real PARALLEL_API_KEY in .env so hosted TrueForge & Genesis Parallel adapter authenticate cleanly without anonymous free-tier limits."
+    }
+  }
+}
