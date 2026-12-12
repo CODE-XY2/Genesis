@@ -1,0 +1,29 @@
+ Network genesis-research-lab-infra_default Creating 
+ Volume genesis_redisdata Creating 
+ Volume genesis_pgdata Creating 
+ Volume genesis_redisdata Creating 
+ Network genesis-research-lab-infra_default Creating 
+ Volume genesis_pgdata Creating 
+ Volume genesis_redisdata Created 
+ Volume genesis_redisdata Created 
+ Volume genesis_pgdata Created 
+ Volume genesis_pgdata Created 
+ Network genesis-research-lab-infra_default Created 
+ Network genesis-research-lab-infra_default Created 
+ Container genesis_redis Creating 
+ Container genesis_postgres Creating 
+ Container genesis_redis Created 
+ Container genesis_postgres Created 
+ Container genesis_postgres Starting 
+ Container genesis_redis Starting 
+ Container genesis_postgres Started 
+ Container genesis_redis Started 
+ Container genesis_redis Waiting 
+ Container genesis_postgres Waiting 
+ Container genesis_postgres Healthy 
+ Container genesis_redis Healthy 
+genesis_redis	redis:7-alpine	Up 5 seconds (healthy)	127.0.0.1:6379->6379/tcp
+genesis_postgres	pgvector/pgvector:pg17	Up 5 seconds (healthy)	127.0.0.1:5432->5432/tcp
+ genesis_app | genesis | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
+ trueforge   | genesis | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
+PONG

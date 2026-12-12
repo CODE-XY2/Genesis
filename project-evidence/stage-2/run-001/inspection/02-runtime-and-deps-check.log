@@ -1,0 +1,38 @@
+=== INSTALLED NPM PACKAGE VERSIONS ===
+hono 5.0.1
+better-auth 1.7.30
+drizzle-orm 0.45.4
+zod 4.6.7
+pg 8.23.1
+=== CHECK BETTER-AUTH DRIZZLE ADAPTER & SCHEMA EXPORTS ===
+better-auth keys: [
+  'APIError',
+  'BASE_ERROR_CODES',
+  'BEARER_AUTHORIZATION_SCHEME',
+  'BetterAuthError',
+  'CLIENT_ASSERTION_TYPE',
+  'DPOP_AUTHORIZATION_SCHEME',
+  'DPOP_PROOF_TYPE',
+  'DPOP_SIGNING_ALGORITHMS',
+  'ENV',
+  'HIDE_METADATA',
+  'PRIVATE_KEY_JWT_SIGNING_ALGORITHMS',
+  'RESERVED_AUTHORIZATION_PARAMS',
+  'RESERVED_AUTHORIZATION_PARAMS_SET',
+  'TTY_COLORS',
+  'accountSchema',
+  'additionalAuthorizationParamsSchema',
+  'applyDefaultAccessTokenExpiry',
+  'authorizationCodeRequest',
+  'betterAuth',
+  'clientCredentialsToken'
+]
+drizzle adapter keys: [ 'drizzleAdapter' ]
+=== CHECK LIVE OLLAMA EMBEDDING DIMENSION (qwen3-embedding:0.6b) ===
+model: qwen3-embedding:0.6b vectors: 1 dim: 1024
+=== DOCKER IMAGES & FREE PORTS ===
+curlimages/curl:latest	38.1MB
+pgvector/pgvector:pg17	711MB
+redis:7-alpine	59.3MB
+postgres:15-alpine	408MB
+pgvector/pgvector:pg16	640MB

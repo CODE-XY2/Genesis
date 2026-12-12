@@ -1,0 +1,66 @@
+=== GIT STATE ===
+/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+main
+e02ef1dd0d36172a57e0753896ab200d764b4fe2
+origin	https://github.com/SidzArt/genesis-research-lab.git (fetch)
+origin	https://github.com/SidzArt/genesis-research-lab.git (push)
+?? project-evidence/stage-1/run-002/GITHUB_PUSH_REPORT.md
+?? project-evidence/stage-1/run-002/GIT_BASELINE.md
+?? project-evidence/stage-2/
+=== INSTALLED WORKSPACE VERSIONS ===
+package.json { name: 'genesis-research-lab', deps: undefined, devDeps: undefined }
+packages/contracts/package.json {
+  name: '@genesis/contracts',
+  deps: { zod: '^4.6.7' },
+  devDeps: { typescript: '^7.0.2' }
+}
+packages/database/package.json {
+  name: '@genesis/database',
+  deps: { 'drizzle-orm': '^0.45.4', pg: '^8.23.1' },
+  devDeps: { '@types/pg': '^8.23.1', typescript: '^7.0.2' }
+}
+packages/shared/package.json {
+  name: '@genesis/shared',
+  deps: { zod: '^4.6.7' },
+  devDeps: { '@types/node': '^22.14.0', typescript: '^7.0.2' }
+}
+apps/api/package.json {
+  name: '@genesis/api',
+  deps: {
+    '@genesis/contracts': '*',
+    '@genesis/database': '*',
+    '@genesis/shared': '*',
+    '@hono/node-server': '^2.1.11',
+    'better-auth': '^1.7.30',
+    'drizzle-orm': '^0.45.4',
+    hono: '^5.0.1',
+    zod: '^4.6.7'
+  },
+  devDeps: { '@types/node': '^22.14.0', tsx: '^4.19.3', typescript: '^7.0.2' }
+}
+apps/web/package.json {
+  name: '@genesis/web',
+  deps: {
+    '@genesis/contracts': '*',
+    '@genesis/shared': '*',
+    'class-variance-authority': '^0.7.1',
+    clsx: '^2.1.1',
+    'lucide-react': '^0.511.0',
+    next: '^16.5.1',
+    react: '^19.3.1',
+    'react-dom': '^19.3.1',
+    'tailwind-merge': '^3.3.0'
+  },
+  devDeps: {
+    '@tailwindcss/postcss': '^4.1.0',
+    '@types/node': '^22.14.0',
+    '@types/react': '^19.1.0',
+    '@types/react-dom': '^19.1.0',
+    tailwindcss: '^4.1.0',
+    typescript: '^7.0.2'
+  }
+}
+=== DOCKER STATUS ===
+campusmind-db	pgvector/pgvector:pg16	Exited (0) 2 months ago	
+=== STAGE 2 PDF INFO ===
+-rw-r--r--@ 1 siddharthwaikar  staff   857K Dec 12 10:24 /Users/siddharthwaikar/Downloads/Genesis/7gude/Stage_2_Genesis_Database_Backend_Foundation.pdf
