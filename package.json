@@ -18,6 +18,9 @@
     "lint": "npm run lint --workspaces --if-present",
     "build": "npm run build -w @genesis/shared && npm run build -w @genesis/contracts && npm run build -w @genesis/database && npm run build -w @genesis/api && npm run build -w @genesis/web",
     "test": "node --test tests/stage-1/*.test.mjs",
+    "test:stage2": "node --test --test-concurrency=1 tests/stage-2/*.test.mjs",
+    "db:migrate": "npm run db:migrate -w @genesis/database",
+    "db:status": "npm run db:status -w @genesis/database",
     "verify:env": "node scripts/verify-env.mjs",
     "contracts:export": "node scripts/export-contract-schemas.mjs",
     "sci:check": "services/scientific/.venv/bin/python -m pytest tests/stage-1/test_scientific_foundation.py"
