@@ -47,7 +47,7 @@ export async function ensureUserProfileAndPreferences(
 }
 
 export function createAuthInstance(db: GenesisDb, env: AppEnvConfig) {
-  const isProd = env.NODE_ENV === "production";
+  const useHttpsCookies = env.BETTER_AUTH_URL.startsWith("https://");
   const trustedOrigins = Array.from(
     new Set([env.CORS_ORIGIN, env.BETTER_AUTH_URL, "http://127.0.0.1:3000", "http://localhost:3000"]),
   );
@@ -96,7 +96,7 @@ export function createAuthInstance(db: GenesisDb, env: AppEnvConfig) {
       },
     },
     advanced: {
-      useSecureCookies: isProd,
+      useSecureCookies: useHttpsCookies,
       ipAddress: {
         ipAddressHeaders: ["x-forwarded-for", "x-real-ip"],
       },

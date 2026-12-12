@@ -85,7 +85,7 @@ export default function LandingPage() {
     : "/login?next=%2Fapp%2Fresearch%3Fnew%3D1";
 
   return (
-    <div className="relative min-h-screen bg-[var(--genesis-bg)] text-[var(--genesis-text)]">
+    <div className="relative min-h-screen overflow-x-hidden bg-[var(--genesis-bg)] text-[var(--genesis-text)]">
       <PublicHeader
         showSectionLinks
         startHref="/login"

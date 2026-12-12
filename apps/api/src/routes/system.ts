@@ -14,6 +14,7 @@ import {
   MAX_UPLOAD_FILE_BYTES,
 } from "@genesis/shared";
 import { getRequestId, jsonSuccess } from "../lib/responses.js";
+import { createRequireSystemAdminMiddleware } from "../middleware/auth.js";
 import type { Stage2Runtime } from "../runtime.js";
 import { listGenesisAgentRegistry } from "../services/agent-runtime.js";
 
@@ -98,12 +99,22 @@ export function createSystemRoutes(runtime?: Stage2Runtime): Hono {
         checkPostgresConnectivity(runtime.pool).catch((err) => ({
           ok: false,
           pgvectorVersion: null,
-          error: err instanceof Error ? err.message : String(err),
+          error:
+            runtime.env.NODE_ENV === "production"
+              ? "PostgreSQL connectivity check failed."
+              : err instanceof Error
+                ? err.message
+                : String(err),
         })),
         runtime.queues.getHealth().catch((err) => ({
           ok: false,
           globalInferenceConcurrencyInvariant: GLOBAL_INFERENCE_CONCURRENCY,
-          error: err instanceof Error ? err.message : String(err),
+          error:
+            runtime.env.NODE_ENV === "production"
+              ? "Redis connectivity check failed."
+              : err instanceof Error
+                ? err.message
+                : String(err),
         })),
       ]);
 
@@ -114,7 +125,12 @@ export function createSystemRoutes(runtime?: Stage2Runtime): Hono {
       } catch (err) {
         pythonStatus = {
           ok: false,
-          error: err instanceof Error ? err.message : String(err),
+          error:
+            runtime.env.NODE_ENV === "production"
+              ? "Scientific service connectivity check failed."
+              : err instanceof Error
+                ? err.message
+                : String(err),
         };
       }
 
@@ -177,6 +193,17 @@ export function createAuthenticatedSystemRoutes(runtime: Stage2Runtime): Hono {
       active_count: diagnostics.activeCount,
       max_observed_concurrent: diagnostics.maxObservedConcurrent,
       active_lease: lease,
+    });
+  });
+
+  // Fail-closed system administrator diagnostics route (403 for all standard Researcher accounts)
+  router.get("/admin/overview", createRequireSystemAdminMiddleware(), async (c) => {
+    const readiness = await runtime.daytona.checkReadiness(5_000);
+    return jsonSuccess(c, {
+      node_env: runtime.env.NODE_ENV,
+      global_inference_concurrency: GLOBAL_INFERENCE_CONCURRENCY,
+      daytona_ready: readiness.ok,
+      daytona_status: readiness.status,
     });
   });
 

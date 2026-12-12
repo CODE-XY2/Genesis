@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
@@ -12,12 +15,14 @@ export function PublicHeader({
   startHref?: string;
   authenticated?: boolean;
 }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--genesis-border)] bg-[var(--genesis-surface-glass)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[var(--genesis-text)]"
+          className="flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[var(--genesis-text)] focus-visible:outline-2 focus-visible:outline-[var(--genesis-accent)]"
         >
           <BrandMark className="h-5 w-5" />
           <span>Genesis Research Lab</span>
@@ -51,8 +56,64 @@ export function PublicHeader({
           >
             {authenticated ? "Open App" : "Log in"}
           </Link>
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-surface)] text-[var(--genesis-text)] md:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          data-testid="public-mobile-nav"
+          className="border-t border-[var(--genesis-border)] bg-[var(--genesis-surface)] px-4 py-3 md:hidden"
+        >
+          <ul className="flex flex-col gap-1.5 text-sm font-medium text-[var(--genesis-text)]">
+            <li>
+              <Link
+                href={showSectionLinks ? "#platform" : "/#platform"}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
+              >
+                Platform
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={showSectionLinks ? "#workflow" : "/#workflow"}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
+              >
+                Workflow
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={showSectionLinks ? "#resources" : "/#resources"}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
+              >
+                Resources
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-lg px-3 py-2 hover:bg-[var(--genesis-bg)]"
+              >
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
@@ -62,10 +123,13 @@ export function PublicFooter() {
     <footer className="border-t border-[var(--genesis-border)] bg-[var(--genesis-bg)] py-12">
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6">
         <div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--genesis-text)]">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--genesis-text)] hover:text-[var(--genesis-accent)]"
+          >
             <BrandMark className="h-5 w-5" />
             <span>Genesis Research Lab</span>
-          </div>
+          </Link>
           <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-[var(--genesis-muted)]">
             General-purpose scientific research workspace built for multi-source evidence,
             human-approved planning and traceable deliverables.
@@ -127,14 +191,13 @@ export function PublicFooter() {
             </li>
           </ul>
           <p className="mt-4 text-[11px] text-[var(--genesis-muted)]">
-            Support placeholder:{" "}
+            Workspace support:{" "}
             <a
-              href="mailto:testmail@gmail.com"
+              href="mailto:support@genesis-research.local"
               className="underline decoration-[var(--genesis-border)] underline-offset-4 hover:text-[var(--genesis-text)]"
             >
-              testmail@gmail.com
-            </a>{" "}
-            (temporary demo address — not monitored)
+              support@genesis-research.local
+            </a>
           </p>
         </div>
       </div>
@@ -161,7 +224,7 @@ export function PublicInfoLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--genesis-bg)] text-[var(--genesis-text)]">
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-[var(--genesis-bg)] text-[var(--genesis-text)]">
       <PublicHeader />
       <main className="mx-auto w-full max-w-[780px] flex-1 px-4 py-12 sm:px-6">
         <p className="text-xs font-medium tracking-wider text-[var(--genesis-accent)] uppercase">

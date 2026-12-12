@@ -23,7 +23,12 @@
     "db:status": "npm run db:status -w @genesis/database",
     "verify:env": "node scripts/verify-env.mjs",
     "contracts:export": "node scripts/export-contract-schemas.mjs",
-    "sci:check": "services/scientific/.venv/bin/python -m pytest tests/stage-1/test_scientific_foundation.py"
+    "sci:check": "services/scientific/.venv/bin/python -m pytest tests/stage-1/test_scientific_foundation.py",
+    "start:lab": "bash scripts/genesis-start.sh",
+    "stop:lab": "bash scripts/genesis-stop.sh",
+    "astra:provision": "node scripts/astra-account.mjs provision",
+    "astra:show": "node scripts/astra-account.mjs show",
+    "astra:reset": "node scripts/astra-account.mjs reset"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0"

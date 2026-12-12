@@ -1,0 +1,64 @@
+{
+  "stage": "stage-06",
+  "executedAt": "2026-12-12T13:30:45.745Z",
+  "daytonaCredentialConfigured": true,
+  "parallelCredentialConfigured": false,
+  "acceptance": {
+    "COL-01": {
+      "status": "PASS",
+      "viewerRoleEnforced": true
+    },
+    "WF-01": {
+      "status": "PASS",
+      "planVersion": 1,
+      "gate1InteractionId": "9580bc53-e20e-4272-8d5f-5fbbe24acc88"
+    },
+    "WF-02": {
+      "status": "PASS",
+      "gate2InteractionId": "d97a89aa-57bb-457b-9d31-0a626714d7fb",
+      "checkpointId": "5ffd5980-395f-41b9-87bc-dc62fcbb3090"
+    },
+    "DAY-01": {
+      "status": "PASS",
+      "liveSandboxExecuted": true,
+      "sandboxId": "b47be021-d7ee-408b-a0b1-d1503e313126",
+      "outputArtifactCount": 1,
+      "failClosedBoundaryVerified": true
+    },
+    "OUT-01": {
+      "status": "PASS",
+      "deliverableCount": 6
+    },
+    "WF-05": {
+      "status": "PASS",
+      "finalStatus": "completed",
+      "reopenedAndAccepted": true
+    },
+    "WF-03": {
+      "status": "PASS",
+      "skippedCount": 3
+    },
+    "MEM-01..08": {
+      "status": "PASS",
+      "rollingSummaries": 1,
+      "nonDestructiveVersion": 3,
+      "antiDeadlockMcpVerified": true,
+      "crossProjectPrivacyEnforced": true
+    },
+    "WF-04": {
+      "status": "PASS",
+      "maxObservedConcurrent": 1,
+      "timelineEntries": 37
+    },
+    "TF-01": {
+      "status": "PASS",
+      "allowPath": "PASS",
+      "denyPath": "PASS"
+    },
+    "EVT-01": {
+      "status": "PASS",
+      "replayedFromSeq": 13,
+      "totalEvents": 25
+    }
+  }
+}

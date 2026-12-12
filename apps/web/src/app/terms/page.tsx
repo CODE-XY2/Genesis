@@ -36,11 +36,11 @@ export default function TermsOfUsePage() {
 
       <section id="availability" className="space-y-2">
         <h2 className="text-base font-semibold text-[var(--genesis-text)]">
-          3. Local Development Availability
+          3. Deployment Governance
         </h2>
         <p>
-          This notice serves as placeholder legal structure during staged development and should be
-          reviewed by legal counsel prior to external deployment.
+          Workspace administrators govern project membership, external provider credentials, and
+          isolated sandbox execution policies for their deployment environment.
         </p>
       </section>
     </PublicInfoLayout>

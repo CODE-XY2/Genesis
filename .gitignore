@@ -49,3 +49,9 @@ backups/
 
 # Private research inputs inside evidence if ever placed
 project-evidence/**/private-*
+
+# Stage 7 local demo credentials, runtime PIDs & packaged installers (never commit)
+.genesis-*.local
+.genesis-runtime/
+dist-packages/
+*.dmg

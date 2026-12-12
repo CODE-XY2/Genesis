@@ -21,7 +21,10 @@ export function createCorsMiddleware(env: AppEnvConfig): MiddlewareHandler {
   });
 }
 
-export function createSecurityAndRequestContextMiddleware(): MiddlewareHandler {
+export function createSecurityAndRequestContextMiddleware(env?: AppEnvConfig): MiddlewareHandler {
+  const enableHsts = Boolean(
+    env && (env.NODE_ENV === "production" || env.BETTER_AUTH_URL.startsWith("https://")),
+  );
   return async (c, next) => {
     const incomingId = c.req.header("x-request-id");
     const requestId =
@@ -37,6 +40,12 @@ export function createSecurityAndRequestContextMiddleware(): MiddlewareHandler {
     c.header("x-content-type-options", "nosniff");
     c.header("x-frame-options", "DENY");
     c.header("referrer-policy", "no-referrer");
+    c.header("permissions-policy", "camera=(), geolocation=(), payment=()");
+    c.header("x-permitted-cross-domain-policies", "none");
+    c.header("content-security-policy", "default-src 'none'; frame-ancestors 'none'");
+    if (enableHsts && env?.BETTER_AUTH_URL.startsWith("https://")) {
+      c.header("strict-transport-security", "max-age=31536000; includeSubDomains");
+    }
 
     const durationMs = Math.round((performance.now() - startedAt) * 100) / 100;
     if (process.env.GENESIS_ACCESS_LOGS === "1") {

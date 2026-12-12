@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "pageErrors": [],
+  "failed5xx": [],
+  "screenshots": [
+    "01-gate1-plan-approval.png",
+    "02-gate3-deliverables.png",
+    "03-details-checkpoints-memory.png",
+    "04-completed-workspace.png"
+  ]
+}

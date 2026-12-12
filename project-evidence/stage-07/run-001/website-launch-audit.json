@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "robotsTxt": true,
+  "sitemapXml": true,
+  "ogImage": true,
+  "custom404": true,
+  "mobileNav": true,
+  "zeroOverflow": true
+}

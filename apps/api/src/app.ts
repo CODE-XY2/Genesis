@@ -37,7 +37,7 @@ export function createFoundationApp(): Hono {
 export function createStage2App(runtime: Stage2Runtime): Hono {
   const app = new Hono();
 
-  app.use("*", createSecurityAndRequestContextMiddleware());
+  app.use("*", createSecurityAndRequestContextMiddleware(runtime.env));
   app.use("*", createCorsMiddleware(runtime.env));
   app.use("*", createJsonSizeLimitMiddleware(1_048_576));
 
@@ -76,8 +76,15 @@ export function createStage2App(runtime: Stage2Runtime): Hono {
   );
   app.on(["GET", "POST"], "/api/auth/*", (c) => runtime.auth.handler(c.req.raw));
 
-  // Protected /api/v1 routes
+  // Protected /api/v1 routes (with API rate limiting + authentication)
   const v1 = new Hono();
+  v1.use(
+    "*",
+    createRateLimitMiddleware({
+      windowMs: 60_000,
+      maxRequests: runtime.env.NODE_ENV === "test" ? 5000 : 240,
+    }),
+  );
   v1.use("*", createRequireAuthMiddleware(runtime.auth, runtime.db));
 
   v1.route("/me", createMeRoutes(runtime));
