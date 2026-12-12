@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "genesis.plan.v1"
+    },
+    "objective_summary": {
+      "type": "string",
+      "minLength": 3
+    },
+    "requires_human_gate": {
+      "type": "string",
+      "enum": [
+        "none",
+        "gate_1_plan",
+        "gate_2_intervention",
+        "gate_3_final"
+      ]
+    },
+    "planned_steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "target_agent": {
+            "type": "string",
+            "enum": [
+              "ATLAS",
+              "HYPATIA",
+              "ARCHIMEDES",
+              "NEWTON",
+              "GAUSS",
+              "DA_VINCI"
+            ]
+          },
+          "bounded_goal": {
+            "type": "string",
+            "minLength": 3
+          },
+          "depends_on": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "step_no",
+          "target_agent",
+          "bounded_goal",
+          "depends_on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stop_conditions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_id",
+    "objective_summary",
+    "requires_human_gate",
+    "planned_steps",
+    "stop_conditions"
+  ],
+  "additionalProperties": false
+}

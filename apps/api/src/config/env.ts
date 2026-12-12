@@ -25,6 +25,15 @@ const EnvSchema = z.object({
   SCI_REQUEST_TIMEOUT_MS: z.coerce.number().int().min(100).max(120_000).default(15_000),
   SCI_INTERNAL_TOKEN: z.string().optional(),
   OUTBOX_RETENTION_HOURS: z.coerce.number().int().min(1).default(168),
+  TRUEFORGE_BASE_URL: z.string().url().default("http://127.0.0.1:8791"),
+  TRUEFORGE_API_KEY: z.string().optional(),
+  GENESIS_MCP_URL: z.string().url().default("http://127.0.0.1:3002/mcp"),
+  GENESIS_MCP_AUTH_TOKEN: z.string().optional(),
+  OLLAMA_BASE_URL: z.string().url().default("http://127.0.0.1:11434"),
+  OLLAMA_DOCKER_BASE_URL: z.string().url().default("http://host.docker.internal:11434"),
+  OLLAMA_EMBEDDING_MODEL: z.string().min(1).default("qwen3-embedding:0.6b"),
+  DAYTONA_API_KEY: z.string().optional(),
+  PARALLEL_API_KEY: z.string().optional(),
 });
 
 export type AppEnvConfig = z.infer<typeof EnvSchema>;

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "hypatia.evaluation.v1"
+    },
+    "hypotheses": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 3
+          },
+          "support_level": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "inconclusive",
+              "contradicted",
+              "untested"
+            ]
+          },
+          "supporting_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "contradicting_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "hypothesis_id",
+          "statement",
+          "support_level",
+          "supporting_refs",
+          "contradicting_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "identified_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gap_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "required": [
+          "gap_id",
+          "severity",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_id",
+    "hypotheses",
+    "identified_gaps"
+  ],
+  "additionalProperties": false
+}

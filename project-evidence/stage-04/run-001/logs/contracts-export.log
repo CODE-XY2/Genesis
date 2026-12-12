@@ -1,0 +1,21 @@
+npm notice run genesis-research-lab@0.1.0 contracts:export
+npm notice run node scripts/export-contract-schemas.mjs
+{
+  "contractSchemaVersion": "1.0.0",
+  "outputDirectory": "packages/contracts/dist/schemas",
+  "exportedSchemas": [
+    "AgentHandoffEnvelope",
+    "AgentResultEnvelope",
+    "FeedbackReviewEnvelope",
+    "GenesisOrchestrationOutput",
+    "AtlasDiscoveryOutput",
+    "HypatiaEvaluationOutput",
+    "ArchimedesDesignOutput",
+    "NewtonCodeArtifact",
+    "GaussAnalysisOutput",
+    "DaVinciDeliverableOutput",
+    "ScientificAnalyzeRequest",
+    "ScientificAnalyzeResponse",
+    "WorkflowSseEvent"
+  ]
+}

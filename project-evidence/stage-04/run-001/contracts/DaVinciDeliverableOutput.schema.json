@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "da_vinci.deliverable.v1"
+    },
+    "deliverable_type": {
+      "type": "string",
+      "enum": [
+        "executive_brief",
+        "full_report",
+        "summary_note"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "sections": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body_markdown": {
+            "type": "string",
+            "minLength": 3
+          },
+          "cited_refs": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "heading",
+          "body_markdown",
+          "cited_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "acknowledged_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_id",
+    "deliverable_type",
+    "title",
+    "sections",
+    "acknowledged_limitations"
+  ],
+  "additionalProperties": false
+}

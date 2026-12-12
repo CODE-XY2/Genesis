@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "research_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "intake_planning",
+        "data_collection",
+        "gap_hypothesis_analysis",
+        "methodology_simulation_design",
+        "code_execution",
+        "data_processing_analysis",
+        "reporting",
+        "completed"
+      ]
+    },
+    "from_agent": {
+      "type": "string",
+      "enum": [
+        "GENESIS",
+        "ATLAS",
+        "HYPATIA",
+        "ARCHIMEDES",
+        "NEWTON",
+        "GAUSS",
+        "DA_VINCI"
+      ]
+    },
+    "to_agent": {
+      "type": "string",
+      "enum": [
+        "GENESIS",
+        "ATLAS",
+        "HYPATIA",
+        "ARCHIMEDES",
+        "NEWTON",
+        "GAUSS",
+        "DA_VINCI"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_instructions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "relevant_memory_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approved_plan_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_output_schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_budget": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "retry_policy": {
+      "type": "object",
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "backoff_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "max_attempts",
+        "backoff_ms"
+      ],
+      "additionalProperties": false
+    },
+    "checkpoint_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "research_id",
+    "workflow_run_id",
+    "stage",
+    "from_agent",
+    "to_agent",
+    "objective",
+    "task_instructions",
+    "input_artifact_refs",
+    "source_refs",
+    "relevant_memory_refs",
+    "approved_plan_version",
+    "constraints",
+    "allowed_tools",
+    "expected_output_schema",
+    "context_budget",
+    "timeout_ms",
+    "retry_policy",
+    "checkpoint_id"
+  ],
+  "additionalProperties": false
+}

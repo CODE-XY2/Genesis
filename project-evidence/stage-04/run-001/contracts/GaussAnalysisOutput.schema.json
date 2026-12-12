@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "gauss.analysis.v1"
+    },
+    "metrics": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "statistical_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "p_value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "check_name",
+          "passed",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sensitivity_summary": {
+      "type": "string",
+      "minLength": 3
+    },
+    "quantitatively_valid": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_id",
+    "metrics",
+    "statistical_checks",
+    "sensitivity_summary",
+    "quantitatively_valid"
+  ],
+  "additionalProperties": false
+}

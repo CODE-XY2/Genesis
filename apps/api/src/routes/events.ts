@@ -53,6 +53,7 @@ export function createEventRoutes(runtime: Stage2Runtime): Hono {
       const subscriber = runtime.outbox.createSubscriber();
       const channel = eventChannelForProject(projectId);
       let closed = false;
+      let heartbeatTimer: ReturnType<typeof setInterval> | undefined;
 
       const sendFormatted = async (evt: {
         id: string;
@@ -76,7 +77,10 @@ export function createEventRoutes(runtime: Stage2Runtime): Hono {
       const cleanup = async () => {
         if (closed) return;
         closed = true;
-        clearInterval(heartbeatTimer);
+        if (heartbeatTimer) {
+          clearInterval(heartbeatTimer);
+          heartbeatTimer = undefined;
+        }
         await subscriber.unsubscribe(channel).catch(() => undefined);
         await subscriber.quit().catch(() => undefined);
       };
@@ -133,7 +137,7 @@ export function createEventRoutes(runtime: Stage2Runtime): Hono {
         }
       }
 
-      const heartbeatTimer = setInterval(() => {
+      heartbeatTimer = setInterval(() => {
         if (closed) return;
         void stream
           .writeSSE({

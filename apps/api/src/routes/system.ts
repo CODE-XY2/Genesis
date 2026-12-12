@@ -15,6 +15,7 @@ import {
 } from "@genesis/shared";
 import { getRequestId, jsonSuccess } from "../lib/responses.js";
 import type { Stage2Runtime } from "../runtime.js";
+import { listGenesisAgentRegistry } from "../services/agent-runtime.js";
 
 export function createSystemRoutes(runtime?: Stage2Runtime): Hono {
   const router = new Hono();
@@ -154,6 +155,24 @@ export function createAuthenticatedSystemRoutes(runtime: Stage2Runtime): Hono {
   router.get("/queues/health", async (c) => {
     const health = await runtime.queues.getHealth();
     return jsonSuccess(c, health);
+  });
+
+  router.get("/agents", async (c) => {
+    const agents = await listGenesisAgentRegistry(runtime.db);
+    return jsonSuccess(c, { items: agents });
+  });
+
+  router.get("/inference-scheduler", async (c) => {
+    const [lease, diagnostics] = await Promise.all([
+      runtime.inferenceScheduler.inspectActiveLease(),
+      Promise.resolve(runtime.inferenceScheduler.getConcurrencyDiagnostics()),
+    ]);
+    return jsonSuccess(c, {
+      invariant_concurrency: diagnostics.invariantConcurrency,
+      active_count: diagnostics.activeCount,
+      max_observed_concurrent: diagnostics.maxObservedConcurrent,
+      active_lease: lease,
+    });
   });
 
   return router;

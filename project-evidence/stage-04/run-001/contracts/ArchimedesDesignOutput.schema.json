@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "archimedes.methodology.v1"
+    },
+    "methodology_summary": {
+      "type": "string",
+      "minLength": 3
+    },
+    "equations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "variables": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "independent",
+              "dependent",
+              "parameter",
+              "constraint"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "unit",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "simulation_required": {
+      "type": "boolean"
+    },
+    "expected_outputs": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_id",
+    "methodology_summary",
+    "equations",
+    "variables",
+    "assumptions",
+    "simulation_required",
+    "expected_outputs"
+  ],
+  "additionalProperties": false
+}

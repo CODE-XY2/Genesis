@@ -1,0 +1,286 @@
+{
+  "timestamp": "2026-12-12T09:27:46.870Z",
+  "hostedTrueForgeUrl": "http://127.0.0.1:8791",
+  "genesisMcpUrl": "http://127.0.0.1:3002/mcp",
+  "aiChecks": {
+    "AI-01": {
+      "status": "PASS",
+      "countInTrueForge": 7,
+      "countInPostgres": 7,
+      "agents": [
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "genesis",
+          "trueforgeAgentId": "01m9mrp3x4k2hba6mwz4rh7xt7",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/qwen-3-5-4b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        },
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "atlas",
+          "trueforgeAgentId": "01m9mrp3xabdcmf7xmrpm08pv5",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/qwen-3-5-4b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        },
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "hypatia",
+          "trueforgeAgentId": "01m9mrp3xdmc2ar8p60e49yg5d",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/qwen-3-5-4b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        },
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "archimedes",
+          "trueforgeAgentId": "01m9mrp3xht34e3y1c4dagzzp7",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/qwen-3-5-4b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        },
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "newton",
+          "trueforgeAgentId": "01m9mrp3xkdnnnvebg5tn0vph5",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/qwen-2-5-coder-7b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        },
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "gauss",
+          "trueforgeAgentId": "01m9mrp3xp5q0bz80w860ww5pb",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/gemma-4-e-4b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        },
+        {
+          "canonicalAgentKey": "[REDACTED]",
+          "trueforgeAgentName": "da-vinci",
+          "trueforgeAgentId": "01m9mrp3xsep5bazjrgqd490g8",
+          "modelProviderId": "ollama-local",
+          "modelIdentifier": "ollama-local/qwen-3-5-4b",
+          "configVersion": 1,
+          "dynamicSubAgentsEnabled": false,
+          "verificationStatus": "verified"
+        }
+      ]
+    },
+    "AI-06": {
+      "status": "PASS",
+      "verifiedDynamicSubAgentsEnabledValues": [
+        {
+          "name": "da-vinci",
+          "dynamicSubAgentsEnabled": false
+        },
+        {
+          "name": "gauss",
+          "dynamicSubAgentsEnabled": false
+        },
+        {
+          "name": "newton",
+          "dynamicSubAgentsEnabled": false
+        },
+        {
+          "name": "archimedes",
+          "dynamicSubAgentsEnabled": false
+        },
+        {
+          "name": "hypatia",
+          "dynamicSubAgentsEnabled": false
+        },
+        {
+          "name": "atlas",
+          "dynamicSubAgentsEnabled": false
+        },
+        {
+          "name": "genesis",
+          "dynamicSubAgentsEnabled": false
+        }
+      ]
+    },
+    "AI-02": {
+      "status": "PASS",
+      "agentResults": {
+        "GENESIS": {
+          "invocationId": "040bef1b-ca9c-40c5-adb5-4942e3e1ea51",
+          "trueforgeSessionId": "01m9ms8z66d8rzwz5e6r78dq4j",
+          "turnId": "01m9ms8z6mtd3xy43egmrgs91z",
+          "eventCursor": "01m9ms9mp2dmcm7xq7sen0meqd",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "genesis.plan.v1",
+          "structuredPayloadValid": true
+        },
+        "ATLAS": {
+          "invocationId": "346da761-cc04-4716-8e8e-e05b36b6202a",
+          "trueforgeSessionId": "01m9ms9mpswtzx4yv3r6hprycz",
+          "turnId": "01m9ms9mqf3twj80x3yxjn9rrt",
+          "eventCursor": "01m9msacqmzvj9x783xbdhb5g5",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "atlas.discovery.v1",
+          "structuredPayloadValid": true
+        },
+        "HYPATIA": {
+          "invocationId": "900bb2ed-0110-4196-9ccf-3b096087ffd7",
+          "trueforgeSessionId": "01m9msacr7m296jg644m25tzcf",
+          "turnId": "01m9msacrxncn72g56jqvd1jqv",
+          "eventCursor": "01m9msb2yrttnaxpma80wc48az",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "hypatia.evaluation.v1",
+          "structuredPayloadValid": true
+        },
+        "ARCHIMEDES": {
+          "invocationId": "d3c7b325-0368-4d0f-b39c-bc1d8ff34cd0",
+          "trueforgeSessionId": "01m9msb2zncjh8s830ce25a9jg",
+          "turnId": "01m9msb30dc3716f1qej09vswk",
+          "eventCursor": "01m9msby3pg9tn0bq1v8yazq7a",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "archimedes.methodology.v1",
+          "structuredPayloadValid": true
+        },
+        "NEWTON": {
+          "invocationId": "bee73a33-8ef8-468b-a601-50480196338f",
+          "trueforgeSessionId": "01m9msby494b3tx7yyqptb9jbj",
+          "turnId": "01m9msby4zsgycx8bqmyg5enw5",
+          "eventCursor": "01m9msc8h7937mecjqfncba4ez",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "newton.code_artifact.v1",
+          "structuredPayloadValid": true
+        },
+        "GAUSS": {
+          "invocationId": "46c0349a-2733-4b90-83ec-41651656f70b",
+          "trueforgeSessionId": "01m9msc8hm640hhn1fb01nft38",
+          "turnId": "01m9msc8j4stb1kd5s6186hkrd",
+          "eventCursor": "01m9mscgpp6jpacc5z32vv8dtv",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "gauss.analysis.v1",
+          "structuredPayloadValid": true
+        },
+        "DA_VINCI": {
+          "invocationId": "b4fdee85-b025-46d4-bca8-65290ab83f30",
+          "trueforgeSessionId": "01m9mscgqs8bgekjg3sfggr45t",
+          "turnId": "01m9mscgrsmv9prha48j8hvat8",
+          "eventCursor": "01m9msd2d29546gj9jfjwavn2b",
+          "fencingToken": "[REDACTED]",
+          "outputSchemaId": "da_vinci.deliverable.v1",
+          "structuredPayloadValid": true
+        }
+      }
+    },
+    "AI-04": {
+      "status": "PASS",
+      "reconciled": {
+        "invocationId": "040bef1b-ca9c-40c5-adb5-4942e3e1ea51",
+        "sessionId": "01m9ms8z66d8rzwz5e6r78dq4j",
+        "turnId": "01m9ms8z6mtd3xy43egmrgs91z",
+        "reconciledStatus": "completed",
+        "newEventsCount": 0,
+        "latestCursor": "01m9ms9mp2dmcm7xq7sen0meqd"
+      }
+    },
+    "AI-09": {
+      "status": "PASS",
+      "validatedInLiveTurn": true,
+      "unsafeArtifactRejected": true
+    },
+    "AI-03": {
+      "status": "PASS",
+      "disallowedToolBlocked": "TOOL_NOT_ALLOWED_FOR_AGENT"
+    },
+    "AI-07": {
+      "status": "PASS",
+      "missingAuthStatus": "[REDACTED]",
+      "invalidTokenStatus": "[REDACTED]",
+      "expiredCtxStatus": 403,
+      "spoofRejected": true,
+      "crossProjectBlocked": true,
+      "checkpointRetrieved": true
+    },
+    "AI-05": {
+      "status": "PASS",
+      "embeddingDimension": 1024,
+      "maxObservedConcurrent": 1,
+      "disjointIntervals": [
+        {
+          "jobKey": "[REDACTED]",
+          "kind": "embedding",
+          "fencingToken": "[REDACTED]",
+          "startedAtMs": 1797067803162,
+          "finishedAtMs": 1797067804232,
+          "activeDuringWindow": 1
+        },
+        {
+          "jobKey": "[REDACTED]",
+          "kind": "embedding",
+          "fencingToken": "[REDACTED]",
+          "startedAtMs": 1797067804292,
+          "finishedAtMs": 1797067804310,
+          "activeDuringWindow": 1
+        },
+        {
+          "jobKey": "[REDACTED]",
+          "kind": "agent_turn",
+          "fencingToken": "[REDACTED]",
+          "startedAtMs": 1797067804388,
+          "finishedAtMs": 1797067817916,
+          "activeDuringWindow": 1
+        }
+      ]
+    },
+    "AI-10": {
+      "status": "PASS",
+      "staleFencingToken": "[REDACTED]",
+      "recoveredFencingToken": "[REDACTED]",
+      "zombieReleaseBlocked": true
+    },
+    "AI-08": {
+      "status": "PASS",
+      "pendingNoOpVerified": true,
+      "allowExecutedCountDelta": 1,
+      "denyExecutedCountDelta": 0,
+      "allowTurnStatus": "done",
+      "denyTurnStatus": "done"
+    }
+  },
+  "connectionChecks": {
+    "C-07": {
+      "status": "PARTIAL",
+      "daytonaCredentialConfigured": false,
+      "note": "DAYTONA_API_KEY in .env is placeholder; controller validates & refuses host fallback cleanly"
+    },
+    "C-13": {
+      "status": "PARTIAL",
+      "exaTools": [
+        "web_search_exa",
+        "web_fetch_exa"
+      ],
+      "exaLiveResultBytes": 5514,
+      "parallelMcpTools": [
+        "web_search",
+        "web_fetch",
+        "send_feedback"
+      ],
+      "deepwikiTools": [
+        "ask_wiki_question",
+        "read_wiki_contents",
+        "read_wiki_structure"
+      ],
+      "parallelBuiltInProviderConfiguredInEnv": false,
+      "note": "Exa & DeepWiki remote MCPs execute live successfully; built-in Parallel web-search provider awaits real PARALLEL_API_KEY in .env (standalone :8790 holds owner key)."
+    }
+  }
+}

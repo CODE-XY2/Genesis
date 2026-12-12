@@ -17,10 +17,13 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@daytona/sdk": "^0.218.0",
     "@genesis/contracts": "*",
     "@genesis/database": "*",
     "@genesis/shared": "*",
     "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@truefoundry/trueforge-sdk": "^0.189.0",
     "better-auth": "^1.7.30",
     "bullmq": "^6.7.13",
     "drizzle-orm": "^0.45.4",

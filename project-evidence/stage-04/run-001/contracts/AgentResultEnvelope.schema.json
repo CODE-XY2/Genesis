@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_id": {
+      "type": "string",
+      "enum": [
+        "GENESIS",
+        "ATLAS",
+        "HYPATIA",
+        "ARCHIMEDES",
+        "NEWTON",
+        "GAUSS",
+        "DA_VINCI"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "concise_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "structured_result": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "validation_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "passed",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      }
+    },
+    "execution_metadata": {
+      "type": "object",
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "model_id",
+        "duration_ms",
+        "attempt"
+      ],
+      "additionalProperties": false
+    },
+    "recommended_next_action": {
+      "type": "string",
+      "enum": [
+        "continue",
+        "retry",
+        "reassign",
+        "return",
+        "skip",
+        "ask_human",
+        "complete"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "agent_id",
+    "status",
+    "concise_summary",
+    "structured_result",
+    "artifact_refs",
+    "source_refs",
+    "validation_checks",
+    "warnings",
+    "unresolved_gaps",
+    "memory_candidates",
+    "execution_metadata",
+    "recommended_next_action"
+  ],
+  "additionalProperties": false
+}

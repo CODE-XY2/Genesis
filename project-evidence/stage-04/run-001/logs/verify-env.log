@@ -1,0 +1,10 @@
+npm notice run genesis-research-lab@0.1.0 verify:env
+npm notice run node scripts/verify-env.mjs
+{
+  "templatePath": ".env.example",
+  "templateKeyCount": 44,
+  "requiredCoreOk": true,
+  "localEnvExists": true,
+  "localEnvPresentKeys": 44,
+  "localEnvMissingKeysCount": 0
+}

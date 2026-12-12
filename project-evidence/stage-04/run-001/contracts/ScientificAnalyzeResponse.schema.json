@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "count": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "mean": {
+      "type": "number"
+    },
+    "std": {
+      "type": "number"
+    },
+    "p_value_vs_zero": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "count",
+    "mean",
+    "std",
+    "p_value_vs_zero"
+  ],
+  "additionalProperties": false
+}

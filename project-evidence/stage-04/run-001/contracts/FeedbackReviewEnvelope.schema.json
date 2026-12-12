@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "feedback_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_agent_id": {
+      "type": "string",
+      "const": "GENESIS"
+    },
+    "target_agent_id": {
+      "type": "string",
+      "enum": [
+        "ATLAS",
+        "HYPATIA",
+        "ARCHIMEDES",
+        "NEWTON",
+        "GAUSS",
+        "DA_VINCI"
+      ]
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "minor",
+              "major",
+              "critical"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 3
+          },
+          "validation_status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "needs_revision"
+            ]
+          }
+        },
+        "required": [
+          "finding_id",
+          "evidence_ref",
+          "severity",
+          "description",
+          "validation_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overall_severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "minor",
+        "major",
+        "critical"
+      ]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "needs_revision"
+      ]
+    },
+    "required_corrections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "revision_attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "max_revisions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "accept",
+        "revise",
+        "blocked",
+        "escalate"
+      ]
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "feedback_id",
+    "reviewer_agent_id",
+    "target_agent_id",
+    "task_id",
+    "result_ref",
+    "findings",
+    "overall_severity",
+    "validation_status",
+    "required_corrections",
+    "revision_attempt",
+    "max_revisions",
+    "disposition",
+    "reviewed_at"
+  ],
+  "additionalProperties": false
+}

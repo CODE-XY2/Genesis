@@ -39,7 +39,12 @@ test("DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas 
   await adminPool.query(`CREATE DATABASE ${tempDbName}`);
   const testPool = new Pool({ connectionString: replaceDbInUrl(baseUrl, tempDbName) });
 
+  const tfPool = new Pool({ connectionString: replaceDbInUrl(baseUrl, "trueforge") });
   try {
+    const tfBefore = await tfPool.query(
+      `SELECT count(*)::int AS cnt FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog','information_schema')`,
+    );
+
     const res1 = await runGenesisMigrations(testPool);
     assert.equal(res1.migrationCount, 10);
     assert.deepEqual(res1.schemasVerified, [
@@ -65,17 +70,17 @@ test("DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas 
     assert.equal(pgStat.ok, true);
     assert.ok(pgStat.pgvectorVersion);
 
-    // Verify trueforge DB remains untouched
-    const tfPool = new Pool({ connectionString: replaceDbInUrl(baseUrl, "trueforge") });
-    try {
-      const tfTables = await tfPool.query(
-        `SELECT count(*)::int AS cnt FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog','information_schema')`,
-      );
-      assert.equal(tfTables.rows[0].cnt, 0);
-    } finally {
-      await tfPool.end();
-    }
+    // Verify trueforge DB remains untouched and holds zero Genesis schemas
+    const tfTables = await tfPool.query(
+      `SELECT count(*)::int AS cnt FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog','information_schema')`,
+    );
+    assert.equal(tfTables.rows[0].cnt, tfBefore.rows[0].cnt);
+    const tfGenesisSchemas = await tfPool.query(
+      `SELECT schema_name FROM information_schema.schemata WHERE schema_name IN ('auth','research','collaboration','knowledge','orchestration','audit')`,
+    );
+    assert.equal(tfGenesisSchemas.rows.length, 0);
   } finally {
+    await tfPool.end();
     await testPool.end();
     await adminPool.query(`DROP DATABASE IF EXISTS ${tempDbName} WITH (FORCE)`);
     await adminPool.end();
