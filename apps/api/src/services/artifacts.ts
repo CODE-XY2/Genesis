@@ -13,17 +13,21 @@ import {
   buildProjectScopedStorageKey,
   sanitizeClientFilename,
 } from "@genesis/shared";
-import { and, desc, eq, ilike, isNull, ne } from "drizzle-orm";
+import { and, desc, eq, ilike, isNull, ne, sql } from "drizzle-orm";
 import { emitProjectEventTx } from "../events/outbox.js";
 import {
   notFoundError,
   payloadTooLargeError,
+  unprocessableError,
   validationError,
 } from "../lib/errors.js";
-import { detectAndValidateMime } from "../storage/mime-check.js";
+import { inspectUploadedFile } from "../storage/mime-check.js";
 import type { ArtifactStorageAdapter } from "../storage/types.js";
 import { recordAuditEvent } from "./audit.js";
 import { resolveAndAuthorizeProjectAccess, withAuthorizedProjectTx } from "./rbac.js";
+import { assertSafePublicUrl } from "./ssrf-fetch.js";
+
+const DEFAULT_PROJECT_STORAGE_QUOTA_BYTES = 1_073_741_824;
 
 export async function registerUploadedArtifact(
   db: GenesisDb,
@@ -37,6 +41,7 @@ export async function registerUploadedArtifact(
     category: ArtifactCategory;
     displayName?: string;
     provenanceJson?: Record<string, unknown>;
+    maxProjectStorageBytes?: number;
     requestId?: string;
   },
 ) {
@@ -51,8 +56,29 @@ export async function registerUploadedArtifact(
     throw payloadTooLargeError(`Uploaded file exceeds ${MAX_UPLOAD_FILE_BYTES} bytes limit.`);
   }
 
+  const quotaLimit = options.maxProjectStorageBytes ?? DEFAULT_PROJECT_STORAGE_QUOTA_BYTES;
+  const usageRows = await db
+    .select({
+      usedBytes: sql<number>`COALESCE(SUM(${artifacts.sizeBytes}), 0)::bigint`,
+    })
+    .from(artifacts)
+    .where(and(eq(artifacts.researchId, options.projectId), isNull(artifacts.deletedAt)));
+  const currentUsed = Number(usageRows[0]?.usedBytes ?? 0);
+  if (currentUsed + options.data.byteLength > quotaLimit) {
+    throw payloadTooLargeError(
+      `Project disk quota (${quotaLimit} bytes) exceeded: currently using ${currentUsed} bytes.`,
+    );
+  }
+
   const safeFilename = sanitizeClientFilename(options.originalFilename);
-  const verifiedMime = detectAndValidateMime(options.data, options.claimedMime);
+  const inspection = inspectUploadedFile(options.data, safeFilename, options.claimedMime);
+  const initialStatus =
+    inspection.disposition === "quarantined"
+      ? "quarantined"
+      : inspection.disposition === "unsupported"
+        ? "unsupported"
+        : "uploaded";
+
   const artifactId = crypto.randomUUID();
   const storageKey = buildProjectScopedStorageKey(
     options.projectId,
@@ -73,13 +99,20 @@ export async function registerUploadedArtifact(
           createdBy: options.userId,
           category: options.category,
           originalFilename: safeFilename,
-          mimeType: verifiedMime,
+          mimeType: inspection.verifiedMime,
           sizeBytes: stored.sizeBytes,
           sha256: stored.sha256,
           storageKey: stored.storageKey,
           currentVersion: 1,
-          processingStatus: "uploaded",
-          provenanceJson: options.provenanceJson ?? {},
+          processingStatus: initialStatus,
+          quarantineReason: inspection.quarantineReason ?? null,
+          processingError: inspection.warning ?? null,
+          provenanceJson: {
+            ...(options.provenanceJson ?? {}),
+            claimed_mime: inspection.claimedMime ?? null,
+            verified_mime: inspection.verifiedMime,
+            disposition: inspection.disposition,
+          },
         })
         .returning();
 
@@ -91,7 +124,7 @@ export async function registerUploadedArtifact(
           versionNo: 1,
           storageKey: stored.storageKey,
           originalFilename: safeFilename,
-          mimeType: verifiedMime,
+          mimeType: inspection.verifiedMime,
           sizeBytes: stored.sizeBytes,
           sha256: stored.sha256,
           createdBy: options.userId,
@@ -105,8 +138,13 @@ export async function registerUploadedArtifact(
           artifactId,
           inputType: "file",
           displayName: options.displayName ?? safeFilename,
-          processingStatus: "uploaded",
-          metadataJson: { mime_type: verifiedMime, size_bytes: stored.sizeBytes },
+          processingStatus: initialStatus,
+          metadataJson: {
+            mime_type: inspection.verifiedMime,
+            size_bytes: stored.sizeBytes,
+            quarantine_reason: inspection.quarantineReason ?? null,
+            warning: inspection.warning ?? null,
+          },
           addedBy: options.userId,
         })
         .returning();
@@ -176,7 +214,13 @@ export async function appendArtifactVersion(
 
   const nextVersion = existing.currentVersion + 1;
   const safeFilename = sanitizeClientFilename(options.originalFilename);
-  const verifiedMime = detectAndValidateMime(options.data, options.claimedMime);
+  const inspection = inspectUploadedFile(options.data, safeFilename, options.claimedMime);
+  const nextStatus =
+    inspection.disposition === "quarantined"
+      ? "quarantined"
+      : inspection.disposition === "unsupported"
+        ? "unsupported"
+        : "uploaded";
   const storageKey = buildProjectScopedStorageKey(
     existing.researchId,
     existing.category,
@@ -191,11 +235,14 @@ export async function appendArtifactVersion(
         .update(artifacts)
         .set({
           originalFilename: safeFilename,
-          mimeType: verifiedMime,
+          mimeType: inspection.verifiedMime,
           sizeBytes: stored.sizeBytes,
           sha256: stored.sha256,
           storageKey: stored.storageKey,
           currentVersion: nextVersion,
+          processingStatus: nextStatus,
+          quarantineReason: inspection.quarantineReason ?? null,
+          processingError: inspection.warning ?? null,
           updatedAt: new Date(),
         })
         .where(eq(artifacts.id, existing.id))
@@ -209,7 +256,7 @@ export async function appendArtifactVersion(
           versionNo: nextVersion,
           storageKey: stored.storageKey,
           originalFilename: safeFilename,
-          mimeType: verifiedMime,
+          mimeType: inspection.verifiedMime,
           sizeBytes: stored.sizeBytes,
           sha256: stored.sha256,
           createdBy: options.userId,
@@ -311,6 +358,12 @@ export async function downloadAuthorizedArtifact(
     requestId: options.requestId,
   });
 
+  if (options.mode === "preview" && meta.processingStatus === "quarantined") {
+    throw unprocessableError(
+      meta.quarantineReason ?? "Inline preview blocked because artifact is quarantined.",
+    );
+  }
+
   const data = await storage.readObject(meta.storageKey);
   return { meta, data };
 }
@@ -385,13 +438,7 @@ export async function registerUrlOrNoteInput(
   });
 
   if (options.inputType !== "note" && options.sourceRef) {
-    const parsed = new URL(options.sourceRef);
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw validationError("Only http/https URLs are permitted.");
-    }
-    if (["localhost", "127.0.0.1", "0.0.0.0", "::1"].includes(parsed.hostname)) {
-      throw validationError("Loopback URLs are rejected for external source ingestion.");
-    }
+    await assertSafePublicUrl(options.sourceRef);
   }
 
   const [created] = await db

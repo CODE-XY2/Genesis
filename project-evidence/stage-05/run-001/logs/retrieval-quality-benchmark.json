@@ -1,0 +1,10 @@
+{
+  "query": "selective black chrome coating absorptance emittance",
+  "embeddingModel": "qwen3-embedding:0.6b",
+  "embeddingDimension": 1024,
+  "elapsedMs": 49,
+  "topScore": 0.575,
+  "topLexicalScore": 0.02,
+  "topVectorScore": 0.8739,
+  "topLocator": "Section 'Collector Plate Coating' (para 2)"
+}

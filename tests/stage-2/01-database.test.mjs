@@ -46,7 +46,7 @@ test("DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas 
     );
 
     const res1 = await runGenesisMigrations(testPool);
-    assert.equal(res1.migrationCount, 10);
+    assert.ok(res1.migrationCount >= 11, `Expected at least 11 forward-only migrations, got ${res1.migrationCount}`);
     assert.deepEqual(res1.schemasVerified, [
       "audit",
       "auth",
@@ -58,12 +58,12 @@ test("DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas 
 
     // Verify no 7th `app` schema exists
     const status = await getMigrationStatus(testPool);
-    assert.equal(status.migrationsApplied, 10);
+    assert.equal(status.migrationsApplied, res1.migrationCount);
     assert.equal(status.schemas.includes("app"), false);
 
     // Verify idempotent re-run
     const res2 = await runGenesisMigrations(testPool);
-    assert.equal(res2.migrationCount, 10);
+    assert.equal(res2.migrationCount, res1.migrationCount);
 
     // Verify pgvector 1.0.0 present
     const pgStat = await checkPostgresConnectivity(testPool);

@@ -8,7 +8,18 @@ from importlib.metadata import version
 
 from fastapi import FastAPI, HTTPException, Request, Response
 
-from genesis_scientific.contracts import CONTRACT_SCHEMA_VERSION
+from genesis_scientific.contracts import (
+    CONTRACT_SCHEMA_VERSION,
+    ScientificExtractRequest,
+    ScientificExtractResponse,
+    ScientificTranscribeRequest,
+    ScientificTranscribeResponse,
+    ScientificYoutubeRequest,
+    ScientificYoutubeResponse,
+)
+from genesis_scientific.extractors import extract_artifact
+from genesis_scientific.transcribe import transcribe_audio_bytes
+from genesis_scientific.youtube import inspect_youtube_resource
 
 SCIENTIFIC_PACKAGES = (
     "fastapi",
@@ -70,6 +81,24 @@ def create_app() -> FastAPI:
             "python_version": platform.python_version(),
             "packages": {pkg: version(pkg) for pkg in SCIENTIFIC_PACKAGES},
         }
+
+    @app.post("/extract", response_model=ScientificExtractResponse)
+    def extract_document(payload: ScientificExtractRequest) -> ScientificExtractResponse:
+        return extract_artifact(payload)
+
+    @app.post("/transcribe", response_model=ScientificTranscribeResponse)
+    def transcribe_audio(payload: ScientificTranscribeRequest) -> ScientificTranscribeResponse:
+        try:
+            return transcribe_audio_bytes(payload)
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.post("/youtube/inspect", response_model=ScientificYoutubeResponse)
+    def inspect_youtube(payload: ScientificYoutubeRequest) -> ScientificYoutubeResponse:
+        try:
+            return inspect_youtube_resource(payload.url)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     return app
 

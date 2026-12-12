@@ -12,10 +12,17 @@ import {
   FeedbackReviewEnvelopeSchema,
   GaussAnalysisOutputSchema,
   GenesisOrchestrationOutputSchema,
+  HybridRetrievalMatchSchema,
   HypatiaEvaluationOutputSchema,
   NewtonCodeArtifactSchema,
+  NormalizedExternalSourceSchema,
+  PromoteUniversalKnowledgeRequestSchema,
   ScientificAnalyzeRequestSchema,
   ScientificAnalyzeResponseSchema,
+  ScientificExtractRequestSchema,
+  ScientificExtractResponseSchema,
+  ScientificTranscribeRequestSchema,
+  ScientificTranscribeResponseSchema,
   WorkflowSseEventSchema,
 } from "../packages/contracts/dist/index.js";
 
@@ -36,6 +43,13 @@ const schemas = {
   DaVinciDeliverableOutput: DaVinciDeliverableOutputSchema,
   ScientificAnalyzeRequest: ScientificAnalyzeRequestSchema,
   ScientificAnalyzeResponse: ScientificAnalyzeResponseSchema,
+  ScientificExtractRequest: ScientificExtractRequestSchema,
+  ScientificExtractResponse: ScientificExtractResponseSchema,
+  ScientificTranscribeRequest: ScientificTranscribeRequestSchema,
+  ScientificTranscribeResponse: ScientificTranscribeResponseSchema,
+  HybridRetrievalMatch: HybridRetrievalMatchSchema,
+  NormalizedExternalSource: NormalizedExternalSourceSchema,
+  PromoteUniversalKnowledgeRequest: PromoteUniversalKnowledgeRequestSchema,
   WorkflowSseEvent: WorkflowSseEventSchema,
 };
 

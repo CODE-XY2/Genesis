@@ -2,7 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Mic, Square, Upload, X } from "lucide-react";
-import { addNoteResource, GenesisApiError, uploadProjectResourceFile } from "@/lib/api";
+import {
+  addNoteResource,
+  GenesisApiError,
+  transcribeArtifactAudio,
+  updateAudioTranscript,
+  uploadProjectResourceFile,
+} from "@/lib/api";
 import { useGenesis } from "@/components/providers/GenesisProvider";
 
 type AudioStage =
@@ -12,7 +18,8 @@ type AudioStage =
   | "recording"
   | "ready"
   | "uploading"
-  | "transcribing_deferred"
+  | "transcribing"
+  | "transcribed"
   | "failed";
 
 /**
@@ -87,6 +94,9 @@ export function AudioRecorderModal({
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
   const [transcript, setTranscript] = useState("");
+  const [transcriptId, setTranscriptId] = useState<string | null>(null);
+  const [uploadedArtifactId, setUploadedArtifactId] = useState<string | null>(null);
+  const [engineMeta, setEngineMeta] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -133,6 +143,9 @@ export function AudioRecorderModal({
     setAudioUrl(null);
     setAudioBlob(null);
     setTranscript("");
+    setTranscriptId(null);
+    setUploadedArtifactId(null);
+    setEngineMeta(null);
     setSeconds(0);
     setErrorMsg(null);
     setStage("idle");
@@ -230,28 +243,73 @@ export function AudioRecorderModal({
     audioBlob !== null &&
     (audioBlob.type === "audio/wav" || audioBlob.type === "audio/mpeg");
 
+  const handleAutoTranscribe = async () => {
+    if (!audioBlob || !isSupportedUploadMime) {
+      setErrorMsg("Record a valid WAV/MP3 audio snippet first before transcribing.");
+      return;
+    }
+    setStage("transcribing");
+    setErrorMsg(null);
+    try {
+      let targetArtifactId = uploadedArtifactId;
+      if (!targetArtifactId) {
+        const ext = audioBlob.type === "audio/mpeg" ? "mp3" : "wav";
+        const file = new File([audioBlob], `voice-instruction-${Date.now()}.${ext}`, {
+          type: audioBlob.type,
+        });
+        const uploaded = await uploadProjectResourceFile(projectId, file, { category: "input" });
+        targetArtifactId = uploaded.artifact.id;
+        setUploadedArtifactId(targetArtifactId);
+        onAttached();
+      }
+      const res = await transcribeArtifactAudio(targetArtifactId, "en");
+      setTranscript(res.transcript.transcriptText);
+      setTranscriptId(res.transcript.id);
+      setEngineMeta(`${res.transcript.engine} (${res.transcript.modelVersion})`);
+      setStage("transcribed");
+      pushToast({ tone: "success", title: "Draft English transcript ready for review" });
+    } catch (err) {
+      setStage("failed");
+      setErrorMsg(err instanceof GenesisApiError ? err.message : "Local transcription failed.");
+    }
+  };
+
   const attachRecordingAndTranscript = async () => {
     if (!audioBlob || !isSupportedUploadMime) return;
     setStage("uploading");
     setErrorMsg(null);
     try {
-      const ext = audioBlob.type === "audio/mpeg" ? "mp3" : "wav";
-      const file = new File([audioBlob], `voice-instruction-${Date.now()}.${ext}`, {
-        type: audioBlob.type,
-      });
-      await uploadProjectResourceFile(projectId, file, { category: "input" });
-      if (transcript.trim()) {
-        await addNoteResource(projectId, {
-          display_name: `Audio Transcript (${new Date().toLocaleTimeString()})`,
-          content: transcript.trim(),
+      let targetArtifactId = uploadedArtifactId;
+      if (!targetArtifactId) {
+        const ext = audioBlob.type === "audio/mpeg" ? "mp3" : "wav";
+        const file = new File([audioBlob], `voice-instruction-${Date.now()}.${ext}`, {
+          type: audioBlob.type,
         });
+        const uploaded = await uploadProjectResourceFile(projectId, file, { category: "input" });
+        targetArtifactId = uploaded.artifact.id;
+        setUploadedArtifactId(targetArtifactId);
+      }
+
+      if (transcript.trim()) {
+        if (transcriptId) {
+          await updateAudioTranscript(transcriptId, {
+            transcript_text: transcript.trim(),
+            save_as_note: true,
+            note_title: `Audio Transcript (${new Date().toLocaleTimeString()})`,
+          });
+        } else {
+          await addNoteResource(projectId, {
+            display_name: `Audio Transcript (${new Date().toLocaleTimeString()})`,
+            content: transcript.trim(),
+          });
+        }
         onTranscriptHandoff(transcript.trim());
       }
       pushToast({
         tone: "success",
         title: "Audio resource saved",
         description: transcript.trim()
-          ? "Recording uploaded and edited transcript transferred to composer."
+          ? "Recording and reviewed transcript saved & transferred to composer."
           : "Audio recording attached to workspace resources.",
       });
       onAttached();
@@ -369,10 +427,11 @@ export function AudioRecorderModal({
               </label>
               <button
                 type="button"
-                onClick={() => setStage("transcribing_deferred")}
-                className="text-[11px] font-medium text-[var(--genesis-accent)] hover:underline"
+                disabled={!isSupportedUploadMime || stage === "transcribing" || stage === "uploading"}
+                onClick={() => void handleAutoTranscribe()}
+                className="text-[11px] font-medium text-[var(--genesis-accent)] hover:underline disabled:opacity-50"
               >
-                Auto-transcribe (Stage 5)
+                {stage === "transcribing" ? "Transcribing..." : "Auto-transcribe (English)"}
               </button>
             </div>
             <textarea
@@ -385,17 +444,12 @@ export function AudioRecorderModal({
             />
           </div>
 
-          {stage === "transcribing_deferred" && (
+          {stage === "transcribed" && engineMeta && (
             <div
               role="status"
-              className="flex items-start gap-2 rounded-lg border border-[var(--genesis-warning)]/40 bg-[var(--genesis-warning-soft)] p-3 text-xs text-[var(--genesis-warning)]"
+              className="rounded-lg border border-[var(--genesis-accent)]/35 bg-[var(--genesis-accent-soft)] p-2.5 text-[11px] text-[var(--genesis-accent)]"
             >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                Automated server-side Whisper transcription engine is scheduled for Stage 5. You
-                can upload the raw audio recording cleanly now and paste or edit text manually
-                into the workspace composer.
-              </span>
+              Scheduled local transcription complete via {engineMeta}. Review or edit text above before submitting.
             </div>
           )}
 

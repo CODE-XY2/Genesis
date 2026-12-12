@@ -187,6 +187,8 @@ export const ProjectEventTypeSchema = z.enum([
   "approval.decided",
   "artifact.created",
   "artifact.updated",
+  "artifact.processed",
+  "knowledge.promoted",
   "validation.completed",
   "checkpoint.saved",
   "workflow.resumed",

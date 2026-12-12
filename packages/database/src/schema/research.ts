@@ -1,5 +1,6 @@
 import {
   bigint,
+  boolean,
   doublePrecision,
   index,
   integer,
@@ -9,6 +10,7 @@ import {
   timestamp,
   uniqueIndex,
   uuid,
+  vector,
 } from "drizzle-orm/pg-core";
 import { authUser } from "./auth.js";
 
@@ -62,6 +64,9 @@ export const artifacts = researchSchema.table(
     storageKey: text("storage_key").notNull().unique(),
     currentVersion: integer("current_version").default(1).notNull(),
     processingStatus: text("processing_status").default("uploaded").notNull(),
+    processingError: text("processing_error"),
+    quarantineReason: text("quarantine_reason"),
+    parserVersion: text("parser_version"),
     provenanceJson: jsonb("provenance_json").$type<Record<string, unknown>>().default({}).notNull(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -142,8 +147,11 @@ export const researchSources = researchSchema.table(
     authorsJson: jsonb("authors_json").$type<string[]>().default([]).notNull(),
     publisher: text("publisher"),
     publishedAt: text("published_at"),
+    abstract: text("abstract"),
+    venue: text("venue"),
     retrievedAt: timestamp("retrieved_at", { withTimezone: true }).defaultNow().notNull(),
     licenseMetadata: jsonb("license_metadata").$type<Record<string, unknown>>().default({}).notNull(),
+    metadataJson: jsonb("metadata_json").$type<Record<string, unknown>>().default({}).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [index("research_sources_research_idx").on(table.researchId)],
@@ -177,13 +185,108 @@ export const contentChunks = researchSchema.table(
       .references(() => projects.id, { onDelete: "cascade" }),
     sourceId: uuid("source_id").references(() => researchSources.id, { onDelete: "set null" }),
     artifactId: uuid("artifact_id").references(() => artifacts.id, { onDelete: "cascade" }),
+    artifactVersion: integer("artifact_version").default(1).notNull(),
+    extractionVersion: integer("extraction_version").default(1).notNull(),
     chunkIndex: integer("chunk_index").notNull(),
     contentText: text("content_text").notNull(),
+    tokenCount: integer("token_count").default(0).notNull(),
+    parserName: text("parser_name"),
+    locatorLabel: text("locator_label"),
     locatorJson: jsonb("locator_json").$type<Record<string, unknown>>().default({}).notNull(),
     contentHash: text("content_hash").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [index("content_chunks_research_idx").on(table.researchId)],
+);
+
+export const artifactExtractions = researchSchema.table(
+  "artifact_extractions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    artifactId: uuid("artifact_id")
+      .notNull()
+      .references(() => artifacts.id, { onDelete: "cascade" }),
+    researchId: uuid("research_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    versionNo: integer("version_no").notNull(),
+    extractionVersion: integer("extraction_version").notNull(),
+    status: text("status").notNull(),
+    parserName: text("parser_name").notNull(),
+    parserVersion: text("parser_version").notNull(),
+    extractedStorageKey: text("extracted_storage_key"),
+    summaryJson: jsonb("summary_json").$type<Record<string, unknown>>().default({}).notNull(),
+    warningsJson: jsonb("warnings_json").$type<string[]>().default([]).notNull(),
+    errorMessage: text("error_message"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("artifact_extractions_ver_uidx").on(
+      table.artifactId,
+      table.versionNo,
+      table.extractionVersion,
+    ),
+    index("artifact_extractions_proj_idx").on(table.researchId, table.createdAt),
+  ],
+);
+
+export const contentChunkEmbeddings = researchSchema.table(
+  "content_chunk_embeddings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    chunkId: uuid("chunk_id")
+      .notNull()
+      .references(() => contentChunks.id, { onDelete: "cascade" }),
+    researchId: uuid("research_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    embeddingProfileId: uuid("embedding_profile_id").notNull(),
+    embedding: vector("embedding", { dimensions: 1024 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("content_chunk_embeddings_chunk_profile_uidx").on(
+      table.chunkId,
+      table.embeddingProfileId,
+    ),
+    index("content_chunk_embeddings_proj_idx").on(table.researchId),
+  ],
+);
+
+export const audioTranscripts = researchSchema.table(
+  "audio_transcripts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    researchId: uuid("research_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    artifactId: uuid("artifact_id").references(() => artifacts.id, { onDelete: "cascade" }),
+    resourceInputId: uuid("resource_input_id").references(() => researchInputs.id, {
+      onDelete: "set null",
+    }),
+    engine: text("engine").notNull(),
+    modelVersion: text("model_version").notNull(),
+    language: text("language").default("en").notNull(),
+    transcriptText: text("transcript_text").notNull(),
+    segmentsJson: jsonb("segments_json")
+      .$type<Array<{ start_sec: number; end_sec: number; text: string; confidence?: number | null }>>()
+      .default([])
+      .notNull(),
+    confidence: doublePrecision("confidence"),
+    editedByUser: boolean("edited_by_user").default(false).notNull(),
+    createdBy: text("created_by")
+      .notNull()
+      .references(() => authUser.id, { onDelete: "restrict" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    index("audio_transcripts_proj_idx").on(table.researchId, table.createdAt),
+    index("audio_transcripts_artifact_idx").on(table.artifactId),
+  ],
 );
 
 export const evidenceClaims = researchSchema.table(

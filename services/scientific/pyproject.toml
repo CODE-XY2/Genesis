@@ -4,14 +4,24 @@ version = "0.1.0"
 description = "Stage 1 scientific computation service foundation for Genesis Research Lab"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+  "beautifulsoup4>=4.15.0",
   "fastapi>=0.115.0",
+  "faster-whisper>=1.2.1",
   "matplotlib>=3.10.0",
   "numpy>=2.2.0",
+  "openpyxl>=3.1.5",
   "pandas>=2.2.0",
+  "pyarrow>=26.0.1",
   "pydantic>=2.10.0",
+  "pypdf>=7.3.1",
+  "pytesseract>=0.3.13",
+  "python-docx>=1.2.0",
+  "python-pptx>=1.0.2",
   "scipy>=1.15.0",
+  "striprtf>=0.0.35",
   "sympy>=1.13.0",
   "uvicorn>=0.34.0",
+  "youtube-transcript-api>=1.2.6",
 ]
 
 [dependency-groups]

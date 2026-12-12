@@ -19,6 +19,8 @@ export interface AuditEventInput {
     | "approval"
     | "artifact"
     | "ownership"
+    | "knowledge"
+    | "source_discovery"
     | "system";
   action: string;
   targetType?: string | null;

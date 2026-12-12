@@ -10,6 +10,7 @@ import { OutboxRelay } from "./events/outbox.js";
 import { GlobalInferenceScheduler } from "./queues/inference-scheduler.js";
 import { GenesisQueueSystem } from "./queues/scheduler.js";
 import { GenesisDaytonaExecutor } from "./services/daytona-executor.js";
+import { registerStage5IngestionHandlers } from "./services/ingestion.js";
 import { ScientificServiceClient } from "./services/scientific-client.js";
 import { GenesisTrueForgeAdapter } from "./services/trueforge-adapter.js";
 import { LocalFilesystemStorageAdapter } from "./storage/local-adapter.js";
@@ -55,7 +56,7 @@ export function createStage2Runtime(
     env.SCI_INTERNAL_TOKEN,
   );
 
-  return {
+  const runtime: Stage2Runtime = {
     env,
     pool,
     db,
@@ -74,4 +75,6 @@ export function createStage2Runtime(
       await pool.end();
     },
   };
+  registerStage5IngestionHandlers(runtime);
+  return runtime;
 }

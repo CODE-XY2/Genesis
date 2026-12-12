@@ -74,6 +74,16 @@ function summarizeEvent(evt: ProjectEventItem): { title: string; detail: string 
         title: "Artifact updated",
         detail: `${String(payload.filename ?? "Artifact")}`,
       };
+    case "artifact.processed":
+      return {
+        title: `Ingestion ${String(payload.status ?? "updated")}`,
+        detail: `${String(payload.parser_name ?? "parser")} produced ${String(payload.chunk_count ?? 0)} chunks`,
+      };
+    case "knowledge.promoted":
+      return {
+        title: "Promoted to Universal Knowledge",
+        detail: `Verified license: ${String(payload.license_spdx ?? "public")}`,
+      };
     case "approval.requested":
       return {
         title: "Human approval required",

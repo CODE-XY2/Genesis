@@ -1,0 +1,29 @@
+{
+  "hardware": "Apple M5 16GB RAM (macOS arm64)",
+  "sequentialExecutionGuaranteed": true,
+  "referenceText": "Genesis Research Lab hypothesis one evaluates flat plate solar collector efficiency under steady irradiance of eight hundred watts per square meter and ambient temperature twenty five degrees Celsius.",
+  "audioDurationSec": 11.197,
+  "engines": {
+    "whisper.cpp": {
+      "version": "1.9.6 (Homebrew bottle, Apple Metal enabled)",
+      "model": "ggml-tiny.en.bin (74 MB)",
+      "wallMs": 228.0,
+      "realtimeFactor": 0.0204,
+      "peakRssMb": 281.86,
+      "transcript": "Genesis Research Lat hypothesis 1 evaluates flat plate solar collector efficiency under steady radiance of 800 watts per square meter and ambient temperature 25 degrees Celsius.",
+      "wer": 0.25
+    },
+    "faster-whisper": {
+      "version": "1.2.1 (CTranslate2 4.9.2 int8 CPU; raw path blocked by av 19.1.0 metadata_errors bug, bypassed via PCM numpy array)",
+      "model": "tiny.en",
+      "totalWallMs": 1663.4,
+      "modelLoadMs": 1301.2,
+      "inferenceMs": 244.4,
+      "realtimeFactor": 0.1486,
+      "peakRssMb": 352.11,
+      "transcript": "Genesis Research Lat hypothesis 1 evaluates flat plate solar collector efficiency under steady radiance of 800 watts per square meter and ambient temperature 25 degrees Celsius.",
+      "wer": 0.25
+    }
+  },
+  "recommendedPrimary": "whisper.cpp"
+}

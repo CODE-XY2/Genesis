@@ -17,6 +17,7 @@ import {
   addUrlResource,
   deleteResource,
   GenesisApiError,
+  triggerResourceIngestion,
   uploadProjectResourceFile,
 } from "@/lib/api";
 import {
@@ -200,6 +201,21 @@ export function ResourcesPanel({
         title: "Remove denied",
         description: err instanceof GenesisApiError ? err.message : "Failed to delete resource.",
       });
+    }
+  };
+
+  const handleIngestOrRetry = async (resource: ResourceInputRecord) => {
+    try {
+      await triggerResourceIngestion(resource.id, "sync");
+      pushToast({ tone: "success", title: `Processed ${resource.displayName}` });
+      onChanged();
+    } catch (err) {
+      pushToast({
+        tone: "error",
+        title: "Ingestion error",
+        description: err instanceof GenesisApiError ? err.message : "Extraction failed.",
+      });
+      onChanged();
     }
   };
 
@@ -491,18 +507,50 @@ export function ResourcesPanel({
                       </button>
                     )}
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between">
-                    <StatusBadge status={res.processingStatus} />
-                    {linkedArtifact && (
-                      <button
-                        type="button"
-                        onClick={() => onPreviewArtifact(linkedArtifact)}
-                        className="text-[10px] font-medium text-[var(--genesis-accent)] hover:underline"
-                      >
-                        Preview
-                      </button>
-                    )}
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <StatusBadge status={res.processingStatus} />
+                      {typeof res.metadataJson?.chunk_count === "number" && res.metadataJson.chunk_count > 0 && (
+                        <span className="text-[10px] text-[var(--genesis-muted)]">
+                          {res.metadataJson.chunk_count} chunks
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {canUpload &&
+                        res.processingStatus !== "ready" &&
+                        res.processingStatus !== "quarantined" &&
+                        res.processingStatus !== "unsupported" && (
+                          <button
+                            type="button"
+                            onClick={() => void handleIngestOrRetry(res)}
+                            className="text-[10px] font-medium text-[var(--genesis-info)] hover:underline"
+                          >
+                            {res.processingStatus === "failed" ? "Retry" : "Extract"}
+                          </button>
+                        )}
+                      {linkedArtifact && res.processingStatus !== "quarantined" && (
+                        <button
+                          type="button"
+                          onClick={() => onPreviewArtifact(linkedArtifact)}
+                          className="text-[10px] font-medium text-[var(--genesis-accent)] hover:underline"
+                        >
+                          Preview
+                        </button>
+                      )}
+                    </div>
                   </div>
+                  {(typeof res.metadataJson?.quarantine_reason === "string" ||
+                    typeof res.metadataJson?.error_message === "string" ||
+                    (Array.isArray(res.metadataJson?.warnings) && res.metadataJson.warnings.length > 0)) && (
+                    <p className="mt-1 truncate text-[10px] text-[var(--genesis-warning)]">
+                      {String(
+                        res.metadataJson?.quarantine_reason ??
+                          res.metadataJson?.error_message ??
+                          (Array.isArray(res.metadataJson?.warnings) ? res.metadataJson.warnings[0] : ""),
+                      )}
+                    </p>
+                  )}
                 </li>
               );
             })}

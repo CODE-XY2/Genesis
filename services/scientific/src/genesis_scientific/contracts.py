@@ -166,3 +166,102 @@ class GaussAnalysisOutput(BaseModel):
     statistical_checks: list[GaussStatisticalCheck]
     sensitivity_summary: str = Field(min_length=3)
     quantitatively_valid: bool
+
+
+class IngestLocator(BaseModel):
+    label: str = Field(min_length=1)
+    page: int | None = Field(default=None, ge=1)
+    sheet: str | None = Field(default=None, min_length=1)
+    row: int | None = Field(default=None, ge=1)
+    col: str | None = Field(default=None, min_length=1)
+    cell_range: str | None = Field(default=None, min_length=1)
+    slide: int | None = Field(default=None, ge=1)
+    start_sec: float | None = Field(default=None, ge=0.0)
+    end_sec: float | None = Field(default=None, ge=0.0)
+    url: str | None = Field(default=None, min_length=1)
+    line_start: int | None = Field(default=None, ge=1)
+    line_end: int | None = Field(default=None, ge=1)
+    section: str | None = Field(default=None, min_length=1)
+
+
+class ExtractedTextBlock(BaseModel):
+    block_type: Literal[
+        "text",
+        "table",
+        "heading",
+        "slide",
+        "code",
+        "notebook_cell",
+        "ocr",
+        "transcript",
+        "metadata",
+        "schema",
+    ]
+    content: str = Field(min_length=1)
+    locator: IngestLocator
+    uncertainty: str | None = None
+
+
+class ScientificExtractRequest(BaseModel):
+    schema_version: Literal["1.0.0"]
+    filename: str = Field(min_length=1)
+    mime_type: str = Field(min_length=1)
+    content_base64: str = Field(min_length=1)
+    source_url: str | None = None
+
+
+class ScientificExtractResponse(BaseModel):
+    schema_version: Literal["1.0.0"]
+    status: Literal["ready", "partially_processed", "failed", "unsupported", "quarantined"]
+    parser_name: str = Field(min_length=1)
+    parser_version: str = Field(min_length=1)
+    text_blocks: list[ExtractedTextBlock]
+    metadata_json: dict[str, Any]
+    warnings: list[str]
+    error_message: str | None = None
+
+
+class ScientificTranscribeRequest(BaseModel):
+    schema_version: Literal["1.0.0"]
+    filename: str = Field(min_length=1)
+    mime_type: str = Field(min_length=1)
+    audio_base64: str = Field(min_length=1)
+    language: str = Field(default="en", min_length=2, max_length=12)
+    preferred_engine: Literal["auto", "whisper.cpp", "faster-whisper"] = "auto"
+
+
+class TranscriptSegment(BaseModel):
+    start_sec: float = Field(ge=0.0)
+    end_sec: float = Field(ge=0.0)
+    text: str
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class ScientificTranscribeResponse(BaseModel):
+    schema_version: Literal["1.0.0"]
+    engine: str = Field(min_length=1)
+    model_version: str = Field(min_length=1)
+    language: str = Field(min_length=1)
+    transcript_text: str
+    segments: list[TranscriptSegment]
+    duration_sec: float = Field(ge=0.0)
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    elapsed_ms: float = Field(ge=0.0)
+
+
+class ScientificYoutubeRequest(BaseModel):
+    schema_version: Literal["1.0.0"]
+    url: str = Field(min_length=8)
+
+
+class ScientificYoutubeResponse(BaseModel):
+    schema_version: Literal["1.0.0"]
+    video_id: str = Field(min_length=1)
+    title: str
+    author: str | None = None
+    transcript_available: bool
+    transcript_status: Literal["ready", "unavailable", "access_restricted"]
+    language: str | None = None
+    segments: list[TranscriptSegment]
+    transcript_text: str
+    warnings: list[str]

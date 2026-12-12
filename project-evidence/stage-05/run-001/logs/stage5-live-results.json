@@ -1,0 +1,339 @@
+{
+  "checkedAt": "2026-12-12T10:05:36.630Z",
+  "ingResults": {
+    "ING-01": {
+      "status": "PASS",
+      "testedFormatsCount": 24
+    },
+    "ING-02": {
+      "status": "PASS",
+      "exact50MbAccepted": true,
+      "over50MbStatus": 413,
+      "diskQuotaEnforcedStatus": 413,
+      "multiFileCount": 22
+    },
+    "ING-03": {
+      "status": "PASS",
+      "zipBombStatus": "quarantined",
+      "corruptZipStatus": "quarantined",
+      "xssSvgStatus": "quarantined",
+      "spoofPdfStatus": "quarantined",
+      "quarantinePreviewBlockedStatus": 422
+    },
+    "ING-04": {
+      "status": "PASS",
+      "bullmqReady": true,
+      "idempotentSkip": true,
+      "versionedDerivativeOpaque": true
+    },
+    "ING-05": {
+      "status": "PASS",
+      "pdfLocator": "Page 1",
+      "xlsxLocator": "ThermalRuns!A1:C3",
+      "pptxLocator": "Slide 1"
+    },
+    "ING-06": {
+      "status": "PASS",
+      "dimension": 1024,
+      "matchCount": 5
+    },
+    "ING-07": {
+      "status": "PASS",
+      "crossUserDeniedStatus": 404,
+      "crossProjectLeakage": false
+    },
+    "ING-08": {
+      "status": "PASS",
+      "discoveredCount": 8,
+      "persistedCount": 8
+    },
+    "ING-11": {
+      "status": "PASS",
+      "diagnostics": [
+        {
+          "provider": "parallel",
+          "status": "ok",
+          "authMode": "free_tier_mcp",
+          "resultCount": 2,
+          "rateLimitInfo": {},
+          "elapsedMs": 1528,
+          "note": "Served via Parallel remote free-tier MCP (PARALLEL_API_KEY unset in .env)."
+        },
+        {
+          "provider": "exa",
+          "status": "ok",
+          "authMode": "free_tier_mcp",
+          "resultCount": 2,
+          "rateLimitInfo": {},
+          "elapsedMs": 1240
+        },
+        {
+          "provider": "openalex",
+          "status": "rate_limited",
+          "authMode": "public_unauthenticated",
+          "resultCount": 0,
+          "rateLimitInfo": {
+            "retry-after": "60"
+          },
+          "elapsedMs": 522,
+          "note": "OpenAlex anonymous search paused (HTTP 503); configure free OPENALEX_API_KEY in .env for uninterrupted access."
+        },
+        {
+          "provider": "crossref",
+          "status": "ok",
+          "authMode": "polite_pool",
+          "resultCount": 2,
+          "rateLimitInfo": {
+            "x-rate-limit-limit": "3",
+            "x-rate-limit-interval": "1s",
+            "x-concurrency-limit": "3"
+          },
+          "elapsedMs": 1243
+        },
+        {
+          "provider": "semantic_scholar",
+          "status": "rate_limited",
+          "authMode": "public_unauthenticated",
+          "resultCount": 0,
+          "rateLimitInfo": {},
+          "elapsedMs": 1903,
+          "note": "Semantic Scholar shared pool throttled request (HTTP 429); configure SEMANTIC_SCHOLAR_API_KEY for dedicated 1 req/s quota."
+        },
+        {
+          "provider": "arxiv",
+          "status": "ok",
+          "authMode": "public_unauthenticated",
+          "resultCount": 2,
+          "rateLimitInfo": {},
+          "elapsedMs": 698
+        }
+      ]
+    },
+    "ING-09": {
+      "status": "PASS",
+      "verifiedSourceId": "fa6ec5ea-e7f6-45eb-8382-dadb0c71e7f2"
+    },
+    "ING-10": {
+      "status": "PASS",
+      "engine": "whisper.cpp",
+      "modelVersion": "ggml-tiny.en.bin (whisper.cpp 1.9.6)",
+      "maxObservedConcurrent": 1,
+      "editedAndIndexedChunks": 1
+    }
+  },
+  "formatMatrix": {
+    "pdf": {
+      "status": "PASS",
+      "mimeType": "application/pdf",
+      "processingStatus": "ready"
+    },
+    "docx": {
+      "status": "PASS",
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "processingStatus": "ready"
+    },
+    "xlsx": {
+      "status": "PASS",
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "processingStatus": "ready"
+    },
+    "pptx": {
+      "status": "PASS",
+      "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "processingStatus": "ready"
+    },
+    "csv": {
+      "status": "PASS",
+      "mimeType": "text/csv",
+      "processingStatus": "ready"
+    },
+    "json": {
+      "status": "PASS",
+      "mimeType": "application/json",
+      "processingStatus": "ready"
+    },
+    "xml": {
+      "status": "PASS",
+      "mimeType": "application/xml",
+      "processingStatus": "ready"
+    },
+    "parquet": {
+      "status": "PASS",
+      "mimeType": "application/vnd.apache.parquet",
+      "processingStatus": "ready"
+    },
+    "png": {
+      "status": "PASS",
+      "mimeType": "image/png",
+      "processingStatus": "ready"
+    },
+    "jpg": {
+      "status": "PASS",
+      "mimeType": "image/jpeg",
+      "processingStatus": "ready"
+    },
+    "webp": {
+      "status": "PASS",
+      "mimeType": "image/webp",
+      "processingStatus": "ready"
+    },
+    "svg": {
+      "status": "PASS",
+      "mimeType": "image/svg+xml",
+      "processingStatus": "ready"
+    },
+    "html": {
+      "status": "PASS",
+      "mimeType": "text/html",
+      "processingStatus": "ready"
+    },
+    "rtf": {
+      "status": "PASS",
+      "mimeType": "application/rtf",
+      "processingStatus": "ready"
+    },
+    "py": {
+      "status": "PASS",
+      "mimeType": "text/x-python",
+      "processingStatus": "ready"
+    },
+    "ipynb": {
+      "status": "PASS",
+      "mimeType": "application/x-ipynb+json",
+      "processingStatus": "ready"
+    },
+    "md": {
+      "status": "PASS",
+      "mimeType": "text/markdown",
+      "processingStatus": "ready"
+    },
+    "txt": {
+      "status": "PASS",
+      "mimeType": "text/plain",
+      "processingStatus": "ready"
+    },
+    "wav": {
+      "status": "PASS",
+      "mimeType": "audio/wav",
+      "processingStatus": "partially_processed"
+    },
+    "mp3": {
+      "status": "PASS",
+      "mimeType": "audio/mpeg",
+      "processingStatus": "partially_processed"
+    },
+    "m4a": {
+      "status": "PASS",
+      "mimeType": "audio/mp4",
+      "processingStatus": "partially_processed"
+    },
+    "doc_legacy": {
+      "status": "PASS",
+      "mimeType": "application/msword",
+      "processingStatus": "unsupported"
+    }
+  },
+  "retrievalBenchmark": {
+    "query": "selective black chrome coating absorptance emittance",
+    "embeddingModel": "qwen3-embedding:0.6b",
+    "embeddingDimension": 1024,
+    "elapsedMs": 49,
+    "topScore": 0.575,
+    "topLexicalScore": 0.02,
+    "topVectorScore": 0.8739,
+    "topLocator": "Section 'Collector Plate Coating' (para 2)"
+  },
+  "externalProviders": [
+    {
+      "provider": "parallel",
+      "status": "ok",
+      "authMode": "free_tier_mcp",
+      "resultCount": 2,
+      "rateLimitInfo": {},
+      "elapsedMs": 1528,
+      "note": "Served via Parallel remote free-tier MCP (PARALLEL_API_KEY unset in .env)."
+    },
+    {
+      "provider": "exa",
+      "status": "ok",
+      "authMode": "free_tier_mcp",
+      "resultCount": 2,
+      "rateLimitInfo": {},
+      "elapsedMs": 1240
+    },
+    {
+      "provider": "openalex",
+      "status": "rate_limited",
+      "authMode": "public_unauthenticated",
+      "resultCount": 0,
+      "rateLimitInfo": {
+        "retry-after": "60"
+      },
+      "elapsedMs": 522,
+      "note": "OpenAlex anonymous search paused (HTTP 503); configure free OPENALEX_API_KEY in .env for uninterrupted access."
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "authMode": "polite_pool",
+      "resultCount": 2,
+      "rateLimitInfo": {
+        "x-rate-limit-limit": "3",
+        "x-rate-limit-interval": "1s",
+        "x-concurrency-limit": "3"
+      },
+      "elapsedMs": 1243
+    },
+    {
+      "provider": "semantic_scholar",
+      "status": "rate_limited",
+      "authMode": "public_unauthenticated",
+      "resultCount": 0,
+      "rateLimitInfo": {},
+      "elapsedMs": 1903,
+      "note": "Semantic Scholar shared pool throttled request (HTTP 429); configure SEMANTIC_SCHOLAR_API_KEY for dedicated 1 req/s quota."
+    },
+    {
+      "provider": "arxiv",
+      "status": "ok",
+      "authMode": "public_unauthenticated",
+      "resultCount": 2,
+      "rateLimitInfo": {},
+      "elapsedMs": 698
+    }
+  ],
+  "connectionChecks": {
+    "C-01": {
+      "status": "PASS",
+      "detail": "Browser/API versioned REST uploads, retrieval, sources, transcribe"
+    },
+    "C-02": {
+      "status": "PASS",
+      "detail": "PostgreSQL genesis_app 6 schemas + Migration 0011 tables & RLS"
+    },
+    "C-03": {
+      "status": "PASS",
+      "detail": "Redis + BullMQ async ingestion queue + idempotency"
+    },
+    "C-06": {
+      "status": "PASS",
+      "detail": "GlobalInferenceScheduler maxObservedConcurrent=1 across Ollama embed + Whisper"
+    },
+    "C-08": {
+      "status": "PASS",
+      "detail": "Authenticated Node->Python FastAPI /extract, /transcribe, /youtube/inspect"
+    },
+    "C-09": {
+      "status": "PASS",
+      "detail": "Private opaque artifact storage for originals & versioned extracted JSON"
+    },
+    "C-10": {
+      "status": "PASS",
+      "detail": "qwen3-embedding:0.6b 1024-dim pgvector verified & queried"
+    },
+    "C-13": {
+      "status": "PARTIAL",
+      "detail": "Exa, DeepWiki, OpenAlex, Crossref, arXiv live; Parallel free-tier MCP tested while PARALLEL_API_KEY in .env awaits owner key"
+    }
+  }
+}

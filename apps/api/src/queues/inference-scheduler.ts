@@ -348,6 +348,65 @@ export class GlobalInferenceScheduler {
     );
   }
 
+  /**
+   * Embeds a batch of chunks inside a SINGLE global inference lease so extraction workers
+   * preserve strict concurrency=1 against chat turns and transcription.
+   */
+  public async embedTextsBatchSerialized(options: {
+    ollamaBaseUrl: string;
+    modelTag: string;
+    inputs: string[];
+    projectId?: string | null;
+    waitTimeoutMs?: number;
+  }): Promise<{ model: string; dimension: number; vectors: number[][]; fencingToken: number }> {
+    if (options.inputs.length === 0) {
+      return { model: options.modelTag, dimension: 0, vectors: [], fencingToken: 0 };
+    }
+    const endpoint = `${options.ollamaBaseUrl.replace(/\/+$/, "")}/api/embed`;
+    return this.runWithGlobalInferenceLease(
+      {
+        kind: "embedding",
+        jobKey: `embed-batch:${options.projectId ?? "global"}`,
+        ttlMs: 60_000,
+        waitTimeoutMs: options.waitTimeoutMs ?? 120_000,
+      },
+      async (lease) => {
+        const vectors: number[][] = [];
+        let modelName = options.modelTag;
+        // Slice in groups of 16 texts to avoid huge payloads while holding 1 lease
+        for (let i = 0; i < options.inputs.length; i += 16) {
+          const slice = options.inputs.slice(i, i + 16);
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ model: options.modelTag, input: slice }),
+          });
+          if (!res.ok) {
+            throw new Error(`Ollama batch embedding failed with status ${res.status}`);
+          }
+          const json = (await res.json()) as { model?: string; embeddings?: number[][] };
+          if (json.model) modelName = json.model;
+          const embs = json.embeddings ?? [];
+          if (embs.length !== slice.length) {
+            throw new Error(`Ollama batch embedding count mismatch (${embs.length} != ${slice.length})`);
+          }
+          for (const vec of embs) {
+            if (!Array.isArray(vec) || vec.length === 0) {
+              throw new Error("Ollama embedding returned empty vector in batch.");
+            }
+            vectors.push(vec);
+          }
+        }
+        return {
+          model: modelName,
+          dimension: vectors[0]?.length ?? 0,
+          vectors,
+          fencingToken: lease.fencingToken,
+        };
+      },
+    );
+  }
+
   public async enqueueSerializedJob(options: SerializedInferenceWorkOptions): Promise<{
     dbJobId: string;
     bullmqJobId: string;

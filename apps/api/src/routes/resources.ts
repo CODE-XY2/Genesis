@@ -2,8 +2,13 @@ import { Hono } from "hono";
 import {
   CreateNoteResourceSchema,
   CreateUrlResourceSchema,
+  HybridRetrievalQuerySchema,
   PaginationQuerySchema,
+  PromoteUniversalKnowledgeRequestSchema,
   RegisterArtifactMetadataSchema,
+  SourceSearchRequestSchema,
+  UpdateAudioTranscriptRequestSchema,
+  VerifySourceRequestSchema,
 } from "@genesis/contracts";
 import { MAX_UPLOAD_FILE_BYTES } from "@genesis/shared";
 import {
@@ -28,6 +33,21 @@ import {
   registerUrlOrNoteInput,
   softDeleteAuthorizedArtifact,
 } from "../services/artifacts.js";
+import {
+  enqueueArtifactIngestion,
+  listArtifactExtractions,
+  processArtifactIngestion,
+  processUrlOrYoutubeOrNoteResource,
+  transcribeAudioArtifactSerialized,
+  updateAndFinalizeAudioTranscript,
+} from "../services/ingestion.js";
+import {
+  listProjectSources,
+  promoteSourceToUniversalKnowledge,
+  searchAndPersistExternalSources,
+  searchHybridRetrieval,
+  verifyProjectSource,
+} from "../services/retrieval-knowledge.js";
 
 function sanitizeArtifactView<T extends { storageKey: string }>(row: T) {
   // Never expose server filesystem/storage key structure directly if internal; expose opaque reference ID instead
@@ -72,15 +92,45 @@ export function createResourceAndArtifactRoutes(runtime: Stage2Runtime): Hono {
       category: metaParsed.data.category,
       displayName: metaParsed.data.display_name,
       provenanceJson: metaParsed.data.provenance_json,
+      maxProjectStorageBytes: runtime.env.MAX_PROJECT_STORAGE_BYTES,
       requestId: getRequestId(c),
     });
+
+    const ingestMode = c.req.query("ingest") ?? (runtime.env.NODE_ENV === "test" ? "none" : "async");
+    let ingestion: unknown = null;
+    if (result.artifact.processingStatus === "uploaded") {
+      if (ingestMode === "sync") {
+        ingestion = await processArtifactIngestion(runtime, {
+          projectId,
+          artifactId: result.artifact.id,
+          userId: actor.userId,
+          requestId: getRequestId(c),
+        });
+      } else if (ingestMode === "async") {
+        ingestion = await enqueueArtifactIngestion(runtime, {
+          projectId,
+          artifactId: result.artifact.id,
+          userId: actor.userId,
+        });
+      }
+    }
+
+    const latestArtifact =
+      ingestMode === "sync"
+        ? await getAuthorizedArtifactMetadata(runtime.db, {
+            userId: actor.userId,
+            artifactId: result.artifact.id,
+            requestId: getRequestId(c),
+          })
+        : result.artifact;
 
     return jsonSuccess(
       c,
       {
-        artifact: sanitizeArtifactView(result.artifact),
+        artifact: sanitizeArtifactView(latestArtifact),
         version: sanitizeArtifactView(result.version),
         input: result.input,
+        ...(ingestion ? { ingestion } : {}),
       },
       201,
     );
@@ -98,7 +148,54 @@ export function createResourceAndArtifactRoutes(runtime: Stage2Runtime): Hono {
       sourceRef: input.url,
       requestId: getRequestId(c),
     });
-    return jsonSuccess(c, created, 201);
+    const ingestMode = c.req.query("ingest") ?? (runtime.env.NODE_ENV === "test" ? "none" : "async");
+    let ingestion: unknown = null;
+    if (ingestMode === "sync") {
+      ingestion = await processUrlOrYoutubeOrNoteResource(runtime, {
+        resourceId: created.id,
+        userId: actor.userId,
+        requestId: getRequestId(c),
+      });
+    } else if (ingestMode === "async") {
+      ingestion = await runtime.queues.enqueueBackgroundJob({
+        projectId,
+        jobType: "ingestion.process_resource",
+        isModelJob: false,
+        data: { resourceId: created.id, userId: actor.userId },
+      });
+    }
+    return jsonSuccess(c, { ...created, ...(ingestion ? { ingestion } : {}) }, 201);
+  });
+
+  router.post("/projects/:id/resources/youtube", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const input = await parseJsonBody(c, CreateUrlResourceSchema);
+    const created = await registerUrlOrNoteInput(runtime.db, {
+      userId: actor.userId,
+      projectId,
+      inputType: "youtube",
+      displayName: input.display_name ?? input.url,
+      sourceRef: input.url,
+      requestId: getRequestId(c),
+    });
+    const ingestMode = c.req.query("ingest") ?? (runtime.env.NODE_ENV === "test" ? "none" : "sync");
+    let ingestion: unknown = null;
+    if (ingestMode === "sync") {
+      ingestion = await processUrlOrYoutubeOrNoteResource(runtime, {
+        resourceId: created.id,
+        userId: actor.userId,
+        requestId: getRequestId(c),
+      });
+    } else if (ingestMode === "async") {
+      ingestion = await runtime.queues.enqueueBackgroundJob({
+        projectId,
+        jobType: "ingestion.process_resource",
+        isModelJob: false,
+        data: { resourceId: created.id, userId: actor.userId },
+      });
+    }
+    return jsonSuccess(c, { ...created, ...(ingestion ? { ingestion } : {}) }, 201);
   });
 
   router.post("/projects/:id/resources/note", async (c) => {
@@ -113,7 +210,51 @@ export function createResourceAndArtifactRoutes(runtime: Stage2Runtime): Hono {
       metadataJson: { content: input.content },
       requestId: getRequestId(c),
     });
+    const ingestMode = c.req.query("ingest") ?? (runtime.env.NODE_ENV === "test" ? "none" : "sync");
+    if (ingestMode === "sync") {
+      await processUrlOrYoutubeOrNoteResource(runtime, {
+        resourceId: created.id,
+        userId: actor.userId,
+        requestId: getRequestId(c),
+      }).catch(() => undefined);
+    }
     return jsonSuccess(c, created, 201);
+  });
+
+  router.post("/resources/:id/ingest", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const resourceId = parseUuidParam(c, "id");
+    const statusRow = await getResourceStatus(runtime.db, {
+      userId: actor.userId,
+      resourceId,
+      requestId: getRequestId(c),
+    });
+    const mode = c.req.query("mode") ?? "sync";
+    if (statusRow.artifactId) {
+      if (mode === "async") {
+        const queued = await enqueueArtifactIngestion(runtime, {
+          projectId: statusRow.researchId,
+          artifactId: statusRow.artifactId,
+          userId: actor.userId,
+          forceReprocess: true,
+        });
+        return jsonSuccess(c, queued);
+      }
+      const processed = await processArtifactIngestion(runtime, {
+        projectId: statusRow.researchId,
+        artifactId: statusRow.artifactId,
+        userId: actor.userId,
+        forceReprocess: true,
+        requestId: getRequestId(c),
+      });
+      return jsonSuccess(c, processed);
+    }
+    const res = await processUrlOrYoutubeOrNoteResource(runtime, {
+      resourceId: statusRow.id,
+      userId: actor.userId,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, res);
   });
 
   router.get("/projects/:id/resources", async (c) => {
@@ -274,9 +415,151 @@ export function createResourceAndArtifactRoutes(runtime: Stage2Runtime): Hono {
         "content-length": String(data.byteLength),
         "content-disposition": `inline; filename="${meta.originalFilename}"`,
         "x-content-type-options": "nosniff",
+        "content-security-policy":
+          meta.mimeType === "text/html" || meta.mimeType === "image/svg+xml"
+            ? "sandbox; default-src 'none'; style-src 'unsafe-inline'"
+            : "default-src 'self'",
         "x-genesis-artifact-sha256": meta.sha256,
       },
     });
+  });
+
+  router.post("/artifacts/:id/ingest", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const artifactId = parseUuidParam(c, "id");
+    const meta = await getAuthorizedArtifactMetadata(runtime.db, {
+      userId: actor.userId,
+      artifactId,
+      requestId: getRequestId(c),
+    });
+    const mode = c.req.query("mode") ?? "sync";
+    const force = c.req.query("force") === "true";
+    if (mode === "async") {
+      const queued = await enqueueArtifactIngestion(runtime, {
+        projectId: meta.researchId,
+        artifactId: meta.id,
+        userId: actor.userId,
+        forceReprocess: force,
+      });
+      return jsonSuccess(c, queued);
+    }
+    const res = await processArtifactIngestion(runtime, {
+      projectId: meta.researchId,
+      artifactId: meta.id,
+      userId: actor.userId,
+      forceReprocess: force,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, res);
+  });
+
+  router.get("/artifacts/:id/extractions", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const artifactId = parseUuidParam(c, "id");
+    const detail = await listArtifactExtractions(runtime.db, {
+      userId: actor.userId,
+      artifactId,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, detail);
+  });
+
+  router.post("/artifacts/:id/transcribe", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const artifactId = parseUuidParam(c, "id");
+    const lang = c.req.query("language") ?? "en";
+    const preferred = c.req.query("engine");
+    const preferredEngine =
+      preferred === "whisper.cpp" || preferred === "faster-whisper" ? preferred : "auto";
+    const transcript = await transcribeAudioArtifactSerialized(runtime, {
+      userId: actor.userId,
+      artifactId,
+      language: lang,
+      preferredEngine,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, { transcript }, 201);
+  });
+
+  router.patch("/audio-transcripts/:id", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const transcriptId = parseUuidParam(c, "id");
+    const input = await parseJsonBody(c, UpdateAudioTranscriptRequestSchema);
+    const res = await updateAndFinalizeAudioTranscript(runtime, {
+      userId: actor.userId,
+      transcriptId,
+      input,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, res);
+  });
+
+  router.post("/projects/:id/retrieval/search", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const input = await parseJsonBody(c, HybridRetrievalQuerySchema);
+    const out = await searchHybridRetrieval(runtime, {
+      userId: actor.userId,
+      projectId,
+      input,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, out);
+  });
+
+  router.post("/projects/:id/sources/discover", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const input = await parseJsonBody(c, SourceSearchRequestSchema);
+    const out = await searchAndPersistExternalSources(runtime, {
+      userId: actor.userId,
+      projectId,
+      query: input.query,
+      providers: input.providers,
+      limitPerProvider: input.limit_per_provider,
+      persistResults: input.persist_results,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, out);
+  });
+
+  router.get("/projects/:id/sources", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const items = await listProjectSources(runtime.db, {
+      userId: actor.userId,
+      projectId,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, { items });
+  });
+
+  router.post("/projects/:id/sources/:sourceId/verify", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const sourceId = parseUuidParam(c, "sourceId");
+    const input = await parseJsonBody(c, VerifySourceRequestSchema);
+    const verification = await verifyProjectSource(runtime.db, {
+      userId: actor.userId,
+      projectId,
+      sourceId,
+      input,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, { verification }, 201);
+  });
+
+  router.post("/projects/:id/knowledge/promote", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const input = await parseJsonBody(c, PromoteUniversalKnowledgeRequestSchema);
+    const out = await promoteSourceToUniversalKnowledge(runtime, {
+      userId: actor.userId,
+      projectId,
+      input,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, out, 201);
   });
 
   router.delete("/artifacts/:id", async (c) => {

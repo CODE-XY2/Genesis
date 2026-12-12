@@ -154,6 +154,9 @@ export default function ResearchWorkspacePage() {
         });
         if (
           incoming.eventType === "artifact.created" ||
+          incoming.eventType === "artifact.updated" ||
+          incoming.eventType === "artifact.processed" ||
+          incoming.eventType === "knowledge.promoted" ||
           incoming.eventType === "run.created" ||
           incoming.eventType === "run.status_changed" ||
           incoming.eventType === "approval.requested" ||

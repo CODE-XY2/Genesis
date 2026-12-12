@@ -71,6 +71,13 @@
       "when": 1765500010000,
       "tag": "0010_active_run_uniqueness",
       "breakpoints": false
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1765500011000,
+      "tag": "0011_stage5_ingestion_and_embeddings",
+      "breakpoints": false
     }
   ]
 }

@@ -34,6 +34,11 @@ const EnvSchema = z.object({
   OLLAMA_EMBEDDING_MODEL: z.string().min(1).default("qwen3-embedding:0.6b"),
   DAYTONA_API_KEY: z.string().optional(),
   PARALLEL_API_KEY: z.string().optional(),
+  OPENALEX_API_KEY: z.string().optional(),
+  SEMANTIC_SCHOLAR_API_KEY: z.string().optional(),
+  CROSSREF_MAILTO: z.string().optional(),
+  MAX_PROJECT_STORAGE_BYTES: z.coerce.number().int().positive().default(1_073_741_824),
+  WHISPER_ENGINE: z.enum(["auto", "whisper.cpp", "faster-whisper"]).default("auto"),
 });
 
 export type AppEnvConfig = z.infer<typeof EnvSchema>;

@@ -525,6 +525,54 @@ export async function deleteResource(resourceId: string): Promise<unknown> {
   return requestApi(`/api/v1/resources/${resourceId}`, { method: "DELETE" });
 }
 
+export async function triggerResourceIngestion(
+  resourceId: string,
+  mode: "sync" | "async" = "sync",
+): Promise<Record<string, unknown>> {
+  return requestApi(`/api/v1/resources/${resourceId}/ingest?mode=${mode}`, {
+    method: "POST",
+  });
+}
+
+export async function transcribeArtifactAudio(
+  artifactId: string,
+  language = "en",
+): Promise<{
+  transcript: {
+    id: string;
+    engine: string;
+    modelVersion: string;
+    language: string;
+    transcriptText: string;
+    confidence: number | null;
+    segmentsJson: Array<{ start_sec: number; end_sec: number; text: string; confidence?: number }>;
+  };
+}> {
+  return requestApi(`/api/v1/artifacts/${artifactId}/transcribe?language=${encodeURIComponent(language)}`, {
+    method: "POST",
+  });
+}
+
+export async function updateAudioTranscript(
+  transcriptId: string,
+  input: { transcript_text: string; save_as_note?: boolean; note_title?: string },
+): Promise<{ transcript: { id: string; transcriptText: string; editedByUser: boolean }; indexedChunks: number }> {
+  return requestApi(`/api/v1/audio-transcripts/${transcriptId}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function searchProjectRetrieval(
+  projectId: string,
+  input: { query: string; scope?: "project" | "universal" | "both"; limit?: number },
+): Promise<Record<string, unknown>> {
+  return requestApi(`/api/v1/projects/${projectId}/retrieval/search`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
 export async function listProjectArtifacts(
   projectId: string,
   params?: { limit?: number; offset?: number },
