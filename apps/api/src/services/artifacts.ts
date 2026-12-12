@@ -3,6 +3,8 @@ import type { ArtifactCategory } from "@genesis/contracts";
 import {
   artifactVersions,
   artifacts,
+  projectMemberships,
+  projects,
   researchInputs,
   type GenesisDb,
 } from "@genesis/database";
@@ -11,7 +13,7 @@ import {
   buildProjectScopedStorageKey,
   sanitizeClientFilename,
 } from "@genesis/shared";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, ilike, isNull, ne } from "drizzle-orm";
 import { emitProjectEventTx } from "../events/outbox.js";
 import {
   notFoundError,
@@ -449,4 +451,91 @@ export async function getResourceStatus(
   });
 
   return row;
+}
+
+export async function listAllAccessibleArtifacts(
+  db: GenesisDb,
+  options: {
+    userId: string;
+    category?: string;
+    projectId?: string;
+    q?: string;
+    limit: number;
+    offset: number;
+  },
+) {
+  const conditions = [
+    eq(projectMemberships.userId, options.userId),
+    eq(projectMemberships.status, "active"),
+    ne(projects.status, "soft_deleted"),
+    isNull(artifacts.deletedAt),
+  ];
+  if (options.category) {
+    conditions.push(eq(artifacts.category, options.category));
+  }
+  if (options.projectId) {
+    conditions.push(eq(artifacts.researchId, options.projectId));
+  }
+  if (options.q && options.q.trim() !== "") {
+    conditions.push(ilike(artifacts.originalFilename, `%${options.q.trim()}%`));
+  }
+
+  const rows = await db
+    .select({
+      artifact: artifacts,
+      projectTitle: projects.title,
+    })
+    .from(artifacts)
+    .innerJoin(projects, eq(artifacts.researchId, projects.id))
+    .innerJoin(projectMemberships, eq(projectMemberships.projectId, projects.id))
+    .where(and(...conditions))
+    .orderBy(desc(artifacts.createdAt))
+    .limit(options.limit)
+    .offset(options.offset);
+
+  return rows.map((r) => ({
+    ...r.artifact,
+    projectTitle: r.projectTitle,
+  }));
+}
+
+export async function deleteAuthorizedResource(
+  db: GenesisDb,
+  storage: ArtifactStorageAdapter,
+  options: { userId: string; resourceId: string; requestId?: string },
+) {
+  const rows = await db
+    .select()
+    .from(researchInputs)
+    .where(eq(researchInputs.id, options.resourceId))
+    .limit(1);
+
+  const row = rows[0];
+  if (!row) throw notFoundError("Resource not found.");
+
+  await resolveAndAuthorizeProjectAccess(db, {
+    userId: options.userId,
+    projectId: row.researchId,
+    requiredPermission: "upload_sources",
+    requestId: options.requestId,
+  });
+
+  await db.delete(researchInputs).where(eq(researchInputs.id, row.id));
+
+  if (row.artifactId) {
+    const linked = await db
+      .select({ id: artifacts.id })
+      .from(artifacts)
+      .where(and(eq(artifacts.id, row.artifactId), isNull(artifacts.deletedAt)))
+      .limit(1);
+    if (linked[0]) {
+      await softDeleteAuthorizedArtifact(db, storage, {
+        userId: options.userId,
+        artifactId: linked[0].id,
+        requestId: options.requestId,
+      });
+    }
+  }
+
+  return { deleted: true, resourceId: row.id };
 }

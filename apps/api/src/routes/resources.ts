@@ -16,10 +16,12 @@ import { getAuthenticatedActor } from "../middleware/auth.js";
 import type { Stage2Runtime } from "../runtime.js";
 import {
   appendArtifactVersion,
+  deleteAuthorizedResource,
   downloadAuthorizedArtifact,
   getAuthorizedArtifactMetadata,
   getAuthorizedArtifactVersions,
   getResourceStatus,
+  listAllAccessibleArtifacts,
   listProjectArtifacts,
   listProjectInputs,
   registerUploadedArtifact,
@@ -136,6 +138,36 @@ export function createResourceAndArtifactRoutes(runtime: Stage2Runtime): Hono {
       requestId: getRequestId(c),
     });
     return jsonSuccess(c, row);
+  });
+
+  router.delete("/resources/:id", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const resourceId = parseUuidParam(c, "id");
+    const result = await deleteAuthorizedResource(runtime.db, runtime.storage, {
+      userId: actor.userId,
+      resourceId,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, result);
+  });
+
+  router.get("/artifacts", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const page = parseQueryParams(c, PaginationQuerySchema);
+    const category = c.req.query("category");
+    const projectId = c.req.query("projectId");
+    const q = c.req.query("q");
+    const items = await listAllAccessibleArtifacts(runtime.db, {
+      userId: actor.userId,
+      category: category && category.length > 0 ? category : undefined,
+      projectId: projectId && projectId.length > 0 ? projectId : undefined,
+      q: q && q.length > 0 ? q : undefined,
+      ...page,
+    });
+    return jsonSuccess(c, {
+      items: items.map(sanitizeArtifactView),
+      ...page,
+    });
   });
 
   router.get("/projects/:id/artifacts", async (c) => {

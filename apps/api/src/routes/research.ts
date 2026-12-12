@@ -4,9 +4,10 @@ import {
   CreateWorkflowRunSchema,
   InteractionAnswerSchema,
   InteractionDecisionSchema,
+  PaginationQuerySchema,
 } from "@genesis/contracts";
 import { getRequestId, jsonSuccess } from "../lib/responses.js";
-import { parseJsonBody, parseUuidParam } from "../lib/validate.js";
+import { parseJsonBody, parseQueryParams, parseUuidParam } from "../lib/validate.js";
 import { getAuthenticatedActor } from "../middleware/auth.js";
 import type { Stage2Runtime } from "../runtime.js";
 import {
@@ -18,6 +19,7 @@ import {
   getAuthorizedWorkflowRun,
   listPendingProjectInteractions,
   listProjectResearchPlans,
+  listProjectWorkflowRuns,
   listAuthorizedRunSteps,
   retryAuthorizedWorkflowRun,
 } from "../services/research.js";
@@ -49,6 +51,19 @@ export function createResearchAndWorkflowRoutes(runtime: Stage2Runtime): Hono {
       requestId: getRequestId(c),
     });
     return jsonSuccess(c, { items });
+  });
+
+  router.get("/projects/:id/runs", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const page = parseQueryParams(c, PaginationQuerySchema);
+    const items = await listProjectWorkflowRuns(runtime.db, {
+      userId: actor.userId,
+      projectId,
+      ...page,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, { items, ...page });
   });
 
   router.post("/projects/:id/runs", async (c) => {

@@ -7,10 +7,15 @@ import { payloadTooLargeError, rateLimitedError } from "../lib/errors.js";
 
 export function createCorsMiddleware(env: AppEnvConfig): MiddlewareHandler {
   const allowedOrigins = new Set([env.CORS_ORIGIN, env.BETTER_AUTH_URL]);
+  if (env.NODE_ENV !== "production") {
+    allowedOrigins.add("http://127.0.0.1:3000");
+    allowedOrigins.add("http://localhost:3000");
+  }
   return cors({
     origin: (origin) => (allowedOrigins.has(origin) ? origin : ""),
     allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization", "X-Request-Id", "Last-Event-ID"],
+    exposeHeaders: ["X-Request-Id", "X-Genesis-Artifact-Sha256"],
     credentials: true,
     maxAge: 600,
   });

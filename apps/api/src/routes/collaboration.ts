@@ -16,6 +16,8 @@ import {
   createAccessRequest,
   createProjectInvitation,
   decideAccessRequest,
+  listProjectAccessRequests,
+  listProjectInvitations,
   listProjectMembers,
   revokeProjectMember,
   transferProjectOwnership,
@@ -28,6 +30,28 @@ const AcceptInvitationSchema = z.object({
 
 export function createCollaborationRoutes(runtime: Stage2Runtime): Hono {
   const router = new Hono();
+
+  router.get("/projects/:id/access-requests", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const items = await listProjectAccessRequests(runtime.db, {
+      actorUserId: actor.userId,
+      projectId,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, { items });
+  });
+
+  router.get("/projects/:id/invitations", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const projectId = parseUuidParam(c, "id");
+    const items = await listProjectInvitations(runtime.db, {
+      actorUserId: actor.userId,
+      projectId,
+      requestId: getRequestId(c),
+    });
+    return jsonSuccess(c, { items });
+  });
 
   router.post("/projects/:id/access-requests", async (c) => {
     const actor = getAuthenticatedActor(c);

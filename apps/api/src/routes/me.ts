@@ -51,6 +51,25 @@ export function createMeRoutes(runtime: Stage2Runtime): Hono {
     });
   });
 
+  router.patch("/", async (c) => {
+    const actor = getAuthenticatedActor(c);
+    const input = await parseJsonBody(c, UpdateProfileSchema);
+    await ensureUserProfileAndPreferences(runtime.db, actor.userId, actor.name);
+
+    const [updated] = await runtime.db
+      .update(userProfiles)
+      .set({
+        ...(input.display_name !== undefined ? { displayName: input.display_name } : {}),
+        ...(input.avatar_url !== undefined ? { avatarUrl: input.avatar_url } : {}),
+        ...(input.bio !== undefined ? { bio: input.bio } : {}),
+        updatedAt: new Date(),
+      })
+      .where(eq(userProfiles.userId, actor.userId))
+      .returning();
+
+    return jsonSuccess(c, updated);
+  });
+
   router.patch("/profile", async (c) => {
     const actor = getAuthenticatedActor(c);
     const input = await parseJsonBody(c, UpdateProfileSchema);

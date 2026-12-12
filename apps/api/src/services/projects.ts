@@ -492,6 +492,62 @@ export async function listProjectMembers(
     .where(eq(projectMemberships.projectId, options.projectId));
 }
 
+export async function listProjectAccessRequests(
+  db: GenesisDb,
+  options: { actorUserId: string; projectId: string; requestId?: string },
+) {
+  await resolveAndAuthorizeProjectAccess(db, {
+    userId: options.actorUserId,
+    projectId: options.projectId,
+    requiredPermission: "manage_members",
+    requestId: options.requestId,
+  });
+
+  return db
+    .select({
+      id: projectAccessRequests.id,
+      projectId: projectAccessRequests.projectId,
+      requesterUserId: projectAccessRequests.requesterUserId,
+      message: projectAccessRequests.message,
+      status: projectAccessRequests.status,
+      assignedRole: projectAccessRequests.assignedRole,
+      createdAt: projectAccessRequests.createdAt,
+      decidedAt: projectAccessRequests.decidedAt,
+      requesterName: authUser.name,
+      requesterEmail: authUser.email,
+    })
+    .from(projectAccessRequests)
+    .innerJoin(authUser, eq(projectAccessRequests.requesterUserId, authUser.id))
+    .where(eq(projectAccessRequests.projectId, options.projectId))
+    .orderBy(desc(projectAccessRequests.createdAt));
+}
+
+export async function listProjectInvitations(
+  db: GenesisDb,
+  options: { actorUserId: string; projectId: string; requestId?: string },
+) {
+  await resolveAndAuthorizeProjectAccess(db, {
+    userId: options.actorUserId,
+    projectId: options.projectId,
+    requiredPermission: "manage_members",
+    requestId: options.requestId,
+  });
+
+  return db
+    .select({
+      id: projectInvitations.id,
+      projectId: projectInvitations.projectId,
+      invitedEmail: projectInvitations.invitedEmail,
+      invitedRole: projectInvitations.invitedRole,
+      status: projectInvitations.status,
+      expiresAt: projectInvitations.expiresAt,
+      createdAt: projectInvitations.createdAt,
+    })
+    .from(projectInvitations)
+    .where(eq(projectInvitations.projectId, options.projectId))
+    .orderBy(desc(projectInvitations.createdAt));
+}
+
 export async function updateMembershipAndOverrides(
   db: GenesisDb,
   options: {
