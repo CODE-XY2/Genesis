@@ -1,6 +1,6 @@
 /**
- * Canonical Genesis application PostgreSQL logical schemas (Stage 1 boundary only).
- * Note: There are exactly 6 approved Genesis schemas (`app` schema excluded per correction).
+ * Canonical Genesis application PostgreSQL logical schemas (Stage 1+ boundary).
+ * Note: There are exactly 6 approved Genesis schemas (`app` schema excluded per directive).
  * TrueForge runtime tables live separately in the `trueforge` database/schema.
  */
 export const GENESIS_LOGICAL_SCHEMAS = [
@@ -30,3 +30,8 @@ export const DATABASE_BOUNDARY: DatabaseBoundaryConfig = {
   logicalSchemas: GENESIS_LOGICAL_SCHEMAS,
   isolatedFromTrueForgeDb: TRUEFORGE_INTERNAL_DATABASE,
 };
+
+export * from "./schema/index.js";
+export * from "./client.js";
+export * from "./migrator.js";
+export * from "./seeds.js";

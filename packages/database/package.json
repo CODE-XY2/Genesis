@@ -12,14 +12,19 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "db:migrate": "node dist/migrate-cli.js migrate",
+    "db:status": "node dist/migrate-cli.js status",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/node": "^22.14.0",
     "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.10",
     "typescript": "^7.0.2"
   }
 }

@@ -185,7 +185,9 @@ export type CanonicalConnectionId = (typeof CANONICAL_CONNECTION_IDS)[number];
 export interface HealthBoundaryResponse {
   status: "ok";
   service: string;
-  stage: "stage-1-foundation";
+  stage: "stage-1-foundation" | "stage-2-backend";
   contractVersion: typeof CONTRACT_SCHEMA_VERSION;
   globalInferenceConcurrency: number;
 }
+
+export * from "./stage2.js";
