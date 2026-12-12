@@ -303,6 +303,7 @@ export interface ProjectResearchStateResponse {
   hypotheses: Array<Record<string, unknown>>;
   research_gaps: Array<Record<string, unknown>>;
   calculations: Array<Record<string, unknown>>;
+  daytona_status?: { configured: boolean; status: string };
 }
 
 export interface HumanInteractionRecord {

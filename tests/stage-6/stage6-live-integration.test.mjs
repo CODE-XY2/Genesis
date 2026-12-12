@@ -39,7 +39,9 @@ import {
 import { recordPendingNativeToolApproval } from "../../apps/api/dist/services/orchestrator.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
-const EVIDENCE_DIR = path.join(REPO_ROOT, "project-evidence/stage-06/run-001");
+const EVIDENCE_DIR = process.env.STAGE6_EVIDENCE_DIR
+  ? path.resolve(REPO_ROOT, process.env.STAGE6_EVIDENCE_DIR)
+  : path.join(REPO_ROOT, "project-evidence/stage-06/run-001");
 const TRUEFORGE_CLI = "/opt/homebrew/lib/node_modules/@truefoundry/trueforge/dist/cli.js";
 
 function extractCookie(setCookieHeaders) {
@@ -417,6 +419,22 @@ test("Stage 6 end-to-end live verification (WF-01..05, MEM-01..08, DAY-01, TF-01
         failClosedBoundaryVerified: true,
         reason: "Placeholder DAYTONA_API_KEY; zero Mac host execution occurred.",
       };
+    } else {
+      assert.equal(codeStep.status, "succeeded", `Expected live Daytona code_execution to succeed, got ${codeStep.status}`);
+      const simRows = await runtime.db
+        .select()
+        .from(simulationRuns)
+        .where(eq(simulationRuns.researchId, projectId));
+      const completedSim = simRows.find((r) => r.executionStatus === "completed");
+      assert.ok(completedSim && completedSim.sandboxId, "Live Daytona simulation_runs record should be completed with sandboxId");
+      assert.ok(Array.isArray(completedSim.outputArtifactRefs) && completedSim.outputArtifactRefs.length >= 1);
+      metrics.acceptance["DAY-01"] = {
+        status: "PASS",
+        liveSandboxExecuted: true,
+        sandboxId: completedSim.sandboxId,
+        outputArtifactCount: completedSim.outputArtifactRefs.length,
+        failClosedBoundaryVerified: true,
+      };
     }
 
     // Quality checkpoints created after every major stage (WF-03)
@@ -736,12 +754,36 @@ test("Stage 6 end-to-end live verification (WF-01..05, MEM-01..08, DAY-01, TF-01
       assert.equal(ownerToolAllow.status, 200);
       assert.equal(ownerToolAllow.json.data.approval.status, "approved");
       assert.equal(ownerToolAllow.json.data.trueforge_created_events >= 1, true);
-      const doneTurnAllow = await runtime.trueforge.waitAfterApprovalDecision(
+      let doneTurnAllow = await runtime.trueforge.waitAfterApprovalDecision(
         sessionAllow.id,
         turnAllow.id,
         appEvAllow.id,
         60_000,
       );
+      let prevEvId = appEvAllow.id;
+      for (let hop = 0; hop < 3 && doneTurnAllow.state.status === "paused"; hop += 1) {
+        const nextEvs = await runtime.trueforge.listTurnEvents(sessionAllow.id, turnAllow.id, prevEvId);
+        const nextApp = nextEvs.find((e) => e.type === "tool.approval_required" && e.id !== prevEvId);
+        if (!nextApp || nextApp.type !== "tool.approval_required" || !nextApp.toolCalls[0]) break;
+        await runtime.trueforge.submitToolApproval({
+          sessionId: sessionAllow.id,
+          turnId: turnAllow.id,
+          threadId: nextApp.threadId,
+          toolCallId: nextApp.toolCalls[0].id,
+          decision: "allow",
+        });
+        prevEvId = nextApp.id;
+        doneTurnAllow = await runtime.trueforge.waitAfterApprovalDecision(
+          sessionAllow.id,
+          turnAllow.id,
+          prevEvId,
+          60_000,
+        );
+      }
+      if (doneTurnAllow.state.status !== "done") {
+        const allEvsDbg = await runtime.trueforge.listTurnEvents(sessionAllow.id, turnAllow.id);
+        console.error("TF01_ALLOW_DEBUG:", JSON.stringify({ state: doneTurnAllow.state, evTypes: allEvsDbg.map((e) => e.type) }));
+      }
       assert.equal(doneTurnAllow.state.status, "done");
       tf01AllowStatus = "PASS";
     } finally {

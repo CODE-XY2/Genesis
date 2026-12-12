@@ -1,6 +1,6 @@
 import path from "node:path";
 import { Daytona } from "@daytona/sdk";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { artifacts, artifactVersions, simulationRuns, type GenesisDb } from "@genesis/database";
 import { NewtonCodeArtifactSchema, type NewtonCodeArtifact } from "@genesis/contracts";
 import { buildProjectScopedStorageKey, redactSecrets, sha256Hex } from "@genesis/shared";
@@ -46,6 +46,7 @@ export interface DaytonaSandboxLike {
 }
 
 export interface DaytonaClientLike {
+  list?(query?: { id?: string; labels?: Record<string, string>; limit?: number }): AsyncIterable<DaytonaSandboxLike>;
   create(
     params?: {
       language?: string;
@@ -71,10 +72,19 @@ export interface GenesisDaytonaConfig {
   }) => DaytonaClientLike;
 }
 
+export interface DaytonaReadinessResult {
+  ok: boolean;
+  status: "ready" | "unconfigured" | "error";
+  category?: string;
+  message: string;
+}
+
 export interface DaytonaExecutionRequest {
   userId: string;
   projectId: string;
   runId: string;
+  stepId?: string;
+  idempotencyKey?: string;
   codeArtifact: NewtonCodeArtifact;
   timeoutSeconds?: number;
 }
@@ -83,6 +93,7 @@ export interface DaytonaExecutionResult {
   simulationRunId: string;
   sandboxId: string;
   executionSucceeded: boolean;
+  deduplicated?: boolean;
   exitCode: number;
   stdout: string;
   stderr: string;
@@ -121,6 +132,47 @@ export function assertSafeRelativeSandboxPath(relPath: string, fieldLabel: strin
 
 function posixShellSingleQuote(value: string): string {
   return `'${value.replace(/'/g, "'\\''")}'`;
+}
+
+function isRetryableDaytonaError(err: unknown): boolean {
+  const name = err && typeof err === "object" && "name" in err ? String((err as { name: unknown }).name) : "";
+  const msg = err instanceof Error ? err.message.toLowerCase() : String(err).toLowerCase();
+  const statusCode =
+    err && typeof err === "object"
+      ? Number(
+          (err as { statusCode?: unknown }).statusCode ??
+            (err as { status?: unknown }).status ??
+            (err as { response?: { status?: unknown } }).response?.status ??
+            0,
+        )
+      : 0;
+  if ([401, 403, 400, 404].includes(statusCode) || name.includes("Authentication")) {
+    return false;
+  }
+  return (
+    statusCode === 429 ||
+    statusCode >= 500 ||
+    msg.includes("econnreset") ||
+    msg.includes("etimedout") ||
+    msg.includes("socket") ||
+    msg.includes("rate limit")
+  );
+}
+
+async function retryTransientDaytonaOp<T>(fn: () => Promise<T>, maxAttempts = 2): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt >= maxAttempts || !isRetryableDaytonaError(err)) {
+        throw err;
+      }
+      await new Promise((r) => setTimeout(r, 500 * attempt));
+    }
+  }
+  throw lastErr;
 }
 
 export function classifyDaytonaError(err: unknown, redactedApiKey?: string): AppError {
@@ -220,6 +272,7 @@ export function validateNewtonArtifactForExecution(raw: unknown): NewtonCodeArti
 
 /**
  * C-07 Execution Controller: validates structured code artifacts, checks RBAC permission,
+ * verifies Daytona preflight readiness, prevents duplicate executions via idempotency keys,
  * and runs Python simulations strictly inside ephemeral Daytona sandboxes (never Mac host).
  */
 export class GenesisDaytonaExecutor {
@@ -227,6 +280,7 @@ export class GenesisDaytonaExecutor {
   private readonly daytonaApiUrl: string;
   private readonly daytonaTarget: string | undefined;
   private readonly clientFactory: NonNullable<GenesisDaytonaConfig["clientFactory"]>;
+  private readonly inFlightKeys = new Set<string>();
 
   constructor(
     private readonly db: GenesisDb,
@@ -258,6 +312,54 @@ export class GenesisDaytonaExecutor {
     };
   }
 
+  /**
+   * Non-destructive readiness preflight before launching workflow sandboxes.
+   * Never leaks credentials or creates orphaned sandboxes.
+   */
+  public async checkReadiness(timeoutMs = 8_000): Promise<DaytonaReadinessResult> {
+    if (!isConfiguredCredential(this.daytonaApiKey)) {
+      return {
+        ok: false,
+        status: "unconfigured",
+        category: "daytona_unconfigured",
+        message: "DAYTONA_API_KEY is missing or placeholder; configure credential in .env.",
+      };
+    }
+
+    const daytona = this.clientFactory({
+      apiKey: this.daytonaApiKey,
+      apiUrl: this.daytonaApiUrl,
+      ...(this.daytonaTarget ? { target: this.daytonaTarget } : {}),
+      requestTimeoutMs: timeoutMs,
+    });
+
+    try {
+      if (typeof daytona.list === "function") {
+        await retryTransientDaytonaOp(async () => {
+          const iter = daytona.list!({ limit: 1 });
+          // Pull at most 1 page item to verify auth and connectivity
+          for await (const _item of iter) {
+            break;
+          }
+        }, 2);
+      }
+      return {
+        ok: true,
+        status: "ready",
+        message: "Daytona sandbox provider authenticated and ready.",
+      };
+    } catch (err) {
+      const classified = classifyDaytonaError(err, this.daytonaApiKey);
+      const details = (classified.details ?? {}) as { category?: string };
+      return {
+        ok: false,
+        status: "error",
+        category: details.category ?? "daytona_unavailable",
+        message: classified.message,
+      };
+    }
+  }
+
   public async executeCodeArtifact(req: DaytonaExecutionRequest): Promise<DaytonaExecutionResult> {
     await resolveAndAuthorizeProjectAccess(this.db, {
       userId: req.userId,
@@ -274,6 +376,54 @@ export class GenesisDaytonaExecutor {
         "DAYTONA_API_KEY is missing or still set to a placeholder. Configure a real DAYTONA_API_KEY in .env to run hosted Daytona sandboxes; host execution is prohibited.",
         { category: "daytona_unconfigured" },
       );
+    }
+
+    const dedupKey = req.idempotencyKey ? `${req.projectId}:${req.idempotencyKey}` : null;
+    if (dedupKey) {
+      if (this.inFlightKeys.has(dedupKey)) {
+        throw new AppError(409, "CONFLICT", "Duplicate concurrent Daytona execution blocked by idempotency guard.");
+      }
+      const priorRows = await this.db.execute(sql`
+        SELECT id, provenance_json, original_filename, storage_key, sha256, size_bytes
+        FROM research.artifacts
+        WHERE research_id = ${req.projectId}
+          AND provenance_json->>'daytona_idempotency_key' = ${req.idempotencyKey}
+      `);
+      if (priorRows.rows.length > 0) {
+        const firstProv = (priorRows.rows[0]?.provenance_json ?? {}) as Record<string, unknown>;
+        const priorSimId = typeof firstProv.simulation_run_id === "string" ? firstProv.simulation_run_id : null;
+        if (priorSimId) {
+          const [sim] = await this.db
+            .select()
+            .from(simulationRuns)
+            .where(eq(simulationRuns.id, priorSimId))
+            .limit(1);
+          if (sim && sim.executionStatus === "completed") {
+            const genArts = (priorRows.rows as Array<Record<string, unknown>>)
+              .filter((r) => !String(r.original_filename ?? "").startsWith("daytona_stdout_"))
+              .map((r) => ({
+                artifactId: String(r.id),
+                storageKey: String(r.storage_key),
+                filename: String(r.original_filename),
+                sha256: String(r.sha256),
+                sizeBytes: Number(r.size_bytes ?? 0),
+              }));
+            return {
+              simulationRunId: sim.id,
+              sandboxId: sim.sandboxId ?? "deduplicated",
+              executionSucceeded: true,
+              deduplicated: true,
+              exitCode: sim.exitCode ?? 0,
+              stdout: "",
+              stderr: "",
+              cleanupVerified: true,
+              missingExpectedOutputs: [],
+              generatedArtifacts: genArts,
+            };
+          }
+        }
+      }
+      this.inFlightKeys.add(dedupKey);
     }
 
     const timeoutSec = Math.max(5, Math.min(300, req.timeoutSeconds ?? 60));
@@ -300,20 +450,24 @@ export class GenesisDaytonaExecutor {
     let cleanupVerified = false;
 
     try {
-      sandbox = await daytona.create(
-        {
-          language: "python",
-          ephemeral: true,
-          autoStopInterval: 5,
-          autoDeleteInterval: 0,
-          labels: {
-            app: "genesis-research-lab",
-            project_id: req.projectId,
-            run_id: req.runId,
-            sim_id: simulationRunId,
-          },
-        },
-        { timeout: timeoutSec },
+      sandbox = await retryTransientDaytonaOp(
+        () =>
+          daytona.create(
+            {
+              language: "python",
+              ephemeral: true,
+              autoStopInterval: 5,
+              autoDeleteInterval: 0,
+              labels: {
+                app: "genesis-research-lab",
+                project_id: req.projectId,
+                run_id: req.runId,
+                sim_id: simulationRunId,
+              },
+            },
+            { timeout: timeoutSec },
+          ),
+        2,
       );
 
       if (sandbox.state && sandbox.state !== "started") {
@@ -327,17 +481,20 @@ export class GenesisDaytonaExecutor {
       const safeRunToken = simulationRunId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 12);
       const workDir = path.posix.join(rawBaseDir, `genesis_run_${safeRunToken}`);
 
-      await sandbox.fs.createFolder(workDir, "755");
+      await retryTransientDaytonaOp(() => sandbox!.fs.createFolder(workDir, "755"), 2);
       const createdFolders = new Set<string>([workDir]);
 
       for (const file of artifact.files) {
         const destPath = path.posix.join(workDir, file.path);
         const parentDir = path.posix.dirname(destPath);
         if (!createdFolders.has(parentDir)) {
-          await sandbox.fs.createFolder(parentDir, "755");
+          await retryTransientDaytonaOp(() => sandbox!.fs.createFolder(parentDir, "755"), 2);
           createdFolders.add(parentDir);
         }
-        await sandbox.fs.uploadFile(Buffer.from(file.content, "utf8"), destPath, 30);
+        await retryTransientDaytonaOp(
+          () => sandbox!.fs.uploadFile(Buffer.from(file.content, "utf8"), destPath, 30),
+          2,
+        );
       }
 
       const entryPath = path.posix.join(workDir, artifact.entrypoint);
@@ -375,6 +532,7 @@ export class GenesisDaytonaExecutor {
             simulation_run_id: simulationRunId,
             sandbox_id: sandbox.id,
             exit_code: exitCode,
+            ...(req.idempotencyKey ? { daytona_idempotency_key: req.idempotencyKey } : {}),
           }) as Record<string, unknown>,
           createdBy: req.userId,
         })
@@ -389,7 +547,10 @@ export class GenesisDaytonaExecutor {
       // Download and SHA-256 verify expected output files
       for (const relOut of artifact.expected_outputs) {
         const absOut = path.posix.join(workDir, relOut);
-        const fileBytes = await sandbox.fs.downloadFile(absOut, 30).catch(() => null);
+        const fileBytes = await retryTransientDaytonaOp(
+          () => sandbox!.fs.downloadFile(absOut, 30),
+          2,
+        ).catch(() => null);
         if (!fileBytes) {
           missingExpectedOutputs.push(relOut);
           continue;
@@ -423,6 +584,7 @@ export class GenesisDaytonaExecutor {
               simulation_run_id: simulationRunId,
               sandbox_id: sandbox.id,
               sandbox_path: absOut,
+              ...(req.idempotencyKey ? { daytona_idempotency_key: req.idempotencyKey } : {}),
             },
             createdBy: req.userId,
           })
@@ -501,6 +663,9 @@ export class GenesisDaytonaExecutor {
       if (err instanceof AppError) throw err;
       throw classifyDaytonaError(err, this.daytonaApiKey);
     } finally {
+      if (dedupKey) {
+        this.inFlightKeys.delete(dedupKey);
+      }
       if (sandbox) {
         await sandbox.stop(20, true).catch(() => undefined);
         await daytona

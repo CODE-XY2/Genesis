@@ -33,7 +33,9 @@ import {
 import { createProjectWithOwner } from "../../apps/api/dist/services/projects.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
-const OUT_DIR = path.join(REPO_ROOT, "project-evidence/daytona-diagnostic/run-001");
+const OUT_DIR = process.env.DAYTONA_DIAG_DIR
+  ? path.resolve(REPO_ROOT, process.env.DAYTONA_DIAG_DIR)
+  : path.join(REPO_ROOT, "project-evidence/daytona-diagnostic/run-001");
 
 async function startScientificTestServer(port, internalToken) {
   const pythonBin = path.join(REPO_ROOT, "services/scientific/.venv/bin/python");
@@ -120,10 +122,14 @@ test("Genesis Daytona integration diagnostics, validation, error handling, and N
     createdProjectIds.push(project.id);
 
     // 1. Validate credential placeholder fail-closed behavior & NO Mac host execution
-    assert.equal(runtime.daytona.isCredentialConfigured(), false, "Current .env key is placeholder");
+    const placeholderExec = new GenesisDaytonaExecutor(runtime.db, runtime.storage, {
+      apiKey: "replace-with-daytona-api-key",
+      apiUrl: runtime.env.DAYTONA_API_URL,
+    });
+    assert.equal(placeholderExec.isCredentialConfigured(), false, "Placeholder key executor must fail closed");
     await assert.rejects(
       () =>
-        runtime.daytona.executeCodeArtifact({
+        placeholderExec.executeCodeArtifact({
           userId,
           projectId: project.id,
           runId: crypto.randomUUID(),

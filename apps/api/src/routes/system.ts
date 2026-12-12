@@ -143,6 +143,11 @@ export function createAuthenticatedSystemRoutes(runtime: Stage2Runtime): Hono {
     return jsonSuccess(c, status);
   });
 
+  router.get("/daytona/health", async (c) => {
+    const readiness = await runtime.daytona.checkReadiness(8_000);
+    return jsonSuccess(c, readiness);
+  });
+
   router.post("/queues/smoke", async (c) => {
     const job = await runtime.queues.enqueueBackgroundJob({
       jobType: "system.noop",

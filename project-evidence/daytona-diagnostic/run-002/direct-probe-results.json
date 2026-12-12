@@ -1,0 +1,95 @@
+{
+  "executedAt": "2026-12-12T12:01:14.184Z",
+  "sdkPackage": "@daytona/sdk@0.218.0",
+  "configuredApiUrl": "https://app.daytona.io/api",
+  "credentialAvailableInGenesisEnv": true,
+  "credentialReason": "Valid non-placeholder DAYTONA_API_KEY detected.",
+  "dns": {
+    "ok": true,
+    "hostname": "app.daytona.io",
+    "ipv4": [
+      "52.85.118.36",
+      "52.85.118.121",
+      "52.85.118.122",
+      "52.85.118.7"
+    ]
+  },
+  "tls": {
+    "ok": true,
+    "protocol": "TLSv1.3",
+    "authorized": true,
+    "subjectCN": "*.app.daytona.io",
+    "issuerO": "Amazon",
+    "validTo": "Feb 13 23:59:59 2027 GMT"
+  },
+  "httpProbes": {
+    "unauthenticated_sandbox_list": {
+      "reachable": true,
+      "status": 401,
+      "bodySnippet": "{\"path\":\"/api/sandbox\",\"timestamp\":\"2026-12-12T12:01:15.076Z\",\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}"
+    },
+    "invalid_key_sandbox_list": {
+      "reachable": true,
+      "status": 401,
+      "bodySnippet": "{\"path\":\"/api/sandbox\",\"timestamp\":\"2026-12-12T12:01:15.364Z\",\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}"
+    },
+    "configured_key_sandbox_list": {
+      "reachable": true,
+      "status": 200,
+      "bodySnippet": "{\"items\":[{\"id\":\"9b350145-856f-4567-96a5-1de11dabe4f7\",\"organizationId\":\"4d61a4ad-8b0d-5be7-84c1-5fff60aeeeb2\",\"name\":\"default.49027905-81b2-4a5b-a32e-99d254900acf\",\"target\":\"us\",\"runnerId\":null,\"sandboxClass\":\"container\",\"state\":\"archived\",\"desiredState\":\"archived\",\"snapshot\":\"trueforge-8b7848bf-a5"
+    }
+  },
+  "sdkProbes": {
+    "list": {
+      "ok": true,
+      "count": 5,
+      "items": [
+        {
+          "id": "9b350145-856f-4567-96a5-1de11dabe4f7",
+          "state": "archived"
+        },
+        {
+          "id": "87de9a63-3e29-4933-8e62-81f16f83dc08",
+          "state": "archived"
+        },
+        {
+          "id": "2758fb89-8986-4520-8ede-b6b0669dcf22",
+          "state": "archived"
+        },
+        {
+          "id": "f9952104-0c1d-44fd-8256-9f1e5287de36",
+          "state": "archived"
+        },
+        {
+          "id": "df2c4eaa-6b5e-4135-9e15-6f83c546f69a",
+          "state": "archived"
+        }
+      ]
+    }
+  },
+  "lifecycle": {
+    "createSandbox": "PASS",
+    "listAndRetrieveSandbox": "PASS",
+    "readinessCheck": "PASS",
+    "commandExecution": "PASS",
+    "pythonExecution": "PASS",
+    "nonZeroExitCheck": "PASS",
+    "filesystemCrud": "PASS",
+    "uploadAndDownloadSha256": "PASS",
+    "stopAndDeleteCleanup": "PASS",
+    "orphanCheckAfterDelete": "PASS",
+    "details": {
+      "sandboxId": "a2425029-df98-4074-857b-d0f8de0aa5eb",
+      "state": "started",
+      "workDir": "/home/daytona",
+      "pythonVersion": "GENESIS_OK\nPython 3.14.10",
+      "pythonCalcOutput": "{\"sqrt144\": 12.0, \"sum\": 60}",
+      "nonZeroSample": {
+        "exitCode": 2,
+        "output": "ERR_TEST"
+      },
+      "sha256Expected": "dc3f97a0b74c7c93c93f31dca71467610fd623471bfa7cbcf316c05f4ca173c9",
+      "sha256Actual": "dc3f97a0b74c7c93c93f31dca71467610fd623471bfa7cbcf316c05f4ca173c9"
+    }
+  }
+}

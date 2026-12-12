@@ -1,0 +1,51 @@
+{
+  "executedAt": "2026-12-12T11:59:22.930Z",
+  "daytonaApiUrl": "https://app.daytona.io/api",
+  "credentialConfigured": true,
+  "cases": {
+    "preflight": {
+      "status": "PASS",
+      "ready": true,
+      "latencyMs": 730
+    },
+    "endToEndPipeline": {
+      "status": "PASS",
+      "genesisTurnId": "01m9n1yhbjb1a7zr5nkef4r68d",
+      "newtonTurnId": "01m9n1zbvwmv33cw7gpnt3rsr0",
+      "newtonSchemaValidated": false,
+      "sandboxId": "446544e7-10fa-43f3-8332-d5d845525e3d",
+      "exitCode": 0,
+      "downloadedSha256": "79537c4d6433ec20c04d748d4da1401a29bfb0b6a49c6fbc47d47a110b07df29",
+      "gaussSeriesCount": 2,
+      "finalRunStatus": "awaiting_approval"
+    },
+    "idempotencyDeduplication": {
+      "status": "PASS",
+      "firstSandboxId": "1ea91747-cd2d-4817-b1e2-4841ed391860",
+      "secondSandboxId": "1ea91747-cd2d-4817-b1e2-4841ed391860",
+      "deduplicated": true
+    },
+    "nonZeroExitHandling": {
+      "status": "PASS",
+      "exitCode": 2,
+      "executionSucceeded": false,
+      "cleanupVerified": true
+    },
+    "missingOutputHandling": {
+      "status": "PASS",
+      "exitCode": 0,
+      "executionSucceeded": false,
+      "missingExpectedOutputs": [
+        "missing_report.json"
+      ],
+      "cleanupVerified": true
+    },
+    "checkpointRecovery": {
+      "status": "PASS",
+      "pausedRunStatus": "paused",
+      "blockedStepStatus": "blocked",
+      "recoveredStepAttemptNo": 2,
+      "resumedRunStatus": "awaiting_approval"
+    }
+  }
+}

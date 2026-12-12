@@ -8,7 +8,8 @@ import { loadValidatedEnv } from "../../apps/api/dist/config/env.js";
 import { isConfiguredCredential } from "../../apps/api/dist/services/daytona-executor.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
-const OUT_DIR = path.join(REPO_ROOT, "project-evidence/daytona-diagnostic/run-001");
+const OUT_DIR = path.join(REPO_ROOT, "project-evidence/daytona-diagnostic/run-002");
+const TRUEFORGE_SDK_VERSION = "@daytona/sdk@0.218.0";
 
 function sanitizeErrorDetails(err) {
   if (!err || typeof err !== "object") return { message: String(err) };
@@ -73,10 +74,12 @@ async function main() {
       readinessCheck: "BLOCKED",
       commandExecution: "BLOCKED",
       pythonExecution: "BLOCKED",
+      nonZeroExitCheck: "BLOCKED",
       filesystemCrud: "BLOCKED",
       uploadAndDownloadSha256: "BLOCKED",
       stopAndDeleteCleanup: "BLOCKED",
-      reason: "Blocked until a real DAYTONA_API_KEY is supplied in .env.",
+      orphanCheckAfterDelete: "BLOCKED",
+      details: {},
     },
   };
 
@@ -154,57 +157,87 @@ async function main() {
     });
     const idempotencyLabel = `diag-${crypto.randomBytes(4).toString("hex")}`;
     let sandbox = null;
+    let sandboxId = null;
     try {
       sandbox = await daytona.create(
         {
           language: "python",
           ephemeral: true,
           autoStopInterval: 5,
+          autoDeleteInterval: 0,
           labels: { diagnostic: "genesis-daytona", idempotencyKey: idempotencyLabel },
         },
         { timeout: 60 },
       );
+      sandboxId = sandbox.id;
       report.lifecycle.createSandbox = "PASS";
+      report.lifecycle.details.sandboxId = sandboxId;
 
       await sandbox.waitUntilStarted(60);
       await sandbox.refreshData();
       const retrieved = await daytona.get(sandbox.id);
       report.lifecycle.listAndRetrieveSandbox = retrieved.id === sandbox.id ? "PASS" : "FAIL";
       report.lifecycle.readinessCheck = sandbox.state === "started" ? "PASS" : `PARTIAL:${sandbox.state}`;
+      report.lifecycle.details.state = sandbox.state;
 
       const workDir = (await sandbox.getWorkDir()) || (await sandbox.getUserHomeDir()) || "/tmp";
+      report.lifecycle.details.workDir = workDir;
       const cmdRes = await sandbox.process.executeCommand("echo GENESIS_OK && python3 --version", workDir, undefined, 20);
       report.lifecycle.commandExecution = cmdRes.exitCode === 0 ? "PASS" : "FAIL";
+      report.lifecycle.details.pythonVersion = String(cmdRes.result ?? "").trim();
 
       const pyRes = await sandbox.process.executeCommand(
-        "python3 -c \"import math, json; print(json.dumps({'sqrt144': math.sqrt(144)}))\"",
+        "python3 -c \"import math, json; print(json.dumps({'sqrt144': math.sqrt(144), 'sum': sum([10,20,30])}))\"",
         workDir,
         undefined,
         20,
       );
-      report.lifecycle.pythonExecution = pyRes.exitCode === 0 ? "PASS" : "FAIL";
+      report.lifecycle.pythonExecution =
+        pyRes.exitCode === 0 && String(pyRes.result).includes("12") ? "PASS" : "FAIL";
+      report.lifecycle.details.pythonCalcOutput = String(pyRes.result ?? "").trim();
 
-      // Upload + Download SHA-256 check using explicit absolute path
+      // Test stderr & non-zero exit reporting cleanly
+      const failRes = await sandbox.process.executeCommand(
+        "python3 -c \"import sys; sys.stderr.write('ERR_TEST\\n'); sys.exit(2)\"",
+        workDir,
+        undefined,
+        15,
+      );
+      report.lifecycle.nonZeroExitCheck =
+        failRes.exitCode === 2 && String(failRes.result).includes("ERR_TEST") ? "PASS" : `PARTIAL:exit=${failRes.exitCode}`;
+      report.lifecycle.details.nonZeroSample = { exitCode: failRes.exitCode, output: String(failRes.result ?? "").trim() };
+
+      // Create folder, upload file, download file, compare SHA-256, delete file using explicit absolute path
       const diagDir = `${workDir.replace(/\/+$/, "")}/genesis_diag_${idempotencyLabel}`;
       await sandbox.fs.createFolder(diagDir, "755");
-      const testBytes = Buffer.from(`Genesis Daytona diagnostic ${idempotencyLabel}\n`, "utf8");
+      const testBytes = Buffer.from(`Genesis Daytona diagnostic ${idempotencyLabel}\n${crypto.randomUUID()}\n`, "utf8");
       const expectedSha = crypto.createHash("sha256").update(testBytes).digest("hex");
       const remotePath = `${diagDir}/probe.txt`;
       await sandbox.fs.uploadFile(testBytes, remotePath);
       const downloaded = await sandbox.fs.downloadFile(remotePath);
       const actualSha = crypto.createHash("sha256").update(downloaded).digest("hex");
       report.lifecycle.uploadAndDownloadSha256 =
-        expectedSha === actualSha ? `PASS:${actualSha}` : "FAIL:SHA_MISMATCH";
+        expectedSha === actualSha ? "PASS" : "FAIL:SHA_MISMATCH";
+      report.lifecycle.details.sha256Expected = expectedSha;
+      report.lifecycle.details.sha256Actual = actualSha;
 
       await sandbox.fs.deleteFile(diagDir, true);
       report.lifecycle.filesystemCrud = "PASS";
     } catch (err) {
-      report.lifecycle.error = sanitizeErrorDetails(err);
+      report.lifecycle.details.error = sanitizeErrorDetails(err);
     } finally {
       if (sandbox) {
         await sandbox.stop(30).catch(() => undefined);
         await daytona.delete(sandbox, 30, true).catch(() => undefined);
         report.lifecycle.stopAndDeleteCleanup = "PASS";
+        if (sandboxId) {
+          const remaining = [];
+          for await (const sb of daytona.list({ id: sandboxId })) {
+            remaining.push({ id: sb.id, state: sb.state });
+          }
+          const activeLeft = remaining.filter((s) => s.state !== "destroyed" && s.state !== "destroying");
+          report.lifecycle.orphanCheckAfterDelete = activeLeft.length === 0 ? "PASS" : `FAIL:${JSON.stringify(activeLeft)}`;
+        }
       }
     }
   }

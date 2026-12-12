@@ -1364,18 +1364,28 @@ export async function startOrStepWorkflowRun(
         latestNewtonCode = {
           kind: "python_simulation",
           entrypoint: "simulate.py",
-          dependencies: ["numpy"],
+          dependencies: [],
           expected_outputs: ["simulation_metrics.json"],
-          validation_plan: ["Verify finite numeric output within domain bounds."],
+          validation_plan: ["Verify finite numeric output within domain bounds and JSON output file creation."],
           files: [
             {
               path: "simulate.py",
               content: [
                 "import json",
                 "import math",
-                "samples = [0.62, 0.65, 0.68, 0.71, 0.73]",
-                "mean = sum(samples) / len(samples)",
-                "print(json.dumps({'mean': round(mean, 4), 'n': len(samples)}))",
+                "irradiance = [600.0, 700.0, 800.0, 900.0, 1000.0]",
+                "efficiency = [round(0.61 + 0.000275 * (g - 600.0), 4) for g in irradiance]",
+                "payload = {",
+                "    'series': [",
+                "        {'name': 'irradiance_wm2', 'values': irradiance, 'unit': 'W/m2'},",
+                "        {'name': 'thermal_efficiency', 'values': efficiency, 'unit': 'ratio'},",
+                "    ],",
+                "    'mean_efficiency': round(sum(efficiency) / len(efficiency), 4),",
+                "    'n': len(efficiency),",
+                "}",
+                "with open('simulation_metrics.json', 'w', encoding='utf-8') as fh:",
+                "    json.dump(payload, fh, indent=2)",
+                "print(json.dumps({'ok': True, 'n': len(efficiency), 'mean_efficiency': payload['mean_efficiency']}))",
               ].join("\n"),
             },
           ],
@@ -1421,11 +1431,12 @@ export async function startOrStepWorkflowRun(
           }
         }
 
-        if (!runtime.daytona.isCredentialConfigured()) {
-          // CRITICAL: Never execute generated code on Mac host! Record BLOCKED cleanly.
+        const preflight = await runtime.daytona.checkReadiness();
+        if (!preflight.ok) {
+          // CRITICAL: Never execute generated code on Mac host! Preserve checkpoint cleanly and stop.
           stepStatus = "blocked";
-          warnings.push("Daytona execution blocked: DAYTONA_API_KEY is unconfigured/placeholder.");
-          unresolvedGaps.push("Live Daytona sandbox execution blocked until DAYTONA_API_KEY is configured; code was NOT executed on Mac host.");
+          warnings.push(`Daytona preflight blocked (${preflight.category ?? "unavailable"}): ${preflight.message}`);
+          unresolvedGaps.push(`Daytona execution paused/blocked: ${preflight.message}`);
           const [simRun] = await runtime.db
             .insert(simulationRuns)
             .values({
@@ -1437,13 +1448,19 @@ export async function startOrStepWorkflowRun(
               completedAt: new Date(),
             })
             .returning();
-          stepSummary = `NEWTON prepared code artifact (${latestNewtonCode!.entrypoint}); live Daytona execution BLOCKED cleanly (no host fallback).`;
-          stageOutputJson = { simulation_run_id: simRun!.id, execution_status: "blocked", reason: "DAYTONA_API_KEY_UNCONFIGURED" };
+          stepSummary = `NEWTON prepared code artifact (${latestNewtonCode!.entrypoint}); Daytona unavailable (${preflight.category ?? preflight.status}), run paused cleanly without host execution.`;
+          stageOutputJson = {
+            simulation_run_id: simRun!.id,
+            execution_status: "blocked",
+            reason: preflight.category ?? "DAYTONA_UNAVAILABLE",
+          };
         } else {
           const dayRes = await runtime.daytona.executeCodeArtifact({
             userId: options.userId,
             projectId: initialRun.researchId,
             runId: initialRun.id,
+            stepId: step.id,
+            idempotencyKey: `${initialRun.id}:${step.id}:attempt:${step.attemptNo}`,
             codeArtifact: latestNewtonCode!,
           });
           for (const a of dayRes.generatedArtifacts) {
@@ -1724,15 +1741,25 @@ export async function startOrStepWorkflowRun(
     }).catch(() => undefined);
 
     executedCount += 1;
-    if (stepStatus === "failed") {
-      await runtime.db
-        .update(workflowRuns)
-        .set({
-          status: transitionRunStatus("running", "failed"),
-          currentStage: stage,
-          errorSummary: stepSummary,
-        })
-        .where(eq(workflowRuns.id, initialRun.id));
+    if (stepStatus === "failed" || stepStatus === "blocked") {
+      const targetRunStatus: WorkflowRunStatus = stepStatus === "blocked" ? "paused" : "failed";
+      await runtime.db.transaction(async (tx) => {
+        await tx
+          .update(workflowRuns)
+          .set({
+            status: transitionRunStatus("running", targetRunStatus),
+            currentStage: stage,
+            errorSummary: stepSummary,
+          })
+          .where(eq(workflowRuns.id, initialRun.id));
+        await emitProjectEventTx(tx, {
+          projectId: initialRun.researchId,
+          runId: initialRun.id,
+          eventType: "run.status_changed",
+          idempotencyKey: `run.${targetRunStatus}:${step.id}:${Date.now()}`,
+          payload: { run_id: initialRun.id, status: targetRunStatus, stage_key: stage, summary: stepSummary },
+        });
+      });
       break;
     }
   }
@@ -1752,7 +1779,7 @@ export async function startOrStepWorkflowRun(
       .orderBy(asc(workflowSteps.sequenceNo));
 
     const allResolved = updatedSteps.every((s) =>
-      ["succeeded", "skipped", "blocked"].includes(s.status),
+      ["succeeded", "skipped"].includes(s.status),
     );
     const nextRunStatus: WorkflowRunStatus = stoppedForApproval
       ? "awaiting_approval"
@@ -2589,6 +2616,7 @@ export async function getProjectResearchOrchestrationState(
       ])
     : [[], [], []];
 
+  const daytonaConfigured = runtime.daytona.isCredentialConfigured();
   const runningStep = steps.find((s) => s.status === "running") ?? null;
 
   return {
@@ -2599,6 +2627,10 @@ export async function getProjectResearchOrchestrationState(
     steps,
     active_executing_agent:
       runningStep && activeRun?.status === "running" ? runningStep.agentId : null,
+    daytona_status: {
+      configured: daytonaConfigured,
+      status: daytonaConfigured ? "configured" : "unconfigured",
+    },
     quality_checkpoints: qualityCheckpoints,
     checkpoints,
     pending_interactions: interactions.filter((i) => i.status === "pending"),

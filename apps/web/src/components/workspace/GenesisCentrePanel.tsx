@@ -129,6 +129,7 @@ export function GenesisCentrePanel({
   nativeToolApprovals = [],
   memoryItems = [],
   activeExecutingAgent = null,
+  daytonaStatus = null,
   events,
   sseState,
   composerText,
@@ -148,6 +149,7 @@ export function GenesisCentrePanel({
   nativeToolApprovals?: NativeToolApprovalRecord[];
   memoryItems?: MemoryItemRecord[];
   activeExecutingAgent?: string | null;
+  daytonaStatus?: { configured: boolean; status: string } | null;
   events: ProjectEventItem[];
   sseState: SseConnectionState;
   composerText: string;
@@ -240,10 +242,13 @@ export function GenesisCentrePanel({
         dispatch_mode: "sync",
         use_local_model: false,
       });
+      const isIncomplete = ["paused", "failed"].includes(res.run.status);
       pushToast({
-        tone: "success",
-        title: "Workflow stages executed",
-        description: `Run status is now ${res.run.status}. Check Details & Outputs for results.`,
+        tone: isIncomplete ? "warning" : "success",
+        title: isIncomplete ? "Workflow requires attention" : "Workflow stages executed",
+        description:
+          res.run.errorSummary ||
+          `Run status is now ${res.run.status}. Check Details & Outputs for results.`,
       });
       onRefresh();
     } catch (err) {
@@ -472,6 +477,20 @@ export function GenesisCentrePanel({
                   Step {steps.filter((s) => ["completed", "succeeded"].includes(s.status)).length}/{steps.length}
                 </span>
               )}
+              {daytonaStatus && (
+                <span
+                  data-testid="daytona-status-pill"
+                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 ${
+                    daytonaStatus.configured
+                      ? "border-[var(--genesis-accent)]/40 bg-[var(--genesis-accent-soft)] text-[var(--genesis-accent)]"
+                      : "border-[var(--genesis-warning)]/40 bg-[var(--genesis-warning-soft)] text-[var(--genesis-warning)]"
+                  }`}
+                >
+                  <span>
+                    Sandbox: {daytonaStatus.configured ? "Daytona Ready" : "Setup Required"}
+                  </span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -519,7 +538,7 @@ export function GenesisCentrePanel({
                 <span>Generate Master Plan</span>
               </button>
             )}
-            {canStartRun && displayRun?.approvedPlanId && ["queued", "paused"].includes(displayRun.status) && (
+            {canStartRun && displayRun?.approvedPlanId && ["queued", "paused", "recovering"].includes(displayRun.status) && (
               <button
                 type="button"
                 disabled={busyAction}
@@ -553,7 +572,6 @@ export function GenesisCentrePanel({
               </button>
             )}
             {canStartRun &&
-              !activeRun &&
               displayRun &&
               (displayRun.status === "failed" || displayRun.status === "paused") && (
                 <button
@@ -601,6 +619,35 @@ export function GenesisCentrePanel({
 
         {/* Scrollable Activity / Details / Logs + Inline Approval Cards */}
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          {displayRun?.errorSummary && ["paused", "failed"].includes(displayRun.status) && (
+            <div
+              data-testid="run-recovery-banner"
+              className="rounded-xl border border-[var(--genesis-error)]/40 bg-[var(--genesis-error)]/10 p-3.5 text-xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 font-semibold text-[var(--genesis-error)]">
+                  <AlertTriangle className="h-4 w-4" />
+                  <span>
+                    {displayRun.status === "paused"
+                      ? "Workflow Paused — Checkpoint Preserved"
+                      : "Workflow Run Failed"}
+                  </span>
+                </span>
+                {canStartRun && (
+                  <button
+                    type="button"
+                    disabled={busyAction}
+                    onClick={() => void handleRetryRun()}
+                    className="inline-flex min-h-[28px] items-center gap-1 rounded border border-[var(--genesis-warning)]/60 bg-[var(--genesis-bg)] px-2.5 text-[11px] font-medium text-[var(--genesis-warning)]"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Recover Run</span>
+                  </button>
+                )}
+              </div>
+              <p className="mt-1.5 text-[var(--genesis-text)]">{displayRun.errorSummary}</p>
+            </div>
+          )}
           {/* Pending Human Gates (Gate 1 Plan / Gate 2 Question / Gate 3 Final Review) */}
           {interactions.map((inter) => {
             const gateLabel =

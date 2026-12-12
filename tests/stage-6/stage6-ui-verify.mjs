@@ -12,7 +12,9 @@ import { loadValidatedEnv } from "../../apps/api/dist/config/env.js";
 import { createStage2Runtime } from "../../apps/api/dist/runtime.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
-const EVIDENCE_DIR = path.join(REPO_ROOT, "project-evidence/stage-06/run-001");
+const EVIDENCE_DIR = process.env.STAGE6_EVIDENCE_DIR
+  ? path.resolve(REPO_ROOT, process.env.STAGE6_EVIDENCE_DIR)
+  : path.join(REPO_ROOT, "project-evidence/stage-06/run-001");
 const SHOTS_DIR = path.join(EVIDENCE_DIR, "screenshots");
 const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
@@ -167,7 +169,8 @@ async function run() {
     assert.ok(statusText.includes("Configured stage model"), "Honest configured stage model shown before active execution");
     assert.equal(statusText.includes("11434") || statusText.includes("ollama-local/"), false, "Never expose internal ports/provider IDs");
 
-    // 1. Click "Generate Master Plan" -> Gate 1 card appears
+    // 1. Verify Daytona readiness badge & click "Generate Master Plan" -> Gate 1 card appears
+    await page.waitForSelector('[data-testid="daytona-status-pill"]:has-text("Sandbox: Daytona Ready")', { timeout: 15_000 });
     await page.click('button:has-text("Generate Master Plan")');
     await page.waitForSelector('[data-testid="inline-approval-card"]:has-text("Gate 1")', { timeout: 15_000 });
     await page.screenshot({ path: path.join(SHOTS_DIR, "01-gate1-plan-approval.png"), fullPage: true });
@@ -176,9 +179,9 @@ async function run() {
     await page.click('[data-testid="inline-approval-card"] button:has-text("Approve")');
     await page.waitForSelector('button:has-text("Execute Approved Run")', { timeout: 15_000 });
 
-    // 3. Click Execute Approved Run -> runs specialist pipeline -> opens Gate 3 Review & populates Outputs
+    // 3. Click Execute Approved Run -> runs specialist pipeline (including live Daytona sandbox) -> opens Gate 3 Review & populates Outputs
     await page.click('button:has-text("Execute Approved Run")');
-    await page.waitForSelector('[data-testid="inline-approval-card"]:has-text("Gate 3")', { timeout: 30_000 });
+    await page.waitForSelector('[data-testid="inline-approval-card"]:has-text("Gate 3")', { timeout: 60_000 });
     await page.screenshot({ path: path.join(SHOTS_DIR, "02-gate3-deliverables.png"), fullPage: true });
 
     // 4. Open Details tab -> verify Quality Checkpoints + Memory render cleanly without <think> leaks
@@ -204,6 +207,7 @@ async function run() {
     assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join(" | ")}`);
     assert.equal(failed5xx.length, 0, `5xx errors: ${failed5xx.join(" | ")}`);
 
+    await fs.mkdir(path.join(EVIDENCE_DIR, "artifacts"), { recursive: true });
     await fs.writeFile(
       path.join(EVIDENCE_DIR, "artifacts/stage6-ui-results.json"),
       JSON.stringify(

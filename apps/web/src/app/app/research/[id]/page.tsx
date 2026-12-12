@@ -59,6 +59,7 @@ export default function ResearchWorkspacePage() {
   const [nativeToolApprovals, setNativeToolApprovals] = useState<NativeToolApprovalRecord[]>([]);
   const [memoryItems, setMemoryItems] = useState<MemoryItemRecord[]>([]);
   const [activeExecutingAgent, setActiveExecutingAgent] = useState<string | null>(null);
+  const [daytonaStatus, setDaytonaStatus] = useState<{ configured: boolean; status: string } | null>(null);
   const [events, setEvents] = useState<ProjectEventItem[]>([]);
   const [sseState, setSseState] = useState<SseConnectionState>("connecting");
 
@@ -125,6 +126,7 @@ export default function ResearchWorkspacePage() {
       setNativeToolApprovals(stateRes?.native_tool_approvals ?? []);
       setMemoryItems(memRes.items);
       setActiveExecutingAgent(stateRes?.active_executing_agent ?? null);
+      setDaytonaStatus(stateRes?.daytona_status ?? null);
       setEvents(evtHist.items);
 
       if (stateRes?.steps) {
@@ -451,6 +453,7 @@ export default function ResearchWorkspacePage() {
                 nativeToolApprovals={nativeToolApprovals}
                 memoryItems={memoryItems}
                 activeExecutingAgent={activeExecutingAgent}
+                daytonaStatus={daytonaStatus}
                 events={events}
                 sseState={sseState}
                 composerText={composerText}

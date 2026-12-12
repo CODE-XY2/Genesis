@@ -6,7 +6,7 @@ import {
   workflowSteps,
   type GenesisDb,
 } from "@genesis/database";
-import { and, asc, desc, eq, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { emitProjectEventTx } from "../events/outbox.js";
 import { conflictError, notFoundError } from "../lib/errors.js";
 import { recordApprovalAudit, recordAuditEvent } from "./audit.js";
@@ -272,9 +272,24 @@ export async function retryAuthorizedWorkflowRun(
   return db.transaction(async (tx) => {
     const [updated] = await tx
       .update(workflowRuns)
-      .set({ status: "recovering", updatedAt: new Date() })
+      .set({ status: "recovering", errorSummary: null, updatedAt: new Date() })
       .where(eq(workflowRuns.id, run.id))
       .returning();
+
+    await tx
+      .update(workflowSteps)
+      .set({
+        status: "pending",
+        attemptNo: sql`${workflowSteps.attemptNo} + 1`,
+        retryCount: sql`${workflowSteps.retryCount} + 1`,
+        completedAt: null,
+      })
+      .where(
+        and(
+          eq(workflowSteps.runId, run.id),
+          inArray(workflowSteps.status, ["failed", "blocked", "retry_waiting"]),
+        ),
+      );
 
     await emitProjectEventTx(tx, {
       projectId: run.researchId,
