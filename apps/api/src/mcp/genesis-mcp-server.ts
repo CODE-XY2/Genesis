@@ -3,21 +3,29 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import {
   agentInvocations,
   artifacts,
   artifactVersions,
+  conversationMessages,
+  conversationThreads,
   humanInteractions,
+  memoryAccessLogs,
+  memoryFeedback,
+  memoryItems,
+  memoryLinks,
+  memorySummaries,
   projects,
   researchInputs,
+  researchPlans,
+  stageQualityCheckpoints,
   workflowCheckpoints,
   workflowRuns,
   workflowSteps,
   type GenesisDb,
 } from "@genesis/database";
 import {
-  DEFERRED_STAGE_5_6_MEMORY_TOOLS,
   GENESIS_AGENT_SPEC_CATALOG,
   GenesisMcpGetCheckpointInputSchema,
   GenesisMcpGetCurrentTaskInputSchema,
@@ -37,6 +45,7 @@ import {
 } from "@genesis/contracts";
 import { buildProjectScopedStorageKey, redactSecrets } from "@genesis/shared";
 import { emitProjectEventTx } from "../events/outbox.js";
+import type { GlobalInferenceScheduler } from "../queues/inference-scheduler.js";
 import { recordAuditEvent } from "../services/audit.js";
 import { resolveAndAuthorizeProjectAccess } from "../services/rbac.js";
 
@@ -123,6 +132,8 @@ export interface GenesisMcpServerOptions {
   db: GenesisDb;
   authToken: string;
   contextSigningSecret: string;
+  inferenceScheduler?: GlobalInferenceScheduler;
+  ollamaBaseUrl?: string;
   port?: number;
   host?: string;
 }
@@ -261,7 +272,6 @@ export class GenesisMcpHttpService {
 
           // Agent tool allowlist check
           const spec = GENESIS_AGENT_SPEC_CATALOG[ctx.agentKey];
-          const isDeferredMemoryTool = (DEFERRED_STAGE_5_6_MEMORY_TOOLS as readonly string[]).includes(toolName);
           if (!spec.allowedGenesisMcpTools.includes(toolName)) {
             await recordAuditEvent(this.options.db, {
               actorUserId: ctx.userId,
@@ -280,28 +290,10 @@ export class GenesisMcpHttpService {
                 {
                   type: "text",
                   text: JSON.stringify({
-                    error: isDeferredMemoryTool ? "DEFERRED_TO_STAGE_5_6" : "TOOL_NOT_ALLOWED_FOR_AGENT",
+                    error: "TOOL_NOT_ALLOWED_FOR_AGENT",
                     tool: toolName,
                     agent_key: ctx.agentKey,
-                    message: isDeferredMemoryTool
-                      ? `Tool ${toolName} is reserved for Stage 5/6 memory retrieval implementation.`
-                      : `Agent ${ctx.agentKey} is not authorized to invoke ${toolName}.`,
-                  }),
-                },
-              ],
-            };
-          }
-
-          if (isDeferredMemoryTool) {
-            return {
-              isError: true,
-              content: [
-                {
-                  type: "text",
-                  text: JSON.stringify({
-                    error: "DEFERRED_TO_STAGE_5_6",
-                    tool: toolName,
-                    message: "Memory backend execution is deferred to Stage 5/6; contract verified.",
+                    message: `Agent ${ctx.agentKey} is not authorized to invoke ${toolName}.`,
                   }),
                 },
               ],
@@ -597,17 +589,302 @@ export class GenesisMcpHttpService {
       return { checkpoint: rows[0] ?? null };
     });
 
-    for (const memTool of DEFERRED_STAGE_5_6_MEMORY_TOOLS) {
-      const schema =
-        memTool === "submit_memory_candidate"
-          ? GenesisMcpSubmitMemoryCandidateInputSchema
-          : memTool === "request_memory_update"
-            ? GenesisMcpRequestMemoryUpdateInputSchema
-            : GenesisMcpMemoryQueryInputSchema;
-      wrapTool(memTool, `Memory contract (${memTool}) — retrieval/write engine scheduled for Stage 5/6.`, schema, async () => ({
-        status: "deferred",
-      }));
-    }
+    wrapTool("recall_conversation", "Recall rolling conversation summaries and recent thread messages scoped to the active project.", GenesisMcpMemoryQueryInputSchema, async (ctx, args) => {
+      const limit = Number(args.limit ?? 10);
+      const q = String(args.query ?? "").trim();
+      const threads = await this.options.db
+        .select()
+        .from(conversationThreads)
+        .where(eq(conversationThreads.researchId, ctx.projectId))
+        .orderBy(desc(conversationThreads.updatedAt))
+        .limit(3);
+      const threadIds = threads.map((t) => t.id);
+      const messages =
+        threadIds.length > 0
+          ? await this.options.db
+              .select()
+              .from(conversationMessages)
+              .where(
+                and(
+                  inArray(conversationMessages.threadId, threadIds),
+                  eq(conversationMessages.researchId, ctx.projectId),
+                  q ? sql`${conversationMessages.content} ILIKE ${`%${q}%`}` : sql`1=1`,
+                ),
+              )
+              .orderBy(desc(conversationMessages.sequenceNo))
+              .limit(limit)
+          : [];
+      const summaries =
+        threadIds.length > 0
+          ? await this.options.db
+              .select()
+              .from(memorySummaries)
+              .where(and(eq(memorySummaries.scopeType, "thread"), inArray(memorySummaries.scopeId, threadIds)))
+              .orderBy(desc(memorySummaries.version))
+              .limit(3)
+          : [];
+      return {
+        threads: threads.map((t) => ({ id: t.id, title: t.title, status: t.status })),
+        summaries: summaries.map((s) => ({ version: s.version, range: s.sourceSequenceRange, content: s.content })),
+        messages: messages.reverse().map((m) => ({
+          sequence_no: m.sequenceNo,
+          role: m.role,
+          content: m.content,
+          created_at: m.createdAt.toISOString(),
+        })),
+      };
+    });
+
+    wrapTool("recall_research_memory", "Recall verified and candidate research/working memory items scoped to the active project.", GenesisMcpMemoryQueryInputSchema, async (ctx, args) => {
+      const limit = Number(args.limit ?? 10);
+      const q = String(args.query ?? "").trim();
+      const rows = await this.options.db
+        .select()
+        .from(memoryItems)
+        .where(
+          and(
+            eq(memoryItems.researchId, ctx.projectId),
+            eq(memoryItems.status, "active"),
+            inArray(memoryItems.category, ["research", "working"]),
+            q
+              ? or(
+                  sql`${memoryItems.summary} ILIKE ${`%${q}%`}`,
+                  sql`${memoryItems.content} ILIKE ${`%${q}%`}`,
+                )
+              : sql`1=1`,
+          ),
+        )
+        .orderBy(desc(memoryItems.updatedAt))
+        .limit(limit);
+      await this.options.db
+        .insert(memoryAccessLogs)
+        .values({
+          actor: `agent:${ctx.agentKey}`,
+          userId: ctx.userId,
+          researchId: ctx.projectId,
+          queryRef: q.slice(0, 120) || "recall_research_memory",
+          resultCount: rows.length,
+          accessDecision: "allow",
+        })
+        .catch(() => undefined);
+      return { items: rows };
+    });
+
+    wrapTool("search_semantic_memory", "Search project native memory using pgvector when inference slot is free or non-deadlocking FTS during an active agent turn.", GenesisMcpMemoryQueryInputSchema, async (ctx, args) => {
+      const q = String(args.query ?? "").trim();
+      const limit = Number(args.limit ?? 10);
+      const inActiveTurn =
+        Boolean(this.activeLeasedContext) ||
+        Boolean(this.options.inferenceScheduler?.isInActiveInferenceLease());
+
+      let vecLit: string | null = null;
+      let searchMode: "hybrid_pgvector" | "lexical_active_turn" = "lexical_active_turn";
+      if (!inActiveTurn && this.options.inferenceScheduler && this.options.ollamaBaseUrl) {
+        try {
+          const emb = await this.options.inferenceScheduler.embedTextSerialized({
+            ollamaBaseUrl: this.options.ollamaBaseUrl,
+            modelTag: "qwen3-embedding:0.6b",
+            input: q,
+            projectId: ctx.projectId,
+          });
+          vecLit = `[${emb.vector.join(",")}]`;
+          searchMode = "hybrid_pgvector";
+        } catch {
+          searchMode = "lexical_active_turn";
+        }
+      }
+
+      const res = vecLit
+        ? await this.options.db.execute(sql`
+            SELECT
+              m.id, m.category, m.summary, m.content, m.verification_status, m.version, m.source_refs,
+              COALESCE(ts_rank_cd(to_tsvector('english', coalesce(m.summary, '') || ' ' || coalesce(m.content, '')), plainto_tsquery('english', ${q})), 0) AS lexical_score,
+              COALESCE(1 - (me.embedding <=> ${vecLit}::vector), 0) AS vector_score
+            FROM orchestration.memory_items m
+            LEFT JOIN orchestration.memory_embeddings me ON me.memory_id = m.id
+            WHERE (m.research_id = ${ctx.projectId} OR (m.research_id IS NULL AND m.category = 'universal'))
+              AND m.status = 'active'
+            ORDER BY (
+              0.35 * COALESCE(ts_rank_cd(to_tsvector('english', coalesce(m.summary, '') || ' ' || coalesce(m.content, '')), plainto_tsquery('english', ${q})), 0) +
+              0.65 * GREATEST(0, COALESCE(1 - (me.embedding <=> ${vecLit}::vector), 0))
+            ) DESC, m.updated_at DESC
+            LIMIT ${limit}
+          `)
+        : await this.options.db.execute(sql`
+            SELECT
+              m.id, m.category, m.summary, m.content, m.verification_status, m.version, m.source_refs,
+              GREATEST(
+                COALESCE(ts_rank_cd(to_tsvector('english', coalesce(m.summary, '') || ' ' || coalesce(m.content, '')), plainto_tsquery('english', ${q})), 0),
+                CASE WHEN (m.summary || ' ' || m.content) ILIKE ${`%${q}%`} THEN 0.35 ELSE 0 END
+              ) AS lexical_score,
+              0.0 AS vector_score
+            FROM orchestration.memory_items m
+            WHERE (m.research_id = ${ctx.projectId} OR (m.research_id IS NULL AND m.category = 'universal'))
+              AND m.status = 'active'
+            ORDER BY lexical_score DESC, m.updated_at DESC
+            LIMIT ${limit}
+          `);
+
+      await this.options.db
+        .insert(memoryAccessLogs)
+        .values({
+          actor: `agent:${ctx.agentKey}`,
+          userId: ctx.userId,
+          researchId: ctx.projectId,
+          queryRef: q.slice(0, 120) || "search_semantic_memory",
+          resultCount: res.rows.length,
+          accessDecision: `allow:${searchMode}`,
+        })
+        .catch(() => undefined);
+
+      return {
+        search_mode: searchMode,
+        anti_deadlock_active_turn: inActiveTurn,
+        matches: res.rows,
+      };
+    });
+
+    wrapTool("get_research_decisions", "Retrieve deterministic approved plan version, human gate decisions, and quality checkpoints without relying on vector search.", GenesisMcpMemoryQueryInputSchema, async (ctx, args) => {
+      const limit = Number(args.limit ?? 10);
+      const [plans, qualityCps, interactions, decisions] = await Promise.all([
+        this.options.db
+          .select()
+          .from(researchPlans)
+          .where(eq(researchPlans.researchId, ctx.projectId))
+          .orderBy(desc(researchPlans.version))
+          .limit(5),
+        this.options.db
+          .select()
+          .from(stageQualityCheckpoints)
+          .where(eq(stageQualityCheckpoints.researchId, ctx.projectId))
+          .orderBy(desc(stageQualityCheckpoints.createdAt))
+          .limit(limit),
+        this.options.db
+          .select()
+          .from(humanInteractions)
+          .where(eq(humanInteractions.researchId, ctx.projectId))
+          .orderBy(desc(humanInteractions.requestedAt))
+          .limit(limit),
+        this.options.db
+          .select()
+          .from(memoryItems)
+          .where(
+            and(
+              eq(memoryItems.researchId, ctx.projectId),
+              eq(memoryItems.status, "active"),
+              inArray(memoryItems.category, ["research", "working"]),
+            ),
+          )
+          .orderBy(desc(memoryItems.updatedAt))
+          .limit(limit),
+      ]);
+      const approved = plans.find((p) => p.status === "approved") ?? null;
+      return {
+        approved_plan_version: approved?.version ?? null,
+        approved_plan_title:
+          (approved?.planJson?.title as string | undefined) ??
+          approved?.objectiveSnapshot?.slice(0, 120) ??
+          null,
+        quality_checkpoints: qualityCps,
+        human_interactions: interactions,
+        decision_memories: decisions,
+      };
+    });
+
+    wrapTool("submit_memory_candidate", "Submit a candidate research/working memory item with mandatory provenance refs for review.", GenesisMcpSubmitMemoryCandidateInputSchema, async (ctx, args) => {
+      const mappedCategory = args.category === "assumption" || args.category === "gap" ? "working" : "research";
+      const [created] = await this.options.db
+        .insert(memoryItems)
+        .values({
+          ownerUserId: ctx.userId,
+          researchId: ctx.projectId,
+          category: mappedCategory,
+          summary: String(args.summary).slice(0, 1000),
+          content: `[${String(args.category)}] ${String(args.summary)}`,
+          sourceRefs: Array.isArray(args.source_refs) ? (args.source_refs as string[]) : [],
+          confidence: 0.7,
+          confidenceLevel: "medium",
+          originAgent: ctx.agentKey,
+          updatedBy: ctx.userId,
+          verificationStatus: "candidate",
+          status: "active",
+          version: 1,
+        })
+        .returning();
+      return {
+        memory_id: created!.id,
+        status: created!.verificationStatus,
+        category: created!.category,
+        origin_agent: ctx.agentKey,
+      };
+    });
+
+    wrapTool("request_memory_update", "Record a non-destructive versioned correction against an existing project memory item.", GenesisMcpRequestMemoryUpdateInputSchema, async (ctx, args) => {
+      const targetId = String(args.target_memory_id);
+      const correction = String(args.correction_note);
+      const existing = await this.options.db
+        .select()
+        .from(memoryItems)
+        .where(and(eq(memoryItems.id, targetId), eq(memoryItems.researchId, ctx.projectId)))
+        .limit(1);
+      const prev = existing[0];
+      if (!prev) {
+        throw new Error("Target memory item not found in active project scope.");
+      }
+      const nextVersion = prev.version + 1;
+      const updatedResult = await this.options.db.transaction(async (tx) => {
+        await tx
+          .update(memoryItems)
+          .set({ status: "superseded", verificationStatus: "superseded", updatedBy: ctx.userId })
+          .where(eq(memoryItems.id, prev.id));
+        const [nextItem] = await tx
+          .insert(memoryItems)
+          .values({
+            ownerUserId: prev.ownerUserId ?? ctx.userId,
+            researchId: prev.researchId,
+            category: prev.category,
+            summary: prev.summary,
+            content: correction,
+            sourceRefs: prev.sourceRefs,
+            confidence: prev.confidence ?? 0.85,
+            confidenceLevel: "high",
+            originAgent: ctx.agentKey,
+            updatedBy: ctx.userId,
+            verificationStatus: prev.verificationStatus === "verified" ? "verified" : "candidate",
+            status: "active",
+            version: nextVersion,
+            supersedesId: prev.id,
+          })
+          .returning();
+        await tx.insert(memoryLinks).values({
+          fromMemoryId: nextItem!.id,
+          toMemoryId: prev.id,
+          relationshipType: "supersedes",
+          provenanceJson: { requested_by_agent: ctx.agentKey, actor_user_id: ctx.userId },
+        });
+        await tx.insert(memoryFeedback).values({
+          memoryId: prev.id,
+          actorUserId: ctx.userId,
+          feedbackType: "factual_correction",
+          correction,
+          resultingAction: `superseded_by:${nextItem!.id}:v${nextVersion}`,
+        });
+        await emitProjectEventTx(tx, {
+          projectId: ctx.projectId,
+          runId: ctx.runId,
+          eventType: "memory.updated",
+          idempotencyKey: `mcp.memory_update:${prev.id}:v${nextVersion}`,
+          payload: { previous_memory_id: prev.id, new_memory_id: nextItem!.id, version: nextVersion },
+        });
+        return nextItem!;
+      });
+      return {
+        previous_memory_id: prev.id,
+        new_memory_id: updatedResult.id,
+        version: updatedResult.version,
+        non_destructive: true,
+      };
+    });
 
     return server;
   }

@@ -265,3 +265,83 @@ class ScientificYoutubeResponse(BaseModel):
     segments: list[TranscriptSegment]
     transcript_text: str
     warnings: list[str]
+
+
+class ComputeSeriesInput(BaseModel):
+    name: str = Field(min_length=1)
+    values: list[float] = Field(min_length=2)
+    unit: str | None = None
+
+
+class ComputeBounds(BaseModel):
+    min: float | None = None
+    max: float | None = None
+
+
+class ScientificComputeRequest(BaseModel):
+    schema_version: Literal["1.0.0"]
+    analysis_mode: Literal["descriptive", "linear_regression", "sensitivity_sweep"] = "descriptive"
+    series: list[ComputeSeriesInput] = Field(min_length=1)
+    x_series_name: str | None = None
+    y_series_name: str | None = None
+    confidence_level: float = Field(default=0.95, gt=0.5, lt=0.9999)
+    bounds: ComputeBounds | None = None
+
+
+class SeriesComputeMetric(BaseModel):
+    name: str = Field(min_length=1)
+    unit: str | None = None
+    count: int = Field(gt=0)
+    min: float
+    max: float
+    mean: float
+    median: float
+    std: float
+    standard_error: float
+    ci_lower: float
+    ci_upper: float
+    bounds_valid: bool
+
+
+class RegressionComputeResult(BaseModel):
+    x_name: str = Field(min_length=1)
+    y_name: str = Field(min_length=1)
+    slope: float
+    intercept: float
+    r_squared: float
+    p_value: float
+    std_err: float
+
+
+class ScientificComputeResponse(BaseModel):
+    schema_version: Literal["1.0.0"]
+    analysis_mode: str = Field(min_length=1)
+    metrics: list[SeriesComputeMetric]
+    regression: RegressionComputeResult | None = None
+    sensitivity_summary: dict[str, Any] | None = None
+    validation_checks: list[ValidationCheck]
+
+
+class QualityArtifactRef(BaseModel):
+    artifact_ref: str = Field(min_length=1)
+    kind: str = Field(min_length=1)
+    sha256: str | None = None
+
+
+class StageQualityCheckpoint(BaseModel):
+    schema_version: Literal["1.0.0"]
+    stage_key: ResearchStage
+    checkpoint_version: int = Field(gt=0)
+    completeness_status: Literal["complete", "partial", "insufficient"]
+    evidence_adequacy: Literal["strong", "adequate", "weak", "missing"]
+    unresolved_gaps: list[str]
+    contradictions: list[str]
+    confidence_score: float = Field(ge=0.0, le=1.0)
+    recommended_action: Literal[
+        "continue", "retry", "reassign", "return", "skip", "ask_human", "complete"
+    ]
+    human_intervention_required: bool
+    question: str | None = None
+    required_fields: list[str] = Field(default_factory=list)
+    summary: str = Field(min_length=1)
+    artifacts_manifest: list[QualityArtifactRef]

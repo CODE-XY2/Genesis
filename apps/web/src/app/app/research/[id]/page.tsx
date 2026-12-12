@@ -6,10 +6,12 @@ import { FolderOpen, Layers, RotateCcw, Users, X } from "lucide-react";
 import {
   GenesisApiError,
   getProjectDetail,
+  getProjectResearchState,
   getRunSteps,
   listPendingInteractions,
   listProjectArtifacts,
   listProjectEventsHistory,
+  listProjectMemory,
   listProjectPlans,
   listProjectResources,
   listProjectRuns,
@@ -19,10 +21,13 @@ import { subscribeProjectEvents, type SseConnectionState } from "@/lib/sse";
 import type {
   ArtifactRecord,
   HumanInteractionRecord,
+  MemoryItemRecord,
+  NativeToolApprovalRecord,
   ProjectDetailResponse,
   ProjectEventItem,
   ResearchPlanRecord,
   ResourceInputRecord,
+  StageQualityCheckpointRecord,
   WorkflowRunRecord,
   WorkflowStepRecord,
 } from "@/lib/types";
@@ -50,6 +55,10 @@ export default function ResearchWorkspacePage() {
   const [runs, setRuns] = useState<WorkflowRunRecord[]>([]);
   const [steps, setSteps] = useState<WorkflowStepRecord[]>([]);
   const [interactions, setInteractions] = useState<HumanInteractionRecord[]>([]);
+  const [qualityCheckpoints, setQualityCheckpoints] = useState<StageQualityCheckpointRecord[]>([]);
+  const [nativeToolApprovals, setNativeToolApprovals] = useState<NativeToolApprovalRecord[]>([]);
+  const [memoryItems, setMemoryItems] = useState<MemoryItemRecord[]>([]);
+  const [activeExecutingAgent, setActiveExecutingAgent] = useState<string | null>(null);
   const [events, setEvents] = useState<ProjectEventItem[]>([]);
   const [sseState, setSseState] = useState<SseConnectionState>("connecting");
 
@@ -93,7 +102,7 @@ export default function ResearchWorkspacePage() {
     if (!authenticated || !projectId) return;
     setLoadError(null);
     try {
-      const [projRes, resList, artList, planList, runList, pendingList, evtHist] =
+      const [projRes, resList, artList, planList, runList, pendingList, evtHist, stateRes, memRes] =
         await Promise.all([
           getProjectDetail(projectId),
           listProjectResources(projectId, { limit: 100 }),
@@ -102,22 +111,32 @@ export default function ResearchWorkspacePage() {
           listProjectRuns(projectId),
           listPendingInteractions(projectId),
           listProjectEventsHistory(projectId),
+          getProjectResearchState(projectId).catch(() => null),
+          listProjectMemory(projectId).catch(() => ({ items: [] })),
         ]);
 
       setDetail(projRes);
       setResources(resList.items);
       setArtifacts(artList.items);
-      setPlans(planList.items);
-      setRuns(runList.items);
-      setInteractions(pendingList.items);
+      setPlans(stateRes?.plans ?? planList.items);
+      setRuns(stateRes?.runs ?? runList.items);
+      setInteractions(stateRes?.pending_interactions ?? pendingList.items);
+      setQualityCheckpoints(stateRes?.quality_checkpoints ?? []);
+      setNativeToolApprovals(stateRes?.native_tool_approvals ?? []);
+      setMemoryItems(memRes.items);
+      setActiveExecutingAgent(stateRes?.active_executing_agent ?? null);
       setEvents(evtHist.items);
 
-      const activeOrLatestRun = runList.items[0];
-      if (activeOrLatestRun) {
-        const stepRes = await getRunSteps(activeOrLatestRun.id).catch(() => ({ items: [] }));
-        setSteps(stepRes.items);
+      if (stateRes?.steps) {
+        setSteps(stateRes.steps);
       } else {
-        setSteps([]);
+        const activeOrLatestRun = runList.items[0];
+        if (activeOrLatestRun) {
+          const stepRes = await getRunSteps(activeOrLatestRun.id).catch(() => ({ items: [] }));
+          setSteps(stepRes.items);
+        } else {
+          setSteps([]);
+        }
       }
     } catch (err) {
       if (err instanceof GenesisApiError) {
@@ -156,12 +175,24 @@ export default function ResearchWorkspacePage() {
           incoming.eventType === "artifact.created" ||
           incoming.eventType === "artifact.updated" ||
           incoming.eventType === "artifact.processed" ||
+          incoming.eventType === "deliverable.generated" ||
           incoming.eventType === "knowledge.promoted" ||
+          incoming.eventType === "memory.updated" ||
+          incoming.eventType === "plan.created" ||
+          incoming.eventType === "plan.approved" ||
+          incoming.eventType === "plan.revision_requested" ||
           incoming.eventType === "run.created" ||
           incoming.eventType === "run.status_changed" ||
+          incoming.eventType === "stage.started" ||
+          incoming.eventType === "stage.completed" ||
+          incoming.eventType === "checkpoint.saved" ||
+          incoming.eventType === "checkpoint.quality_recorded" ||
           incoming.eventType === "approval.requested" ||
           incoming.eventType === "approval.decided" ||
-          incoming.eventType === "human_input.required"
+          incoming.eventType === "native_tool_approval.requested" ||
+          incoming.eventType === "native_tool_approval.decided" ||
+          incoming.eventType === "human_input.required" ||
+          incoming.eventType === "workflow.resumed"
         ) {
           void loadWorkspace();
         }
@@ -416,6 +447,10 @@ export default function ResearchWorkspacePage() {
                 runs={runs}
                 steps={steps}
                 interactions={interactions}
+                qualityCheckpoints={qualityCheckpoints}
+                nativeToolApprovals={nativeToolApprovals}
+                memoryItems={memoryItems}
+                activeExecutingAgent={activeExecutingAgent}
                 events={events}
                 sseState={sseState}
                 composerText={composerText}

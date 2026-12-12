@@ -1,11 +1,18 @@
 import {
   CONTRACT_SCHEMA_VERSION,
+  ScientificAnalyzeRequestSchema,
+  ScientificAnalyzeResponseSchema,
+  ScientificComputeRequestSchema,
+  ScientificComputeResponseSchema,
   ScientificExtractRequestSchema,
   ScientificExtractResponseSchema,
   ScientificServiceHealthSchema,
   ScientificServiceStatusSchema,
   ScientificTranscribeRequestSchema,
   ScientificTranscribeResponseSchema,
+  type ScientificAnalyzeResponse,
+  type ScientificComputeRequest,
+  type ScientificComputeResponse,
   type ScientificExtractResponse,
   type ScientificTranscribeResponse,
 } from "@genesis/contracts";
@@ -171,6 +178,40 @@ export class ScientificServiceClient {
     const parsed = ScientificYoutubeResponseSchema.safeParse(raw);
     if (!parsed.success) {
       throw serviceUnavailableError("Scientific service returned invalid /youtube/inspect schema.");
+    }
+    return parsed.data;
+  }
+
+  async computeAnalyzeDataset(
+    payload: Omit<ScientificComputeRequest, "schema_version">,
+    requestId: string,
+  ): Promise<ScientificComputeResponse> {
+    const reqBody = ScientificComputeRequestSchema.parse({
+      schema_version: CONTRACT_SCHEMA_VERSION,
+      ...payload,
+    });
+    const raw = await this.postJson("/compute/analyze-dataset", reqBody, requestId, 30_000);
+    const parsed = ScientificComputeResponseSchema.safeParse(raw);
+    if (!parsed.success) {
+      throw serviceUnavailableError("Scientific service returned invalid /compute/analyze-dataset schema.");
+    }
+    return parsed.data;
+  }
+
+  async analyzeValues(
+    values: number[],
+    requestId: string,
+    alpha = 0.05,
+  ): Promise<ScientificAnalyzeResponse> {
+    const reqBody = ScientificAnalyzeRequestSchema.parse({
+      schema_version: CONTRACT_SCHEMA_VERSION,
+      values,
+      alpha,
+    });
+    const raw = await this.postJson("/analyze", reqBody, requestId, 20_000);
+    const parsed = ScientificAnalyzeResponseSchema.safeParse(raw);
+    if (!parsed.success) {
+      throw serviceUnavailableError("Scientific service returned invalid /analyze schema.");
     }
     return parsed.data;
   }

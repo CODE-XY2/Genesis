@@ -11,6 +11,7 @@ import { GlobalInferenceScheduler } from "./queues/inference-scheduler.js";
 import { GenesisQueueSystem } from "./queues/scheduler.js";
 import { GenesisDaytonaExecutor } from "./services/daytona-executor.js";
 import { registerStage5IngestionHandlers } from "./services/ingestion.js";
+import { registerStage6WorkflowHandlers } from "./services/orchestrator.js";
 import { ScientificServiceClient } from "./services/scientific-client.js";
 import { GenesisTrueForgeAdapter } from "./services/trueforge-adapter.js";
 import { LocalFilesystemStorageAdapter } from "./storage/local-adapter.js";
@@ -76,5 +77,6 @@ export function createStage2Runtime(
     },
   };
   registerStage5IngestionHandlers(runtime);
+  registerStage6WorkflowHandlers(runtime);
   return runtime;
 }

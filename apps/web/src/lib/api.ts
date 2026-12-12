@@ -13,6 +13,7 @@ import {
   type AuthUserInfo,
   type DiscoverableProjectRecord,
   type HumanInteractionRecord,
+  type MemoryItemRecord,
   type MeResponse,
   type ProjectAccessRequestRecord,
   type ProjectDetailResponse,
@@ -20,6 +21,7 @@ import {
   type ProjectInvitationRecord,
   type ProjectMemberRecord,
   type ProjectRecord,
+  type ProjectResearchStateResponse,
   type ResearchPlanRecord,
   type ResourceInputRecord,
   type ThemePreference,
@@ -758,6 +760,126 @@ export async function listProjectEventsHistory(
   projectId: string,
 ): Promise<{ items: ProjectEventItem[] }> {
   return requestApi(`/api/v1/projects/${projectId}/events/history`);
+}
+
+/**
+ * Stage 6 — Orchestration, Master Research Plans, Gates 1–3, Tool Approvals & Native Memory
+ */
+export async function getProjectResearchState(
+  projectId: string,
+): Promise<ProjectResearchStateResponse> {
+  return requestApi(`/api/v1/projects/${projectId}/research-state`);
+}
+
+export async function generateProjectPlan(
+  projectId: string,
+  input?: {
+    objective_override?: string;
+    revision_feedback?: string;
+    use_local_model?: boolean;
+  },
+): Promise<{ plan: ResearchPlanRecord; run: WorkflowRunRecord; interaction: HumanInteractionRecord }> {
+  return requestApi(`/api/v1/projects/${projectId}/plans/generate`, {
+    method: "POST",
+    body: JSON.stringify(input ?? {}),
+  });
+}
+
+export async function decideProjectPlan(
+  projectId: string,
+  planId: string,
+  input: {
+    decision: "approve" | "reject" | "request_changes";
+    reason?: string;
+    requested_changes?: string;
+    plan_version?: number;
+  },
+): Promise<{ plan: ResearchPlanRecord; run: WorkflowRunRecord | null }> {
+  return requestApi(`/api/v1/projects/${projectId}/plans/${planId}/decide`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function startWorkflowRun(
+  runId: string,
+  input?: { dispatch_mode?: "sync" | "async"; max_steps?: number; use_local_model?: boolean },
+): Promise<{ run: WorkflowRunRecord; steps: WorkflowStepRecord[] }> {
+  return requestApi(`/api/v1/runs/${runId}/start`, {
+    method: "POST",
+    body: JSON.stringify(input ?? {}),
+  });
+}
+
+export async function stepWorkflowRun(
+  runId: string,
+  input?: { max_steps?: number; use_local_model?: boolean },
+): Promise<{ run: WorkflowRunRecord; steps: WorkflowStepRecord[] }> {
+  return requestApi(`/api/v1/runs/${runId}/step`, {
+    method: "POST",
+    body: JSON.stringify(input ?? { max_steps: 1 }),
+  });
+}
+
+export async function resumeWorkflowRun(
+  runId: string,
+  input: {
+    interaction_id?: string;
+    answer_payload?: Record<string, unknown>;
+    dispatch_next?: boolean;
+    use_local_model?: boolean;
+  },
+): Promise<{ run: WorkflowRunRecord; steps: WorkflowStepRecord[] }> {
+  return requestApi(`/api/v1/runs/${runId}/resume`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function reopenWorkflowRunStage(
+  runId: string,
+  input: { target_stage: string; reason: string; reopen_mode?: "from_stage" | "single_stage" },
+): Promise<{ run: WorkflowRunRecord; steps: WorkflowStepRecord[] }> {
+  return requestApi(`/api/v1/runs/${runId}/reopen-stage`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function decideGate3FinalReview(
+  runId: string,
+  input: { interaction_id: string; decision: "approve" | "request_changes"; reason?: string },
+): Promise<{ run: WorkflowRunRecord; interaction: HumanInteractionRecord }> {
+  return requestApi(`/api/v1/runs/${runId}/gate3/decide`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function decideNativeToolApproval(
+  approvalId: string,
+  input: { decision: "approve" | "reject"; reason?: string; approved_plan_version?: number },
+): Promise<Record<string, unknown>> {
+  return requestApi(`/api/v1/native-tool-approvals/${approvalId}/decide`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function listProjectMemory(
+  projectId: string,
+): Promise<{ items: MemoryItemRecord[]; feedbacks: Array<Record<string, unknown>> }> {
+  return requestApi(`/api/v1/projects/${projectId}/memory`);
+}
+
+export async function appendProjectThreadMessage(
+  projectId: string,
+  content: string,
+): Promise<Record<string, unknown>> {
+  return requestApi(`/api/v1/projects/${projectId}/memory/thread/messages`, {
+    method: "POST",
+    body: JSON.stringify({ role: "user", content, auto_compact: true }),
+  });
 }
 
 export async function getSystemStatusOverview(): Promise<{

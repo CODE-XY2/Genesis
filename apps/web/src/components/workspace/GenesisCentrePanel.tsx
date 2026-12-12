@@ -18,23 +18,33 @@ import {
 import type { PermissionKey } from "@genesis/contracts";
 import {
   answerInteraction,
+  appendProjectThreadMessage,
   approveInteraction,
   cancelWorkflowRun,
-  createProjectPlan,
   createProjectRun,
+  decideGate3FinalReview,
+  decideNativeToolApproval,
+  decideProjectPlan,
+  generateProjectPlan,
   GenesisApiError,
   rejectInteraction,
+  reopenWorkflowRunStage,
   requestChangesInteraction,
+  resumeWorkflowRun,
   retryWorkflowRun,
+  startWorkflowRun,
 } from "@/lib/api";
 import type { SseConnectionState } from "@/lib/sse";
 import {
   STAGE_METADATA_MAP,
   type HumanInteractionRecord,
+  type MemoryItemRecord,
+  type NativeToolApprovalRecord,
   type ProjectEventItem,
   type ProjectRecord,
   type ResearchPlanRecord,
   type ResourceInputRecord,
+  type StageQualityCheckpointRecord,
   type WorkflowRunRecord,
   type WorkflowStepRecord,
 } from "@/lib/types";
@@ -115,6 +125,10 @@ export function GenesisCentrePanel({
   runs,
   steps,
   interactions,
+  qualityCheckpoints = [],
+  nativeToolApprovals = [],
+  memoryItems = [],
+  activeExecutingAgent = null,
   events,
   sseState,
   composerText,
@@ -130,6 +144,10 @@ export function GenesisCentrePanel({
   runs: WorkflowRunRecord[];
   steps: WorkflowStepRecord[];
   interactions: HumanInteractionRecord[];
+  qualityCheckpoints?: StageQualityCheckpointRecord[];
+  nativeToolApprovals?: NativeToolApprovalRecord[];
+  memoryItems?: MemoryItemRecord[];
+  activeExecutingAgent?: string | null;
   events: ProjectEventItem[];
   sseState: SseConnectionState;
   composerText: string;
@@ -152,44 +170,34 @@ export function GenesisCentrePanel({
   const currentStageKey = displayRun?.currentStage ?? "intake_planning";
   const stageMeta = STAGE_METADATA_MAP[currentStageKey] ?? STAGE_METADATA_MAP.intake_planning;
   const isModelExecuting =
-    displayRun?.status === "running" && steps.some((s) => s.status === "running");
+    Boolean(activeExecutingAgent) ||
+    (displayRun?.status === "running" && steps.some((s) => s.status === "running"));
 
   const canStartRun = permissions.includes("start_research_run");
   const canEditPrompt = permissions.includes("edit_research_prompt");
+  const canApproveExecution = permissions.includes("authorise_execution");
+  const pendingToolApprovals = nativeToolApprovals.filter((t) => t.status === "pending");
 
   const activeQuestion = interactions.find(
-    (i) => i.interactionType === "human_question" && i.status === "pending",
+    (i) =>
+      (i.interactionType === "human_question" || i.interactionType === "human_input") &&
+      i.status === "pending",
   );
 
   const handleSavePlan = async () => {
     setBusyAction(true);
     try {
-      await createProjectPlan(project.id, {
-        objective_snapshot: project.objective,
-        plan_json: {
-          title: project.title,
-          domain: project.researchDomain,
-          attached_resources: resources.length,
-          desired_outcomes: project.desiredOutcomesJson,
-          phases: [
-            "Literature & Source Discovery",
-            "Evidence Evaluation & Hypothesis Check",
-            "Methodology & Quantitative Validation",
-            "Traceable Report Deliverable",
-          ],
-        },
-        submit_for_approval: true,
-      });
+      const out = await generateProjectPlan(project.id, { use_local_model: false });
       pushToast({
         tone: "success",
-        title: "Master Research Plan draft saved",
-        description: "Persisted to PostgreSQL via Stage 2 /plans endpoint.",
+        title: `Master Research Plan v${out.plan.version ?? out.plan.versionNo ?? 1} generated`,
+        description: "Gate 1 approval card opened before specialist execution.",
       });
       onRefresh();
     } catch (err) {
       pushToast({
         tone: "error",
-        title: "Failed to save plan",
+        title: "Failed to generate plan",
         description: err instanceof GenesisApiError ? err.message : "Permission or server error.",
       });
     } finally {
@@ -200,14 +208,17 @@ export function GenesisCentrePanel({
   const handleCreateRun = async () => {
     setBusyAction(true);
     try {
+      const approvedPlan = plans.find((p) => p.status === "approved");
       await createProjectRun(project.id, {
         objective_snapshot: project.objective,
-        ...(plans[0]?.id ? { approved_plan_id: plans[0].id } : {}),
+        ...(approvedPlan?.id ? { approved_plan_id: approvedPlan.id } : {}),
       });
       pushToast({
         tone: "success",
         title: "Workflow run initialized",
-        description: "Run state persisted cleanly. Autonomous stepping starts in Stage 6.",
+        description: approvedPlan
+          ? "Pinned approved Master Research Plan ready for autonomous execution."
+          : "Draft run initialized; Gate 1 plan approval is required before specialist steps.",
       });
       onRefresh();
     } catch (err) {
@@ -215,6 +226,31 @@ export function GenesisCentrePanel({
         tone: "error",
         title: "Cannot start run",
         description: err instanceof GenesisApiError ? err.message : "Failed to initialize run.",
+      });
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleExecuteApprovedRun = async () => {
+    if (!displayRun) return;
+    setBusyAction(true);
+    try {
+      const res = await startWorkflowRun(displayRun.id, {
+        dispatch_mode: "sync",
+        use_local_model: false,
+      });
+      pushToast({
+        tone: "success",
+        title: "Workflow stages executed",
+        description: `Run status is now ${res.run.status}. Check Details & Outputs for results.`,
+      });
+      onRefresh();
+    } catch (err) {
+      pushToast({
+        tone: "error",
+        title: "Execution blocked",
+        description: err instanceof GenesisApiError ? err.message : "Unable to execute run.",
       });
     } finally {
       setBusyAction(false);
@@ -264,9 +300,27 @@ export function GenesisCentrePanel({
     const rationale = rationaleDrafts[interaction.id]?.trim();
     setBusyAction(true);
     try {
-      if (action === "approve") await approveInteraction(interaction.id, rationale);
-      else if (action === "reject") await rejectInteraction(interaction.id, rationale);
-      else await requestChangesInteraction(interaction.id, rationale);
+      const planId =
+        typeof interaction.requestPayload?.plan_id === "string"
+          ? interaction.requestPayload.plan_id
+          : null;
+      if (interaction.interactionType === "plan_approval" && planId) {
+        await decideProjectPlan(project.id, planId, {
+          decision: action,
+          reason: rationale,
+          ...(action === "request_changes" && rationale ? { requested_changes: rationale } : {}),
+        });
+      } else if (interaction.interactionType === "final_deliverable") {
+        await decideGate3FinalReview(interaction.runId, {
+          interaction_id: interaction.id,
+          decision: action === "approve" ? "approve" : "request_changes",
+          reason: rationale,
+        });
+      } else {
+        if (action === "approve") await approveInteraction(interaction.id, rationale);
+        else if (action === "reject") await rejectInteraction(interaction.id, rationale);
+        else await requestChangesInteraction(interaction.id, rationale);
+      }
 
       pushToast({
         tone: action === "approve" ? "success" : "info",
@@ -284,19 +338,58 @@ export function GenesisCentrePanel({
     }
   };
 
+  const handleNativeToolApproval = async (
+    approvalId: string,
+    decision: "approve" | "reject",
+  ) => {
+    setBusyAction(true);
+    try {
+      await decideNativeToolApproval(approvalId, { decision });
+      pushToast({
+        tone: decision === "approve" ? "success" : "info",
+        title: `TrueForge native tool call ${decision === "approve" ? "approved" : "denied"}`,
+      });
+      onRefresh();
+    } catch (err) {
+      pushToast({
+        tone: "error",
+        title: "Tool approval error",
+        description: err instanceof GenesisApiError ? err.message : "Permission or turn state error.",
+      });
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
   const handleComposerSend = async (e: React.FormEvent) => {
     e.preventDefault();
     const text = composerText.trim();
     if (!text) return;
 
-    // If a Gate 2 human question is pending, answer it directly via real Stage 2 endpoint
+    // If a Gate 2 human question/input is pending, answer it directly and resume checkpoint
     if (activeQuestion && canEditPrompt) {
       setBusyAction(true);
       try {
-        await answerInteraction(activeQuestion.id, { answer_text: text });
+        if (activeQuestion.interactionType === "human_input") {
+          const reqFields = Array.isArray(activeQuestion.requestPayload?.required_fields)
+            ? (activeQuestion.requestPayload.required_fields as string[])
+            : ["clarification"];
+          const payload: Record<string, unknown> = { answer_text: text };
+          for (const field of reqFields) {
+            payload[field] = text;
+          }
+          await resumeWorkflowRun(activeQuestion.runId, {
+            interaction_id: activeQuestion.id,
+            answer_payload: payload,
+            dispatch_next: true,
+            use_local_model: false,
+          });
+        } else {
+          await answerInteraction(activeQuestion.id, { answer_text: text });
+        }
         onComposerTextChange("");
         setDeferredMessageNotice(null);
-        pushToast({ tone: "success", title: "Response submitted to pending question gate" });
+        pushToast({ tone: "success", title: "Response submitted and checkpoint resumed" });
         onRefresh();
       } catch (err) {
         pushToast({
@@ -310,10 +403,26 @@ export function GenesisCentrePanel({
       return;
     }
 
-    // Honest Stage 2 boundary: agent prompt turn orchestration belongs to Stages 4-6 (unsent text retained!)
-    setDeferredMessageNotice(
-      "Autonomous Genesis agent chat turns activate in Stage 4 / Stage 6. Your draft text has been preserved cleanly — you can still save a Research Plan, launch a Workflow Run foundation, upload sources or attach this text as a Research Note.",
-    );
+    // Persist researcher instruction directly into Genesis Native Memory conversation thread
+    setBusyAction(true);
+    try {
+      await appendProjectThreadMessage(project.id, text);
+      onComposerTextChange("");
+      setDeferredMessageNotice(null);
+      pushToast({
+        tone: "success",
+        title: "Instruction saved to Genesis research memory thread",
+      });
+      onRefresh();
+    } catch (err) {
+      setDeferredMessageNotice(
+        err instanceof GenesisApiError
+          ? err.message
+          : "Unable to append conversation message right now; draft preserved.",
+      );
+    } finally {
+      setBusyAction(false);
+    }
   };
 
   return (
@@ -360,7 +469,7 @@ export function GenesisCentrePanel({
               </span>
               {steps.length > 0 && (
                 <span>
-                  Step {steps.filter((s) => s.status === "completed").length}/{steps.length}
+                  Step {steps.filter((s) => ["completed", "succeeded"].includes(s.status)).length}/{steps.length}
                 </span>
               )}
             </div>
@@ -407,7 +516,18 @@ export function GenesisCentrePanel({
                 className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--genesis-border)] bg-[var(--genesis-bg)] px-2.5 text-[11px] font-medium text-[var(--genesis-text)] hover:border-[var(--genesis-accent)]"
               >
                 <FileCheck2 className="h-3 w-3 text-[var(--genesis-accent)]" />
-                <span>Save Plan Draft</span>
+                <span>Generate Master Plan</span>
+              </button>
+            )}
+            {canStartRun && displayRun?.approvedPlanId && ["queued", "paused"].includes(displayRun.status) && (
+              <button
+                type="button"
+                disabled={busyAction}
+                onClick={() => void handleExecuteApprovedRun()}
+                className="inline-flex min-h-[32px] items-center gap-1 rounded-md bg-[var(--genesis-accent)] px-3 text-[11px] font-semibold text-[#080B0A]"
+              >
+                <Play className="h-3 w-3" />
+                <span>Execute Approved Run</span>
               </button>
             )}
             {canStartRun && !activeRun && (
@@ -415,7 +535,7 @@ export function GenesisCentrePanel({
                 type="button"
                 disabled={busyAction}
                 onClick={() => void handleCreateRun()}
-                className="inline-flex min-h-[32px] items-center gap-1 rounded-md bg-[var(--genesis-accent)] px-3 text-[11px] font-semibold text-[#080B0A]"
+                className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--genesis-accent)]/60 px-2.5 text-[11px] font-semibold text-[var(--genesis-accent)]"
               >
                 <Play className="h-3 w-3" />
                 <span>Initialize Run</span>
@@ -486,9 +606,9 @@ export function GenesisCentrePanel({
             const gateLabel =
               inter.interactionType === "plan_approval"
                 ? "Gate 1 — Master Research Plan Approval"
-                : inter.interactionType === "final_review"
+                : inter.interactionType === "final_deliverable" || inter.interactionType === "final_review"
                   ? "Gate 3 — Final Deliverable Review"
-                  : inter.interactionType === "human_question"
+                  : inter.interactionType === "human_question" || inter.interactionType === "human_input"
                     ? "Gate 2 — Researcher Clarification Required"
                     : `Human Review Gate (${inter.interactionType.replace(/_/g, " ")})`;
             const canDecide = permissions.includes(inter.requiredPermission as PermissionKey);
@@ -518,7 +638,7 @@ export function GenesisCentrePanel({
                   </pre>
                 )}
 
-                {inter.interactionType !== "human_question" && (
+                {inter.interactionType !== "human_question" && inter.interactionType !== "human_input" && (
                   <div className="mt-3 space-y-2">
                     <input
                       type="text"
@@ -551,6 +671,29 @@ export function GenesisCentrePanel({
                       >
                         <span>Request changes</span>
                       </button>
+                      {inter.interactionType === "final_deliverable" && (
+                        <button
+                          type="button"
+                          disabled={!canDecide || busyAction}
+                          onClick={async () => {
+                            setBusyAction(true);
+                            try {
+                              await reopenWorkflowRunStage(inter.runId, {
+                                target_stage: "gap_hypothesis_analysis",
+                                reason: rationaleDrafts[inter.id]?.trim() || "Reopen hypothesis & validation stage from Gate 3",
+                              });
+                              pushToast({ tone: "info", title: "Workflow stage reopened" });
+                              onRefresh();
+                            } finally {
+                              setBusyAction(false);
+                            }
+                          }}
+                          className="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-[var(--genesis-info)] px-3 font-medium text-[var(--genesis-info)] disabled:opacity-45"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                          <span>Reopen Prior Stage</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         disabled={!canDecide || busyAction}
@@ -635,7 +778,7 @@ export function GenesisCentrePanel({
                         className="flex items-center justify-between rounded border border-[var(--genesis-border)] px-3 py-2"
                       >
                         <span>
-                          Plan v{plan.versionNo} — {plan.objectiveSnapshot.slice(0, 70)}
+                          Plan v{plan.version ?? plan.versionNo ?? 1} — {plan.objectiveSnapshot.slice(0, 70)}
                         </span>
                         <StatusBadge status={plan.status} />
                       </li>
@@ -646,13 +789,69 @@ export function GenesisCentrePanel({
 
               <div className="rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-bg)] p-3.5">
                 <h3 className="font-semibold text-[var(--genesis-text)]">
-                  Irreversible External Tool Approval Boundary (Stage 4)
+                  Quality Checkpoints ({qualityCheckpoints.length}) &amp; Memory ({memoryItems.length})
+                </h3>
+                {qualityCheckpoints.length === 0 ? (
+                  <p className="mt-1.5 text-[var(--genesis-muted)]">No stage quality checkpoints recorded yet.</p>
+                ) : (
+                  <ul className="mt-2 space-y-1.5">
+                    {qualityCheckpoints.slice(0, 6).map((cp) => (
+                      <li key={cp.id} className="rounded border border-[var(--genesis-border)] px-2.5 py-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium text-[var(--genesis-text)]">
+                            {cp.stageKey} (#{cp.checkpointVersion})
+                          </span>
+                          <StatusBadge status={cp.completenessStatus} />
+                        </div>
+                        <p className="mt-0.5 text-[var(--genesis-muted)]">{cp.summary}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {memoryItems.length > 0 && (
+                  <ul className="mt-3 space-y-1">
+                    {memoryItems.slice(0, 5).map((mem) => (
+                      <li key={mem.id} className="text-[11px] text-[var(--genesis-muted)]">
+                        [{mem.category} · {mem.verificationStatus} · v{mem.version}] {mem.summary}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="rounded-lg border border-[var(--genesis-border)] bg-[var(--genesis-bg)] p-3.5">
+                <h3 className="font-semibold text-[var(--genesis-text)]">
+                  Native TrueForge Tool Approvals ({pendingToolApprovals.length} pending)
                 </h3>
                 <p className="mt-1 text-[var(--genesis-muted)]">
-                  Native TrueForge Tool Approval for irreversible external tool calls is distinct
-                  from Gate 1 Research Plan approval and activates in Stage 4 alongside hosted agent
-                  sessions.
+                  TrueForge native tool approvals for external tool calls are isolated from Gate 1/2/3 workflow gates.
                 </p>
+                {pendingToolApprovals.map((ta) => (
+                  <div key={ta.id} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--genesis-warning)]/40 bg-[var(--genesis-warning-soft)] px-3 py-2">
+                    <div>
+                      <span className="font-semibold text-[var(--genesis-text)]">{ta.toolName}</span>
+                      <p className="text-[11px] text-[var(--genesis-muted)]">{ta.actionSummary}</p>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        disabled={!canApproveExecution || busyAction}
+                        onClick={() => void handleNativeToolApproval(ta.id, "approve")}
+                        className="rounded bg-[var(--genesis-accent)] px-2.5 py-1 font-semibold text-[#080B0A] disabled:opacity-45"
+                      >
+                        Approve Tool
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!canApproveExecution || busyAction}
+                        onClick={() => void handleNativeToolApproval(ta.id, "reject")}
+                        className="rounded border border-[var(--genesis-error)] px-2.5 py-1 text-[var(--genesis-error)] disabled:opacity-45"
+                      >
+                        Deny Tool
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           )}

@@ -1,0 +1,62 @@
+{
+  "stage": "stage-06",
+  "executedAt": "2026-12-12T11:16:37.754Z",
+  "daytonaCredentialConfigured": false,
+  "parallelCredentialConfigured": false,
+  "acceptance": {
+    "COL-01": {
+      "status": "PASS",
+      "viewerRoleEnforced": true
+    },
+    "WF-01": {
+      "status": "PASS",
+      "planVersion": 1,
+      "gate1InteractionId": "f9fbae6d-b88c-46aa-be5c-e44f9fb62286"
+    },
+    "WF-02": {
+      "status": "PASS",
+      "gate2InteractionId": "e25754e0-fe06-4166-b164-557ad25dd884",
+      "checkpointId": "40e86ac4-6825-4faa-9030-c8179a36efc5"
+    },
+    "DAY-01": {
+      "status": "BLOCKED",
+      "failClosedBoundaryVerified": true,
+      "reason": "Placeholder DAYTONA_API_KEY; zero Mac host execution occurred."
+    },
+    "OUT-01": {
+      "status": "PASS",
+      "deliverableCount": 6
+    },
+    "WF-05": {
+      "status": "PASS",
+      "finalStatus": "completed",
+      "reopenedAndAccepted": true
+    },
+    "WF-03": {
+      "status": "PASS",
+      "skippedCount": 3
+    },
+    "MEM-01..08": {
+      "status": "PASS",
+      "rollingSummaries": 1,
+      "nonDestructiveVersion": 3,
+      "antiDeadlockMcpVerified": true,
+      "crossProjectPrivacyEnforced": true
+    },
+    "WF-04": {
+      "status": "PASS",
+      "maxObservedConcurrent": 1,
+      "timelineEntries": 40
+    },
+    "TF-01": {
+      "status": "PASS",
+      "allowPath": "PASS",
+      "denyPath": "PASS"
+    },
+    "EVT-01": {
+      "status": "PASS",
+      "replayedFromSeq": 13,
+      "totalEvents": 25
+    }
+  }
+}

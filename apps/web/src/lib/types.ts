@@ -178,7 +178,8 @@ export interface ResourceInputRecord {
 export interface ResearchPlanRecord {
   id: string;
   researchId: string;
-  versionNo: number;
+  versionNo?: number;
+  version?: number;
   objectiveSnapshot: string;
   planJson: Record<string, unknown>;
   status: string;
@@ -217,9 +218,91 @@ export interface WorkflowStepRecord {
   inputContractVersion: string;
   outputContractVersion: string;
   attemptNo: number;
+  resultSummary?: string | null;
+  outputJson?: Record<string, unknown> | null;
+  routingDecision?: string | null;
+  skipReason?: string | null;
+  retryCount?: number;
   startedAt: string | null;
   completedAt: string | null;
   createdAt: string;
+}
+
+export interface StageQualityCheckpointRecord {
+  id: string;
+  runId: string;
+  researchId: string;
+  stepId: string | null;
+  stageKey: string;
+  checkpointVersion: number;
+  completenessStatus: string;
+  evidenceAdequacy: string;
+  unresolvedGapsJson: string[];
+  contradictionsJson: string[];
+  confidenceScore: number;
+  recommendedAction: string;
+  humanInterventionRequired: boolean;
+  summary: string;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface NativeToolApprovalRecord {
+  id: string;
+  runId: string | null;
+  researchId: string;
+  stepId: string | null;
+  trueforgeSessionId: string;
+  trueforgeTurnId: string;
+  toolName: string;
+  toolCallId: string;
+  actionSummary: string;
+  argumentsJson: Record<string, unknown>;
+  requiredPermission: string;
+  status: string;
+  decision: string | null;
+  reason: string | null;
+  approvedPlanVersion: number | null;
+  decidedBy: string | null;
+  decidedAt: string | null;
+  createdAt: string;
+}
+
+export interface MemoryItemRecord {
+  id: string;
+  researchId: string | null;
+  category: string;
+  summary: string;
+  content: string;
+  sourceRefs: string[];
+  confidence: number | null;
+  confidenceLevel: string | null;
+  originAgent: string | null;
+  verificationStatus: string;
+  status: string;
+  version: number;
+  supersedesId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectResearchStateResponse {
+  latest_plan: ResearchPlanRecord | null;
+  plans: ResearchPlanRecord[];
+  active_run: WorkflowRunRecord | null;
+  runs: WorkflowRunRecord[];
+  steps: WorkflowStepRecord[];
+  active_executing_agent: string | null;
+  quality_checkpoints: StageQualityCheckpointRecord[];
+  checkpoints: Array<Record<string, unknown>>;
+  pending_interactions: HumanInteractionRecord[];
+  recent_interactions: HumanInteractionRecord[];
+  native_tool_approvals: NativeToolApprovalRecord[];
+  reports: Array<Record<string, unknown>>;
+  simulation_runs: Array<Record<string, unknown>>;
+  hypotheses: Array<Record<string, unknown>>;
+  research_gaps: Array<Record<string, unknown>>;
+  calculations: Array<Record<string, unknown>>;
 }
 
 export interface HumanInteractionRecord {

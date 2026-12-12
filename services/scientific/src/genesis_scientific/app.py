@@ -7,9 +7,14 @@ import uuid
 from importlib.metadata import version
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
 
 from genesis_scientific.contracts import (
     CONTRACT_SCHEMA_VERSION,
+    ScientificAnalyzeRequest,
+    ScientificAnalyzeResponse,
+    ScientificComputeRequest,
+    ScientificComputeResponse,
     ScientificExtractRequest,
     ScientificExtractResponse,
     ScientificTranscribeRequest,
@@ -17,6 +22,7 @@ from genesis_scientific.contracts import (
     ScientificYoutubeRequest,
     ScientificYoutubeResponse,
 )
+from genesis_scientific.compute import analyze_dataset_compute, run_basic_analysis
 from genesis_scientific.extractors import extract_artifact
 from genesis_scientific.transcribe import transcribe_audio_bytes
 from genesis_scientific.youtube import inspect_youtube_resource
@@ -49,7 +55,7 @@ def create_app() -> FastAPI:
         ):
             provided = request.headers.get("x-genesis-internal-token", "")
             if not provided or not secrets.compare_digest(provided, configured_token):
-                raise HTTPException(status_code=401, detail="Invalid internal service token.")
+                return JSONResponse(status_code=401, content={"detail": "Invalid internal service token."})
         response = await call_next(request)
         response.headers["x-request-id"] = req_id
         return response
@@ -99,6 +105,20 @@ def create_app() -> FastAPI:
             return inspect_youtube_resource(payload.url)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/analyze", response_model=ScientificAnalyzeResponse)
+    def analyze_series(payload: ScientificAnalyzeRequest) -> ScientificAnalyzeResponse:
+        try:
+            return run_basic_analysis(payload)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.post("/compute/analyze-dataset", response_model=ScientificComputeResponse)
+    def compute_analyze_dataset(payload: ScientificComputeRequest) -> ScientificComputeResponse:
+        try:
+            return analyze_dataset_compute(payload)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     return app
 

@@ -90,6 +90,11 @@ export const workflowSteps = orchestrationSchema.table(
     inputContractVersion: text("input_contract_version").notNull(),
     outputContractVersion: text("output_contract_version").notNull(),
     attemptNo: integer("attempt_no").default(1).notNull(),
+    resultSummary: text("result_summary"),
+    outputJson: jsonb("output_json").$type<Record<string, unknown>>(),
+    routingDecision: text("routing_decision"),
+    skipReason: text("skip_reason"),
+    retryCount: integer("retry_count").default(0).notNull(),
     startedAt: timestamp("started_at", { withTimezone: true }),
     completedAt: timestamp("completed_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -139,6 +144,10 @@ export const workflowCheckpoints = orchestrationSchema.table(
       .$type<Record<string, unknown>[]>()
       .default([])
       .notNull(),
+    stageKey: text("stage_key"),
+    gateType: text("gate_type"),
+    resumeFromStage: text("resume_from_stage"),
+    approvedPlanVersion: integer("approved_plan_version"),
     createdBy: text("created_by").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
@@ -309,6 +318,9 @@ export const memoryItems = orchestrationSchema.table(
     confidence: doublePrecision("confidence"),
     verificationStatus: text("verification_status").default("candidate").notNull(),
     status: text("status").default("active").notNull(),
+    confidenceLevel: text("confidence_level").default("medium"),
+    originAgent: text("origin_agent"),
+    updatedBy: text("updated_by").references(() => authUser.id, { onDelete: "set null" }),
     version: integer("version").default(1).notNull(),
     supersedesId: uuid("supersedes_id"),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -374,3 +386,70 @@ export const memoryFeedback = orchestrationSchema.table("memory_feedback", {
   resultingAction: text("resulting_action").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const stageQualityCheckpoints = orchestrationSchema.table(
+  "stage_quality_checkpoints",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    runId: uuid("run_id")
+      .notNull()
+      .references(() => workflowRuns.id, { onDelete: "cascade" }),
+    researchId: uuid("research_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    stepId: uuid("step_id").references(() => workflowSteps.id, { onDelete: "set null" }),
+    stageKey: text("stage_key").notNull(),
+    checkpointVersion: integer("checkpoint_version").notNull(),
+    completenessStatus: text("completeness_status").notNull(),
+    evidenceAdequacy: text("evidence_adequacy").notNull(),
+    unresolvedGapsJson: jsonb("unresolved_gaps_json").$type<string[]>().default([]).notNull(),
+    contradictionsJson: jsonb("contradictions_json").$type<string[]>().default([]).notNull(),
+    confidenceScore: doublePrecision("confidence_score").notNull(),
+    recommendedAction: text("recommended_action").notNull(),
+    humanInterventionRequired: boolean("human_intervention_required").default(false).notNull(),
+    summary: text("summary").notNull(),
+    createdBy: text("created_by").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("stage_quality_checkpoints_run_idx").on(table.runId, table.checkpointVersion),
+    index("stage_quality_checkpoints_proj_idx").on(table.researchId, table.createdAt),
+  ],
+);
+
+export const nativeToolApprovals = orchestrationSchema.table(
+  "native_tool_approvals",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    runId: uuid("run_id").references(() => workflowRuns.id, { onDelete: "cascade" }),
+    researchId: uuid("research_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    stepId: uuid("step_id").references(() => workflowSteps.id, { onDelete: "set null" }),
+    invocationId: uuid("invocation_id").references(() => agentInvocations.id, {
+      onDelete: "set null",
+    }),
+    trueforgeSessionId: text("trueforge_session_id").notNull(),
+    trueforgeTurnId: text("trueforge_turn_id").notNull(),
+    toolName: text("tool_name").notNull(),
+    toolCallId: text("tool_call_id").notNull(),
+    actionSummary: text("action_summary").notNull(),
+    argumentsJson: jsonb("arguments_json").$type<Record<string, unknown>>().default({}).notNull(),
+    requiredPermission: text("required_permission").default("approve_workflow").notNull(),
+    status: text("status").default("pending").notNull(),
+    decision: text("decision"),
+    reason: text("reason"),
+    approvedPlanVersion: integer("approved_plan_version"),
+    decidedBy: text("decided_by").references(() => authUser.id, { onDelete: "set null" }),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("native_tool_approvals_proj_status_idx").on(table.researchId, table.status, table.createdAt),
+    uniqueIndex("native_tool_approvals_turn_call_uidx").on(
+      table.trueforgeSessionId,
+      table.trueforgeTurnId,
+      table.toolCallId,
+    ),
+  ],
+);

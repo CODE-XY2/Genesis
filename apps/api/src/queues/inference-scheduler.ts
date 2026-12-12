@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import crypto from "node:crypto";
 import { Worker, type Job } from "bullmq";
 import { and, eq, sql } from "drizzle-orm";
@@ -50,6 +51,7 @@ export class GlobalInferenceScheduler {
   private inProcessActive = 0;
   private maxObservedConcurrent = 0;
   private readonly timeline: InferenceTimelineEvent[] = [];
+  private readonly leaseStorage = new AsyncLocalStorage<LeaseHandle>();
   private closed = false;
 
   constructor(
@@ -288,7 +290,7 @@ export class GlobalInferenceScheduler {
     }
 
     try {
-      return await workFn(lease);
+      return await this.leaseStorage.run(lease, () => workFn(lease));
     } finally {
       const finishedAtMs = Date.now();
       this.timeline.push({
@@ -447,6 +449,76 @@ export class GlobalInferenceScheduler {
       dbJobId: row!.id,
       bullmqJobId,
     };
+  }
+
+  public isInActiveInferenceLease(): boolean {
+    return this.leaseStorage.getStore() !== undefined || this.inProcessActive > 0;
+  }
+
+  public getActiveContextLease(): LeaseHandle | null {
+    return this.leaseStorage.getStore() ?? null;
+  }
+
+  /**
+   * Executes a local LLM summarisation / compaction call strictly inside GlobalInferenceScheduler.
+   */
+  public async summarizeTextSerialized(options: {
+    ollamaBaseUrl: string;
+    modelTag: string;
+    prompt: string;
+    systemPrompt?: string;
+    projectId?: string | null;
+    waitTimeoutMs?: number;
+  }): Promise<{ summary: string; model: string; fencingToken: number }> {
+    const endpoint = `${options.ollamaBaseUrl.replace(/\/+$/, "")}/api/chat`;
+    return this.runWithGlobalInferenceLease(
+      {
+        kind: "summarisation",
+        jobKey: `summarize:${options.projectId ?? "global"}`,
+        ttlMs: 90_000,
+        waitTimeoutMs: options.waitTimeoutMs ?? 120_000,
+      },
+      async (lease) => {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            model: options.modelTag,
+            stream: false,
+            think: false,
+            options: { temperature: 0.2, num_predict: 512 },
+            messages: [
+              {
+                role: "system",
+                content:
+                  options.systemPrompt ??
+                  "You are a concise scientific research memory compactor. Output plain factual summary text without chain-of-thought.",
+              },
+              { role: "user", content: options.prompt },
+            ],
+          }),
+          signal: AbortSignal.timeout(85_000),
+        });
+        if (!res.ok) {
+          throw new Error(`Ollama summarisation failed with status ${res.status}`);
+        }
+        const json = (await res.json()) as {
+          model?: string;
+          message?: { content?: string };
+        };
+        const raw = (json.message?.content ?? "")
+          .replace(/<think>[\s\S]*?<\/think>/gi, "")
+          .trim();
+        if (!raw) {
+          throw new Error("Ollama summarisation returned empty summary.");
+        }
+        return {
+          summary: raw,
+          model: json.model ?? options.modelTag,
+          fencingToken: lease.fencingToken,
+        };
+      },
+    );
   }
 
   public getConcurrencyDiagnostics() {

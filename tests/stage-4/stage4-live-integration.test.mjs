@@ -539,13 +539,20 @@ test(
       assert.equal(disallowedCall.isError, true);
       assert.ok(JSON.stringify(disallowedCall).includes("TOOL_NOT_ALLOWED_FOR_AGENT"));
 
-      // Deferred memory contract check
-      const deferredMemCall = await archClient.callTool({
+      // Stage 6 active memory contract check (ARCHIMEDES now has search_semantic_memory; NEWTON-only/GENESIS-only request_memory_update stays disallowed)
+      const disallowedMemUpdate = await archClient.callTool({
+        name: "request_memory_update",
+        arguments: { target_memory_id: crypto.randomUUID(), correction_note: "unauthorized check" },
+      });
+      assert.equal(disallowedMemUpdate.isError, true);
+      assert.ok(JSON.stringify(disallowedMemUpdate).includes("TOOL_NOT_ALLOWED_FOR_AGENT"));
+
+      const activeMemSearch = await archClient.callTool({
         name: "search_semantic_memory",
         arguments: { query: "collector" },
       });
-      assert.equal(deferredMemCall.isError, true);
-      assert.ok(JSON.stringify(deferredMemCall).includes("DEFERRED_TO_STAGE_5_6"));
+      assert.notEqual(activeMemSearch.isError, true);
+      assert.ok(JSON.stringify(activeMemSearch).includes("search_mode"));
 
       // Spoofed project/user arguments rejected
       const spoofedCall = await archClient.callTool({

@@ -78,6 +78,13 @@
       "when": 1765500011000,
       "tag": "0011_stage5_ingestion_and_embeddings",
       "breakpoints": false
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1765500012000,
+      "tag": "0012_stage6_orchestration_memory_checkpoints",
+      "breakpoints": false
     }
   ]
 }

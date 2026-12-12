@@ -63,14 +63,8 @@ export const GENESIS_MCP_MEMORY_CONTRACT_TOOLS = [
   "request_memory_update",
 ] as const;
 
-export const DEFERRED_STAGE_5_6_MEMORY_TOOLS = [
-  "recall_conversation",
-  "recall_research_memory",
-  "search_semantic_memory",
-  "get_research_decisions",
-  "submit_memory_candidate",
-  "request_memory_update",
-] as const;
+// Stage 6 activates all memory contract tools on Genesis MCP.
+export const DEFERRED_STAGE_5_6_MEMORY_TOOLS = [] as const;
 
 export const GenesisMcpWorkflowToolSchema = z.enum(GENESIS_MCP_WORKFLOW_TOOLS);
 export type GenesisMcpWorkflowTool = z.infer<typeof GenesisMcpWorkflowToolSchema>;
@@ -165,6 +159,12 @@ export const GENESIS_AGENT_SPEC_CATALOG: Record<AgentId, GenesisSavedAgentSpec> 
       "request_approval",
       "get_previous_results",
       "get_workflow_checkpoint",
+      "recall_conversation",
+      "recall_research_memory",
+      "search_semantic_memory",
+      "get_research_decisions",
+      "submit_memory_candidate",
+      "request_memory_update",
     ],
     externalMcpServers: [],
     systemInstructions: GENESIS_SYSTEM_INSTRUCTIONS.GENESIS,
@@ -197,6 +197,10 @@ export const GENESIS_AGENT_SPEC_CATALOG: Record<AgentId, GenesisSavedAgentSpec> 
       "get_verified_sources",
       "report_progress",
       "submit_agent_result",
+      "recall_research_memory",
+      "search_semantic_memory",
+      "get_research_decisions",
+      "submit_memory_candidate",
     ],
     externalMcpServers: [
       {
@@ -248,6 +252,11 @@ export const GENESIS_AGENT_SPEC_CATALOG: Record<AgentId, GenesisSavedAgentSpec> 
       "report_progress",
       "submit_agent_result",
       "get_workflow_checkpoint",
+      "recall_research_memory",
+      "search_semantic_memory",
+      "get_research_decisions",
+      "submit_memory_candidate",
+      "request_memory_update",
     ],
     externalMcpServers: [],
     systemInstructions: GENESIS_SYSTEM_INSTRUCTIONS.HYPATIA,
@@ -281,6 +290,11 @@ export const GENESIS_AGENT_SPEC_CATALOG: Record<AgentId, GenesisSavedAgentSpec> 
       "get_previous_results",
       "report_progress",
       "submit_agent_result",
+      "get_workflow_checkpoint",
+      "recall_research_memory",
+      "search_semantic_memory",
+      "get_research_decisions",
+      "submit_memory_candidate",
     ],
     externalMcpServers: [],
     systemInstructions: GENESIS_SYSTEM_INSTRUCTIONS.ARCHIMEDES,
@@ -347,6 +361,8 @@ export const GENESIS_AGENT_SPEC_CATALOG: Record<AgentId, GenesisSavedAgentSpec> 
       "report_progress",
       "submit_agent_result",
       "save_artifact_reference",
+      "get_research_decisions",
+      "submit_memory_candidate",
     ],
     externalMcpServers: [],
     systemInstructions: GENESIS_SYSTEM_INSTRUCTIONS.GAUSS,
@@ -381,6 +397,12 @@ export const GENESIS_AGENT_SPEC_CATALOG: Record<AgentId, GenesisSavedAgentSpec> 
       "report_progress",
       "submit_agent_result",
       "save_artifact_reference",
+      "get_workflow_checkpoint",
+      "recall_conversation",
+      "recall_research_memory",
+      "search_semantic_memory",
+      "get_research_decisions",
+      "submit_memory_candidate",
     ],
     externalMcpServers: [],
     systemInstructions: GENESIS_SYSTEM_INSTRUCTIONS.DA_VINCI,

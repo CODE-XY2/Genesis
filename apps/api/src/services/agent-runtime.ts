@@ -50,11 +50,18 @@ export interface PersistedInvocationResult {
   structuredPayloadValid: boolean;
 }
 
+export function stripModelThinking(text: string): string {
+  return text
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<think>[\s\S]*$/gi, "")
+    .trim();
+}
+
 /**
  * Extracts first valid JSON object from model markdown/prose response safely.
  */
 export function extractJsonObjectFromText(text: string): unknown {
-  const trimmed = text.trim();
+  const trimmed = stripModelThinking(text);
   if (!trimmed) {
     throw new Error("Empty model output; expected valid JSON object.");
   }
@@ -282,11 +289,15 @@ export async function executeAgentTurnSerialized(options: {
         let structuredPayloadValid = false;
 
         if (turnSummary.status === "done" && turnSummary.outputText) {
+          turnSummary.outputText = stripModelThinking(turnSummary.outputText);
           try {
             const rawJson = extractJsonObjectFromText(turnSummary.outputText);
             const envCheck = AgentResultEnvelopeSchema.safeParse(rawJson);
             if (envCheck.success) {
-              validatedResult = envCheck.data;
+              validatedResult = {
+                ...envCheck.data,
+                concise_summary: stripModelThinking(envCheck.data.concise_summary),
+              };
               structuredPayloadValid = parseAndValidateAgentStructuredOutput(
                 h.to_agent,
                 envCheck.data.structured_result,

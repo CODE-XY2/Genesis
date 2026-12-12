@@ -28,8 +28,11 @@ export type ResearchStage = z.infer<typeof ResearchStageSchema>;
 export const WorkflowRunStatusSchema = z.enum([
   "draft",
   "planning",
+  "awaiting_plan_approval",
   "awaiting_approval",
+  "queued",
   "running",
+  "awaiting_human_input",
   "paused",
   "recovering",
   "completed",
@@ -37,6 +40,17 @@ export const WorkflowRunStatusSchema = z.enum([
   "cancelled",
 ]);
 export type WorkflowRunStatus = z.infer<typeof WorkflowRunStatusSchema>;
+
+export const WorkflowStepStatusSchema = z.enum([
+  "pending",
+  "running",
+  "retry_waiting",
+  "succeeded",
+  "failed",
+  "skipped",
+  "blocked",
+]);
+export type WorkflowStepStatus = z.infer<typeof WorkflowStepStatusSchema>;
 
 export const ProjectRoleSchema = z.enum(["owner", "admin", "researcher", "viewer"]);
 export type ProjectRole = z.infer<typeof ProjectRoleSchema>;
