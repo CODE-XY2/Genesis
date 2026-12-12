@@ -1,25 +1,34 @@
 <div align="center">
 
-<img src="docs/assets/genesis-logo.svg" alt="Genesis Research Lab Logo" width="76" height="76" />
+<br />
 
-# **GENESIS**
-### **Autonomous Scientific Research Lab**
+<img src="docs/assets/genesis-mark.svg" alt="Genesis Scientific Research Emblem" width="92" height="92" />
+
+<br /><br />
+
+<img src="docs/assets/genesis-wordmark.svg" alt="GENESIS — Dimensional Emerald Wordmark" width="660" />
+
+### Autonomous Scientific Research Lab
 
 *A general-purpose, human-supervised scientific research platform combining structured multi-agent orchestration, isolated Daytona cloud execution, deterministic Python analysis, and SHA-256 verifiable provenance.*
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.5-080B0A?style=flat-square&logo=next.js&logoColor=28C76F)](https://nextjs.org/)
-[![Hono](https://img.shields.io/badge/Hono-5-080B0A?style=flat-square&logo=hono&logoColor=28C76F)](https://hono.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-080B0A?style=flat-square&logo=typescript&logoColor=28C76F)](https://www.typescriptlang.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17_+_pgvector-080B0A?style=flat-square&logo=postgresql&logoColor=28C76F)](https://www.postgresql.org/)
-[![FastAPI](https://img.shields.io/badge/Python_3.12-FastAPI-080B0A?style=flat-square&logo=fastapi&logoColor=28C76F)](https://fastapi.tiangolo.com/)
-[![Redis](https://img.shields.io/badge/Redis-7_+_BullMQ-080B0A?style=flat-square&logo=redis&logoColor=28C76F)](https://redis.io/)
-[![Daytona](https://img.shields.io/badge/Sandbox-Daytona_SDK_0.218-080B0A?style=flat-square&logoColor=28C76F)](https://www.daytona.io/)
+<br />
 
-[Live Demo Case](#-reproducible-scientific-demonstration) •
-[Architecture](#-system-architecture) •
-[Quick-Start Installation](#-quick-start-installation) •
-[Startup Commands](#-exact-startup--shutdown-commands) •
-[System Audit](project-evidence/final-audit/GENESIS_COMPLETE_SYSTEM_AUDIT.md)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-07110D?style=flat-square&logo=next.js&logoColor=34D399)](https://nextjs.org/)
+[![Hono](https://img.shields.io/badge/Hono-5-07110D?style=flat-square&logo=hono&logoColor=34D399)](https://hono.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-07110D?style=flat-square&logo=typescript&logoColor=34D399)](https://www.typescriptlang.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17_+_pgvector-07110D?style=flat-square&logo=postgresql&logoColor=34D399)](https://www.postgresql.org/)
+[![FastAPI](https://img.shields.io/badge/Python_3.12-FastAPI-07110D?style=flat-square&logo=fastapi&logoColor=34D399)](https://fastapi.tiangolo.com/)
+[![Redis](https://img.shields.io/badge/Redis-7_+_BullMQ-07110D?style=flat-square&logo=redis&logoColor=34D399)](https://redis.io/)
+[![Daytona](https://img.shields.io/badge/Sandbox-Daytona_SDK_0.218-07110D?style=flat-square&logoColor=34D399)](https://www.daytona.io/)
+
+<br />
+
+[Architecture](#3-system-architecture) •
+[Live Demo Case](#13-reproducible-scientific-demonstration) •
+[Installation](#9-quick-start-installation) •
+[Startup Commands](#10-exact-startup--shutdown-commands) •
+[Documentation](#17-audit--demonstration-documentation)
 
 <br />
 
@@ -375,7 +384,7 @@ genesis-research-lab/
 ├── services/
 │   └── scientific/          # Python 3.12 FastAPI computation & extraction service
 ├── docs/
-│   ├── assets/              # genesis-logo.svg, genesis-overview.gif
+│   ├── assets/              # genesis-mark.svg, genesis-wordmark.svg, genesis-logo.svg, genesis-overview.gif
 │   ├── demo/                # GENESIS_DEMO_TEST_CASE.md & solar-collector-efficiency.csv
 │   └── reference-pdfs/      # Original specification documents
 ├── infra/                   # Docker Compose, PG init SQL, migrations, hosted TrueForge templates
