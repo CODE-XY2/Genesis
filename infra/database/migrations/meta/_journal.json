@@ -64,6 +64,13 @@
       "when": 1765500009000,
       "tag": "0009_indexes_and_rls",
       "breakpoints": false
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1765500010000,
+      "tag": "0010_active_run_uniqueness",
+      "breakpoints": false
     }
   ]
 }

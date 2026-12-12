@@ -67,6 +67,9 @@ export const workflowRuns = orchestrationSchema.table(
     uniqueIndex("workflow_runs_idempotency_uidx")
       .on(table.researchId, table.idempotencyKey)
       .where(sql`${table.idempotencyKey} IS NOT NULL`),
+    uniqueIndex("workflow_runs_single_active_per_project_uidx")
+      .on(table.researchId)
+      .where(sql`${table.status} NOT IN ('completed', 'failed', 'cancelled')`),
   ],
 );
 

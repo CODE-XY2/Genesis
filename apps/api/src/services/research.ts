@@ -100,42 +100,82 @@ export async function createWorkflowRunFoundation(
     }
   }
 
-  return db.transaction(async (tx) => {
-    const [proj] = await tx
-      .select({ objective: projects.objective })
-      .from(projects)
-      .where(and(eq(projects.id, options.projectId), ne(projects.status, "soft_deleted")))
-      .limit(1);
-    if (!proj) throw notFoundError("Project not found.");
+  try {
+    return await db.transaction(async (tx) => {
+      const [proj] = await tx
+        .select({ objective: projects.objective })
+        .from(projects)
+        .where(and(eq(projects.id, options.projectId), ne(projects.status, "soft_deleted")))
+        .limit(1);
+      if (!proj) throw notFoundError("Project not found.");
 
-    const [run] = await tx
-      .insert(workflowRuns)
-      .values({
-        researchId: options.projectId,
-        initiatedBy: options.userId,
-        idempotencyKey: options.idempotencyKey ?? null,
-        status: "draft",
-        currentStage: "intake_planning",
-        objectiveSnapshot: options.objectiveSnapshot ?? proj.objective,
-        approvedPlanId: options.approvedPlanId ?? null,
-      })
-      .returning();
+      const [run] = await tx
+        .insert(workflowRuns)
+        .values({
+          researchId: options.projectId,
+          initiatedBy: options.userId,
+          idempotencyKey: options.idempotencyKey ?? null,
+          status: "draft",
+          currentStage: "intake_planning",
+          objectiveSnapshot: options.objectiveSnapshot ?? proj.objective,
+          approvedPlanId: options.approvedPlanId ?? null,
+        })
+        .returning();
 
-    await emitProjectEventTx(tx, {
-      projectId: options.projectId,
-      runId: run!.id,
-      eventType: "run.created",
-      idempotencyKey: `run-created-${run!.id}`,
-      payload: {
-        run_id: run!.id,
-        project_id: options.projectId,
-        initiated_by: options.userId,
-        status: run!.status,
-      },
+      await emitProjectEventTx(tx, {
+        projectId: options.projectId,
+        runId: run!.id,
+        eventType: "run.created",
+        idempotencyKey: `run-created-${run!.id}`,
+        payload: {
+          run_id: run!.id,
+          project_id: options.projectId,
+          initiated_by: options.userId,
+          status: run!.status,
+        },
+      });
+
+      return run!;
     });
+  } catch (err) {
+    const directCode =
+      err && typeof err === "object" && "code" in err
+        ? (err as { code?: unknown }).code
+        : undefined;
+    const causeCode =
+      err &&
+      typeof err === "object" &&
+      "cause" in err &&
+      err.cause &&
+      typeof err.cause === "object" &&
+      "code" in err.cause
+        ? (err.cause as { code?: unknown }).code
+        : undefined;
+    if (directCode === "23505" || causeCode === "23505") {
+      throw conflictError("This project already has an active workflow run.");
+    }
+    throw err;
+  }
+}
 
-    return run!;
+export async function listProjectWorkflowRuns(
+  db: GenesisDb,
+  options: { userId: string; projectId: string; limit: number; offset: number; requestId?: string },
+) {
+  await resolveAndAuthorizeProjectAccess(db, {
+    userId: options.userId,
+    projectId: options.projectId,
+    requiredPermission: "view_project",
+    requestId: options.requestId,
   });
+
+  return db
+    .select()
+    .from(workflowRuns)
+    .where(eq(workflowRuns.researchId, options.projectId))
+    .orderBy(desc(workflowRuns.createdAt))
+    .limit(options.limit)
+    .offset(options.offset);
 }
 
 export async function getAuthorizedWorkflowRun(
