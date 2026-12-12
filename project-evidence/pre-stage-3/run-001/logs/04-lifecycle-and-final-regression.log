@@ -1,0 +1,211 @@
+=== 1. POST-FINAL-EDIT BOOTSTRAP & STAGE 1 + STAGE 2 SUITES ===
+=== Genesis Research Lab: Stage 1 Foundation Check ===
+Root: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+Git top-level: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+Node: v26.9.0 | npm: 12.2.3 | uv: uv 0.12.1 (329541a50 2026-07-31 aarch64-apple-darwin)
+npm notice run genesis-research-lab@0.1.0 build
+npm notice run npm run build -w @genesis/shared && npm run build -w @genesis/contracts && npm run build -w @genesis/database && npm run build -w @genesis/api && npm run build -w @genesis/web
+npm notice run @genesis/shared@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/contracts@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/database@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/api@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/web@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 42ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 100ms
+  Running TypeScript ...
+  Finished TypeScript in 222ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+✓ Generating static pages using 4 workers (3/3) in 34ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+npm notice run genesis-research-lab@0.1.0 typecheck
+npm notice run npm run typecheck --workspaces --if-present
+npm notice run @genesis/api@0.1.0 typecheck
+npm notice run tsc --noEmit
+npm notice run @genesis/web@0.1.0 typecheck
+npm notice run @genesis/contracts@0.1.0 typecheck
+npm notice run @genesis/database@0.1.0 typecheck
+npm notice run @genesis/shared@0.1.0 typecheck
+npm notice run genesis-research-lab@0.1.0 lint
+npm notice run npm run lint --workspaces --if-present
+npm notice run @genesis/api@0.1.0 lint
+npm notice run tsc --noEmit
+npm notice run @genesis/web@0.1.0 lint
+npm notice run @genesis/contracts@0.1.0 lint
+npm notice run @genesis/database@0.1.0 lint
+npm notice run @genesis/shared@0.1.0 lint
+npm notice run genesis-research-lab@0.1.0 contracts:export
+npm notice run node scripts/export-contract-schemas.mjs
+{
+  "contractSchemaVersion": "1.0.0",
+  "outputDirectory": "packages/contracts/dist/schemas",
+  "exportedSchemas": [
+    "AgentHandoffEnvelope",
+    "AgentResultEnvelope",
+    "NewtonCodeArtifact",
+    "ScientificAnalyzeRequest",
+    "ScientificAnalyzeResponse",
+    "WorkflowSseEvent"
+  ]
+}
+npm notice run genesis-research-lab@0.1.0 verify:env
+npm notice run node scripts/verify-env.mjs
+{
+  "templatePath": ".env.example",
+  "templateKeyCount": 44,
+  "requiredCoreOk": true,
+  "localEnvExists": true,
+  "localEnvPresentKeys": 44,
+  "localEnvMissingKeysCount": 0
+}
+npm notice run genesis-research-lab@0.1.0 test
+npm notice run node --test tests/stage-1/*.test.mjs
+✔ isolated git repository root matches genesis-research-lab (9.862792ms)
+✔ .gitignore excludes secrets, virtualenvs, and build artifacts while keeping templates (32.08325ms)
+✔ .env.example preserves mandatory invariants and contains no live secret patterns (0.251209ms)
+✔ @genesis/database enforces strictly 6 logical schemas and separates trueforge DB (0.296875ms)
+✔ @genesis/shared helpers enforce constants, hashing, opaque keys, and redaction (0.28675ms)
+✔ @genesis/contracts validates core envelopes and rejects unsafe NEWTON artifact paths (3.286917ms)
+✔ Hono @genesis/api exposes /health and /api/v1/meta/boundaries consistently (7.443041ms)
+✔ Stage 1 build outputs, JSON schema exports, and reference PDFs exist (0.07325ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 503.097959
+npm notice run genesis-research-lab@0.1.0 sci:check
+npm notice run services/scientific/.venv/bin/python -m pytest tests/stage-1/test_scientific_foundation.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+plugins: anyio-4.16.0
+collected 4 items
+
+tests/stage-1/test_scientific_foundation.py ....                         [100%]
+
+=============================== warnings summary ===============================
+services/scientific/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/services/scientific/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 4 passed, 1 warning in 0.64s =========================
+Docker compose templates: VALID
+npm notice run genesis-research-lab@0.1.0 test:stage2
+npm notice run node --test --test-concurrency=1 tests/stage-2/*.test.mjs
+✔ DB-01: empty test DB migrates cleanly from zero across strictly 6 schemas & preserves trueforge (175.054042ms)
+✔ DB-01b: invalid migration fails explicitly and rolls back atomically (29.974042ms)
+✔ DB-02: transactions, rollback, unique single-owner constraint, and append-only audit role (18.364958ms)
+✔ DB-03: live Ollama 1024-dim embedding verification and pgvector insert/similarity search (96.809584ms)
+2026-12-12T06:07:02.148Z WARN [Better Auth]: Invalid password
+✔ AUTH-01, RBAC-01, API-01, PG RLS, and AUDIT-BASE-01 end-to-end suite (609.138709ms)
+✔ ART-01, QUEUE-BASE-01, SSE-01, and Python FastAPI integration suite (901.057833ms)
+✔ RESTORE-01: pg_dump + restore & container restart preserve schema, artifacts, and storage integrity (952.821792ms)
+✔ Pre-Stage 3 Audit: CORS preflight, duplicate auth, concurrent active-run lock, & all Stage 3 endpoints (366.524ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5392.419541
+
+=== 2. CLEAN FULL-STACK STARTUP ON DOCUMENTED PORTS (:3001 & :8001) ===
+ Container genesis_postgres Running 
+ Container genesis_redis Running 
+ Container genesis_postgres Waiting 
+ Container genesis_redis Waiting 
+ Container genesis_postgres Healthy 
+ Container genesis_redis Healthy 
+npm notice run genesis-research-lab@0.1.0 db:migrate
+npm notice run npm run db:migrate -w @genesis/database
+npm notice run @genesis/database@0.1.0 db:migrate
+npm notice run node dist/migrate-cli.js migrate
+{
+  "appliedAt": "2026-12-12T06:07:10.816Z",
+  "migrationsFolder": "/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/infra/database/migrations",
+  "migrationCount": 10,
+  "schemasVerified": [
+    "audit",
+    "auth",
+    "collaboration",
+    "knowledge",
+    "orchestration",
+    "research"
+  ]
+}
+API /health: {"status":"ok","service":"@genesis/api","stage":"stage-2-backend","contractVersion":"1.0.0","globalInferenceConcurrency":1}
+API /ready: {"status":"ready","postgres":{"ok":true,"pgvectorVersion":"1.0.0"},"redis_bullmq":{"ok":true,"globalInferenceConcurrencyInvariant":1,"backgroundCounts":{"active":0,"completed":6,"delayed":0,"failed":6,"prioritized":0,"waiting":0,"waiting-children":0},"inferenceCounts":{"active":0,"completed":0,"delayed":0,"failed":0,"prioritized":0,"waiting":0,"waiting-children":0}},"scientific_service":{"ok":true,"status":"ok","service":"genesis-scientific","stage":"stage-1-foundation","contract_version":"1.0.0","python_version":"3.12.13"},"request_id":"f95ecde6-e69e-4f97-86ca-750941c79c96"}
+SCI /health: {"status":"ok","service":"genesis-scientific","stage":"stage-1-foundation","contract_version":"1.0.0","python_version":"3.12.13"}
+SCI /ready: {"status":"ok","service":"genesis-scientific","contract_version":"1.0.0","python_version":"3.12.13","packages_count":7}
+SCI /contracts/status: {"contract_version":"1.0.0","python_version":"3.12.13","packages":{"fastapi":"0.168.0","pydantic":"2.14.4","numpy":"2.5.5","pandas":"3.1.2","scipy":"1.18.1","sympy":"1.14.0","matplotlib":"3.11.2"}}
+Authenticated Node->Python /api/v1/system/scientific/status: {"data":{"contract_version":"1.0.0","python_version":"3.12.13","packages":{"fastapi":"0.168.0","pydantic":"2.14.4","numpy":"2.5.5","pandas":"3.1.2","scipy":"1.18.1","sympy":"1.14.0","matplotlib":"3.11.2"}},"request_id":"audit-corr-001","meta":{"version":"v1"}}
+
+=== 3. GRACEFUL SIGTERM SHUTDOWN & RESTART RECOVERY ===
+Post-restart /api/v1/me session survives restart: user_id: ZsnlgGqNg4mAODXesAIEPtZn5Ig9paZY status: active
+
+=== 4. FINAL DB CLEANUP, SECRET SCAN & GIT CHECK ===
+DELETE 1
+ clean_users 
+-------------
+           0
+(1 row)
+
+ clean_projects 
+----------------
+              0
+(1 row)
+
+ trueforge_tables 
+------------------
+                0
+(1 row)
+
+PASS: Zero secret patterns found.
+8f7a7cb fix(auth): configure ipAddressHeaders and Better Auth rate-limit rules
+4a5a4fc test(stage2): add real-service integration tests and database/backend operations guide
+b6f6b0a feat(api): wire v1 routes, collaboration/artifact/research services, SSE, and Python bridge
+1c62b87 feat(api): add Better Auth, RBAC isolation, storage adapter, BullMQ queues, and transactional outbox
+6030832 feat(database): implement 6-schema Drizzle models, Stage 2 contracts, and ordered migrations
+e02ef1d chore: establish Genesis Research Lab Stage 1 foundation
+ M apps/api/src/config/env.ts
+ M apps/api/src/middleware/request-context.ts
+ M apps/api/src/routes/collaboration.ts
+ M apps/api/src/routes/me.ts
+ M apps/api/src/routes/research.ts
+ M apps/api/src/routes/resources.ts
+ M apps/api/src/routes/system.ts
+ M apps/api/src/services/artifacts.ts
+ M apps/api/src/services/projects.ts
+ M apps/api/src/services/research.ts
+ M infra/database/migrations/meta/_journal.json
+ M packages/database/src/migrate-cli.ts
+ M packages/database/src/schema/orchestration.ts
+ M tests/stage-2/01-database.test.mjs
+ M tests/stage-2/03-storage-queues-sse-python.test.mjs
+?? infra/database/migrations/0010_active_run_uniqueness.sql
+?? project-evidence/pre-stage-3/
+?? project-evidence/stage-1/run-002/GITHUB_PUSH_REPORT.md
+?? project-evidence/stage-1/run-002/GIT_BASELINE.md
+?? project-evidence/stage-2/
+?? tests/stage-2/05-pre-stage3-readiness.test.mjs

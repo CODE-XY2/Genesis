@@ -1,0 +1,16 @@
+ apps/api/src/config/env.ts                         |  20 ++--
+ apps/api/src/middleware/request-context.ts         |   5 +
+ apps/api/src/routes/collaboration.ts               |  24 +++++
+ apps/api/src/routes/me.ts                          |  19 ++++
+ apps/api/src/routes/research.ts                    |  17 +++-
+ apps/api/src/routes/resources.ts                   |  32 +++++++
+ apps/api/src/routes/system.ts                      |  46 +++++++--
+ apps/api/src/services/artifacts.ts                 |  91 +++++++++++++++++-
+ apps/api/src/services/projects.ts                  |  56 +++++++++++
+ apps/api/src/services/research.ts                  | 104 ++++++++++++++-------
+ infra/database/migrations/meta/_journal.json       |   7 ++
+ packages/database/src/migrate-cli.ts               |  19 +++-
+ packages/database/src/schema/orchestration.ts      |   3 +
+ tests/stage-2/01-database.test.mjs                 |   6 +-
+ .../stage-2/03-storage-queues-sse-python.test.mjs  |  14 ++-
+ 15 files changed, 405 insertions(+), 58 deletions(-)

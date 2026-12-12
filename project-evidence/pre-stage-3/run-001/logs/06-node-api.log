@@ -1,0 +1,8 @@
+npm notice run @genesis/api@0.1.0 start
+npm notice run node dist/index.js
+@genesis/api (Stage 2) listening on http://127.0.0.1:3001
+Received SIGTERM; shutting down @genesis/api gracefully...
+npm notice run @genesis/api@0.1.0 start
+npm notice run node dist/index.js
+@genesis/api (Stage 2) listening on http://127.0.0.1:3001
+Received SIGTERM; shutting down @genesis/api gracefully...

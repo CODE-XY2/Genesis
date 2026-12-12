@@ -1,0 +1,44 @@
+npm notice run genesis-research-lab@0.1.0 db:migrate
+npm notice run npm run db:migrate -w @genesis/database
+npm notice run @genesis/database@0.1.0 db:migrate
+npm notice run node dist/migrate-cli.js migrate
+{
+  "appliedAt": "2026-12-12T06:04:26.627Z",
+  "migrationsFolder": "/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/infra/database/migrations",
+  "migrationCount": 10,
+  "schemasVerified": [
+    "audit",
+    "auth",
+    "collaboration",
+    "knowledge",
+    "orchestration",
+    "research"
+  ]
+}
+npm notice run genesis-research-lab@0.1.0 db:status
+npm notice run npm run db:status -w @genesis/database
+npm notice run @genesis/database@0.1.0 db:status
+npm notice run node dist/migrate-cli.js status
+{
+  "migrationsApplied": 10,
+  "hashes": [
+    "5c3d078f0b884f81273279f0c58f825972c6ff11ecaf26ec13b50cbb64e7e1c9",
+    "86e59d6bdf24a93cb31bb9a7d90facffd7789b74fb4f0aa64cc75f10dab38682",
+    "7337d627fe30cedd4b7ef36af5321f7dae3a0d375bb298bb53f66bb01f1d908a",
+    "87331b35b92cc6d0a2fd1e12861a776deb6933f2dea48f89e43704f7a640828e",
+    "fef65a423af6fe322377472d2862840603c2b984d5d404293dfdcaa6c1651049",
+    "f23a20027434885becc5cb0d3ae5a8625031d02431ec49573d398a127777081e",
+    "e22472d9950bb6caaab2e336d8b6900755241629b38b135dd0133ce954ce18dc",
+    "c46de1e6a0f8b6a16207fdb44737b669cfa379ca4e40181b791d3f0cc63c97ae",
+    "5c3af073070509e50ba0501c7b7f961759b9ac73d85088a6c6d46763cd2ec68e",
+    "9efdeb9b6ce3ae2e8a7145a643e06f66aee6e5cc4fe4d0673964c6153d6e9abb"
+  ],
+  "schemas": [
+    "audit",
+    "auth",
+    "collaboration",
+    "knowledge",
+    "orchestration",
+    "research"
+  ]
+}

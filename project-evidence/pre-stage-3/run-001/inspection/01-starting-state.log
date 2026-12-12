@@ -1,0 +1,37 @@
+=== GIT STATE ===
+/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+main
+8f7a7cb29a24af6a3f64fc50dbbb39d63939418d
+8f7a7cb fix(auth): configure ipAddressHeaders and Better Auth rate-limit rules
+4a5a4fc test(stage2): add real-service integration tests and database/backend operations guide
+b6f6b0a feat(api): wire v1 routes, collaboration/artifact/research services, SSE, and Python bridge
+1c62b87 feat(api): add Better Auth, RBAC isolation, storage adapter, BullMQ queues, and transactional outbox
+6030832 feat(database): implement 6-schema Drizzle models, Stage 2 contracts, and ordered migrations
+e02ef1d chore: establish Genesis Research Lab Stage 1 foundation
+?? project-evidence/pre-stage-3/
+?? project-evidence/stage-1/run-002/GITHUB_PUSH_REPORT.md
+?? project-evidence/stage-1/run-002/GIT_BASELINE.md
+?? project-evidence/stage-2/
+=== PARENT CODEXBASE ===
+e6728e84468ab1e62f36a029a2e28f7cd8eadc28
+?? genesis-research-lab/
+=== DOCKER & INFRA STATE ===
+genesis_redis	redis:7-alpine	Up 4 minutes (healthy)	127.0.0.1:6379->6379/tcp
+genesis_postgres	pgvector/pgvector:pg17	Up 4 minutes (healthy)	127.0.0.1:5432->5432/tcp
+campusmind-db	pgvector/pgvector:pg16	Exited (0) 2 months ago	
+ users 
+-------
+     0
+(1 row)
+
+ projects 
+----------
+        0
+(1 row)
+
+ migrations 
+------------
+          9
+(1 row)
+
+PONG

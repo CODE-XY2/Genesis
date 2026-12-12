@@ -259,11 +259,13 @@ test("ART-01, QUEUE-BASE-01, SSE-01, and Python FastAPI integration suite", asyn
     let buf1 = "";
 
     // Trigger a live run.created event right after SSE attaches
-    await fetch(`${baseUrl}/api/v1/projects/${project.id}/runs`, {
+    const liveRunRes = await fetch(`${baseUrl}/api/v1/projects/${project.id}/runs`, {
       method: "POST",
       headers: { cookie: owner.cookie, "content-type": "application/json" },
       body: JSON.stringify({ idempotency_key: "sse-live-run-1" }),
     });
+    assert.equal(liveRunRes.status, 201);
+    const liveRunId = (await liveRunRes.json()).data.id;
 
     const sseDeadline = Date.now() + 6_000;
     while (Date.now() < sseDeadline && !buf1.includes("sse-live-run-1") && !buf1.includes("event: run.created")) {
@@ -282,11 +284,19 @@ test("ART-01, QUEUE-BASE-01, SSE-01, and Python FastAPI integration suite", asyn
       .where(eq(projectEvents.projectId, project.id));
     assert.ok(allEvts.length >= 3);
 
-    await fetch(`${baseUrl}/api/v1/projects/${project.id}/runs`, {
+    // Cancel first active run before launching next run (single active run per project invariant)
+    const cancelRun1 = await fetch(`${baseUrl}/api/v1/runs/${liveRunId}/cancel`, {
+      method: "POST",
+      headers: { cookie: owner.cookie },
+    });
+    assert.equal(cancelRun1.status, 200);
+
+    const offlineRunRes = await fetch(`${baseUrl}/api/v1/projects/${project.id}/runs`, {
       method: "POST",
       headers: { cookie: owner.cookie, "content-type": "application/json" },
       body: JSON.stringify({ idempotency_key: "sse-missed-while-offline" }),
     });
+    assert.equal(offlineRunRes.status, 201);
 
     const ac2 = new AbortController();
     const sseRes2 = await fetch(`${baseUrl}/api/v1/projects/${project.id}/events`, {
