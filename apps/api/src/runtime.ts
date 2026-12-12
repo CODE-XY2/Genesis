@@ -49,7 +49,11 @@ export function createStage2Runtime(
     baseUrl: env.TRUEFORGE_BASE_URL,
     apiKey: env.TRUEFORGE_API_KEY,
   });
-  const daytona = new GenesisDaytonaExecutor(db, storage, env.DAYTONA_API_KEY);
+  const daytona = new GenesisDaytonaExecutor(db, storage, {
+    apiKey: env.DAYTONA_API_KEY,
+    apiUrl: env.DAYTONA_API_URL,
+    target: env.DAYTONA_TARGET,
+  });
   const outbox = new OutboxRelay(db, env.REDIS_URL);
   const scientific = new ScientificServiceClient(
     env.SCI_SERVICE_URL,

@@ -33,6 +33,8 @@ const EnvSchema = z.object({
   OLLAMA_DOCKER_BASE_URL: z.string().url().default("http://host.docker.internal:11434"),
   OLLAMA_EMBEDDING_MODEL: z.string().min(1).default("qwen3-embedding:0.6b"),
   DAYTONA_API_KEY: z.string().optional(),
+  DAYTONA_API_URL: z.string().url().default("https://app.daytona.io/api"),
+  DAYTONA_TARGET: z.string().trim().min(1).optional(),
   PARALLEL_API_KEY: z.string().optional(),
   OPENALEX_API_KEY: z.string().optional(),
   SEMANTIC_SCHOLAR_API_KEY: z.string().optional(),

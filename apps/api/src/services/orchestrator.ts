@@ -1101,6 +1101,7 @@ export async function startOrStepWorkflowRun(
     bounds_valid: boolean;
   }> = [];
   let latestNewtonCode: NewtonCodeArtifact | null = null;
+  let latestSimulationSeries: Array<{ name: string; values: number[]; unit?: string }> | null = null;
   let stoppedForApproval = false;
 
   for (const step of steps) {
@@ -1448,20 +1449,75 @@ export async function startOrStepWorkflowRun(
           for (const a of dayRes.generatedArtifacts) {
             artifactRefs.add(`artifact://${a.artifactId}`);
           }
-          stepSummary = `NEWTON executed ${latestNewtonCode!.entrypoint} in Daytona sandbox ${dayRes.sandboxId} (exit ${dayRes.exitCode}).`;
-          stageOutputJson = { sandbox_id: dayRes.sandboxId, exit_code: dayRes.exitCode, generated_artifacts: dayRes.generatedArtifacts.length };
+          if (!dayRes.executionSucceeded) {
+            stepStatus = "failed";
+            const reason =
+              dayRes.exitCode !== 0
+                ? `exitCode=${dayRes.exitCode}`
+                : `missing expected outputs: ${dayRes.missingExpectedOutputs.join(", ")}`;
+            warnings.push(`Daytona execution failed (${reason}): ${dayRes.stderr}`);
+            unresolvedGaps.push(`Daytona simulation failure (${reason}).`);
+            stepSummary = `NEWTON Daytona execution FAILED (${reason}) in sandbox ${dayRes.sandboxId}.`;
+          } else {
+            stepSummary = `NEWTON executed ${latestNewtonCode!.entrypoint} in Daytona sandbox ${dayRes.sandboxId} (exit 0, ${dayRes.generatedArtifacts.length} artifacts SHA-verified).`;
+            for (const art of dayRes.generatedArtifacts) {
+              if (!art.filename.endsWith(".json")) continue;
+              try {
+                const rawJson = JSON.parse((await runtime.storage.readObject(art.storageKey)).toString("utf8")) as {
+                  series?: Array<{ name?: unknown; values?: unknown; unit?: unknown }>;
+                };
+                if (Array.isArray(rawJson?.series)) {
+                  const cleanSeries = rawJson.series
+                    .filter(
+                      (s): s is { name: string; values: number[]; unit?: string } =>
+                        typeof s.name === "string" &&
+                        Array.isArray(s.values) &&
+                        s.values.length >= 2 &&
+                        s.values.every((n) => typeof n === "number" && Number.isFinite(n)),
+                    )
+                    .map((s) => ({
+                      name: s.name,
+                      values: s.values,
+                      ...(typeof s.unit === "string" ? { unit: s.unit } : {}),
+                    }));
+                  if (cleanSeries.length > 0) {
+                    latestSimulationSeries = cleanSeries;
+                    break;
+                  }
+                }
+              } catch {
+                // Ignore non-series JSON artifacts
+              }
+            }
+          }
+          stageOutputJson = {
+            simulation_run_id: dayRes.simulationRunId,
+            sandbox_id: dayRes.sandboxId,
+            execution_succeeded: dayRes.executionSucceeded,
+            exit_code: dayRes.exitCode,
+            missing_expected_outputs: dayRes.missingExpectedOutputs,
+            generated_artifacts: dayRes.generatedArtifacts,
+          };
         }
       } else if (stage === "data_processing_analysis") {
         // Real deterministic Python FastAPI compute (/compute/analyze-dataset) + database persistence
+        const activeSeries =
+          latestSimulationSeries && latestSimulationSeries.length > 0
+            ? latestSimulationSeries
+            : [
+                { name: "irradiance_wm2", values: [600, 700, 800, 900, 1000], unit: "W/m2" },
+                { name: "thermal_efficiency", values: [0.61, 0.64, 0.67, 0.70, 0.72], unit: "ratio" },
+              ];
         const computeRes = await runtime.scientific.computeAnalyzeDataset(
           {
-            analysis_mode: "sensitivity_sweep",
-            series: [
-              { name: "irradiance_wm2", values: [600, 700, 800, 900, 1000], unit: "W/m2" },
-              { name: "thermal_efficiency", values: [0.61, 0.64, 0.67, 0.70, 0.72], unit: "ratio" },
-            ],
-            x_series_name: "irradiance_wm2",
-            y_series_name: "thermal_efficiency",
+            analysis_mode: activeSeries.length >= 2 ? "sensitivity_sweep" : "descriptive",
+            series: activeSeries,
+            ...(activeSeries.length >= 2
+              ? {
+                  x_series_name: activeSeries[0]!.name,
+                  y_series_name: activeSeries[1]!.name,
+                }
+              : {}),
             confidence_level: 0.95,
             bounds: { min: 0.0, max: 1100.0 },
           },

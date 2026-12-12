@@ -1,0 +1,55 @@
+{
+  "executedAt": "2026-12-12T11:38:17.723Z",
+  "credentialConfiguredInEnv": false,
+  "checks": {
+    "failClosedUnconfigured": "PASS",
+    "artifactValidationAndTraversalGuards": "PASS",
+    "errorClassificationAndRedaction": "PASS",
+    "nonZeroExitFailureAndCleanup": "PASS",
+    "missingOutputHandling": "PASS",
+    "timeoutCleanup": "PASS",
+    "outsiderRbacDenied": "PASS",
+    "fullNewtonToDaytonaToGauss": "PASS"
+  },
+  "lifecycleLog": {
+    "createdCalls": 4,
+    "waitedStarted": 4,
+    "foldersCreated": [
+      "/workspace/genesis_run_be524dd9-b61",
+      "/workspace/genesis_run_07729646-385",
+      "/workspace/genesis_run_613d0766-a53",
+      "/workspace/genesis_run_d8f454b3-43b"
+    ],
+    "uploadedFiles": [
+      "/workspace/genesis_run_be524dd9-b61/fail.py",
+      "/workspace/genesis_run_07729646-385/main.py",
+      "/workspace/genesis_run_613d0766-a53/sleep.py",
+      "/workspace/genesis_run_d8f454b3-43b/simulate.py"
+    ],
+    "executedCommands": [
+      {
+        "cmd": "python3 '/workspace/genesis_run_be524dd9-b61/fail.py'",
+        "cwd": "/workspace/genesis_run_be524dd9-b61",
+        "timeout": 60
+      },
+      {
+        "cmd": "python3 '/workspace/genesis_run_07729646-385/main.py'",
+        "cwd": "/workspace/genesis_run_07729646-385",
+        "timeout": 60
+      },
+      {
+        "cmd": "python3 '/workspace/genesis_run_613d0766-a53/sleep.py'",
+        "cwd": "/workspace/genesis_run_613d0766-a53",
+        "timeout": 10
+      },
+      {
+        "cmd": "python3 '/workspace/genesis_run_d8f454b3-43b/simulate.py'",
+        "cwd": "/workspace/genesis_run_d8f454b3-43b",
+        "timeout": 60
+      }
+    ],
+    "envPassedToProcess": {},
+    "stoppedCalls": 4,
+    "deletedCalls": 4
+  }
+}

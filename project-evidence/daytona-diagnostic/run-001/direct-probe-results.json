@@ -1,0 +1,60 @@
+{
+  "executedAt": "2026-12-12T11:38:43.711Z",
+  "sdkPackage": "@daytona/sdk@0.218.0",
+  "configuredApiUrl": "https://app.daytona.io/api",
+  "credentialAvailableInGenesisEnv": false,
+  "credentialReason": "DAYTONA_API_KEY in .env is still set to placeholder (replace-...); real key not present in approved Genesis environment.",
+  "dns": {
+    "ok": true,
+    "hostname": "app.daytona.io",
+    "ipv4": [
+      "52.85.118.122",
+      "52.85.118.36",
+      "52.85.118.121",
+      "52.85.118.7"
+    ]
+  },
+  "tls": {
+    "ok": true,
+    "protocol": "TLSv1.3",
+    "authorized": true,
+    "subjectCN": "*.app.daytona.io",
+    "issuerO": "Amazon",
+    "validTo": "Feb 13 23:59:59 2027 GMT"
+  },
+  "httpProbes": {
+    "unauthenticated_sandbox_list": {
+      "reachable": true,
+      "status": 401,
+      "bodySnippet": "{\"path\":\"/api/sandbox\",\"timestamp\":\"2026-12-12T11:38:44.774Z\",\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}"
+    },
+    "invalid_key_sandbox_list": {
+      "reachable": true,
+      "status": 401,
+      "bodySnippet": "{\"path\":\"/api/sandbox\",\"timestamp\":\"2026-12-12T11:38:45.093Z\",\"statusCode\":401,\"error\":\"Unauthorized\",\"message\":\"Invalid credentials\"}"
+    }
+  },
+  "sdkProbes": {
+    "list": {
+      "ok": false,
+      "error": {
+        "name": "DaytonaAuthenticationError",
+        "message": "Invalid credentials",
+        "statusCode": 401,
+        "errorCode": null,
+        "responseData": null
+      }
+    }
+  },
+  "lifecycle": {
+    "createSandbox": "BLOCKED",
+    "listAndRetrieveSandbox": "BLOCKED",
+    "readinessCheck": "BLOCKED",
+    "commandExecution": "BLOCKED",
+    "pythonExecution": "BLOCKED",
+    "filesystemCrud": "BLOCKED",
+    "uploadAndDownloadSha256": "BLOCKED",
+    "stopAndDeleteCleanup": "BLOCKED",
+    "reason": "Blocked until a real DAYTONA_API_KEY is supplied in .env."
+  }
+}
