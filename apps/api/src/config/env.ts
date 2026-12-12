@@ -35,14 +35,18 @@ export function loadWorkspaceEnvIfNeeded(): void {
   if (envLoaded) return;
   envLoaded = true;
   if (!process.env.DATABASE_URL) {
-    const candidates = [
-      path.resolve(import.meta.dirname, "../../../.env"),
-      path.resolve(process.cwd(), ".env"),
-    ];
-    for (const candidate of candidates) {
-      if (existsSync(candidate)) {
-        process.loadEnvFile(candidate);
-        break;
+    const startDirs = [import.meta.dirname, process.cwd()];
+    for (const start of startDirs) {
+      let dir = path.resolve(start);
+      for (let depth = 0; depth < 6; depth += 1) {
+        const candidate = path.join(dir, ".env");
+        if (existsSync(candidate)) {
+          process.loadEnvFile(candidate);
+          return;
+        }
+        const parent = path.dirname(dir);
+        if (parent === dir) break;
+        dir = parent;
       }
     }
   }
