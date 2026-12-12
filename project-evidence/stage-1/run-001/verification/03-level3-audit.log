@@ -1,0 +1,215 @@
+=== 1. FINAL REPOSITORY TREE (EXCLUDING BUILD/VENV/GIT) ===
+.
+./.env.example
+./.nvmrc
+./.pytest_cache
+./.pytest_cache/.gitignore
+./.pytest_cache/CACHEDIR.TAG
+./.pytest_cache/README.md
+./.pytest_cache/v
+./.pytest_cache/v/cache
+./.pytest_cache/v/cache/nodeids
+./README.md
+./apps
+./apps/api
+./apps/api/package.json
+./apps/api/src
+./apps/api/src/app.ts
+./apps/api/src/index.ts
+./apps/api/tsconfig.json
+./apps/web
+./apps/web/components.json
+./apps/web/next-env.d.ts
+./apps/web/next.config.ts
+./apps/web/package.json
+./apps/web/postcss.config.mjs
+./apps/web/src
+./apps/web/src/app
+./apps/web/src/lib
+./apps/web/tsconfig.json
+./apps/web/tsconfig.tsbuildinfo
+./data
+./data/.gitkeep
+./docs
+./docs/ARCHITECTURE_BASELINE.md
+./docs/DEVELOPMENT_GUIDE.md
+./docs/process-0
+./docs/process-0/PROCESS_0_CAPABILITY_REPORT.md
+./docs/reference-pdfs
+./docs/reference-pdfs/Genesis_Research_Lab_Architecture_Memory_Handover.pdf
+./docs/reference-pdfs/Genesis_Research_Lab_Frontend_Specification.pdf
+./infra
+./infra/database
+./infra/database/migrations
+./infra/database/migrations/.gitkeep
+./infra/database/migrations/README.md
+./infra/docker
+./infra/docker/docker-compose.services.yml
+./infra/docker/docker-compose.yml
+./infra/docker/init-databases.sql
+./infra/redis
+./infra/redis/README.md
+./infra/trueforge
+./infra/trueforge/README.md
+./infra/trueforge/hosted.env.example
+./package-lock.json
+./package.json
+./packages
+./packages/contracts
+./packages/contracts/package.json
+./packages/contracts/src
+./packages/contracts/src/index.ts
+./packages/contracts/tsconfig.json
+./packages/database
+./packages/database/package.json
+./packages/database/src
+./packages/database/src/index.ts
+./packages/database/tsconfig.json
+./packages/shared
+./packages/shared/package.json
+./packages/shared/src
+./packages/shared/src/index.ts
+./packages/shared/tsconfig.json
+./project-evidence
+./project-evidence/pre-implementation-readiness
+./project-evidence/pre-implementation-readiness/run-001
+./project-evidence/pre-implementation-readiness/run-001/REPORT.md
+./project-evidence/pre-implementation-readiness/run-001/architecture-review
+./project-evidence/pre-implementation-readiness/run-001/collaboration
+./project-evidence/pre-implementation-readiness/run-001/daytona
+./project-evidence/pre-implementation-readiness/run-001/docker
+./project-evidence/pre-implementation-readiness/run-001/environment-inventory
+./project-evidence/pre-implementation-readiness/run-001/failures-and-fixes
+./project-evidence/pre-implementation-readiness/run-001/frontend-backend
+./project-evidence/pre-implementation-readiness/run-001/infrastructure
+./project-evidence/pre-implementation-readiness/run-001/mcp
+./project-evidence/pre-implementation-readiness/run-001/model-scheduler
+./project-evidence/pre-implementation-readiness/run-001/ollama
+./project-evidence/pre-implementation-readiness/run-001/postgresql
+./project-evidence/pre-implementation-readiness/run-001/python
+./project-evidence/pre-implementation-readiness/run-001/qwen-coder
+./project-evidence/pre-implementation-readiness/run-001/redis
+./project-evidence/pre-implementation-readiness/run-001/trueforge
+./project-evidence/roadmap
+./project-evidence/roadmap/run-001
+./project-evidence/roadmap/run-001/COMPONENT_AND_CONNECTION_MATRIX.md
+./project-evidence/roadmap/run-001/DEVELOPMENT_CONTROL_AND_REPORTING_PROTOCOL.md
+./project-evidence/roadmap/run-001/MASTER_PROJECT_BRIEF.md
+./project-evidence/roadmap/run-001/MASTER_SYSTEM_ARCHITECTURE.md
+./project-evidence/roadmap/run-001/OPEN_DECISIONS_AND_RISKS.md
+./project-evidence/roadmap/run-001/REFERENCE_DOCUMENT_REQUIREMENTS.md
+./project-evidence/roadmap/run-001/REPORT.md
+./project-evidence/roadmap/run-001/SEVEN_STAGE_IMPLEMENTATION_ROADMAP.md
+./project-evidence/roadmap/run-001/STAGE_DEPENDENCY_DIAGRAM.md
+./project-evidence/stage-1
+./project-evidence/stage-1/run-001
+./project-evidence/stage-1/run-001/inspection
+./project-evidence/stage-1/run-001/logs
+./project-evidence/stage-1/run-001/verification
+./scripts
+./scripts/bootstrap-check.sh
+./scripts/export-contract-schemas.mjs
+./scripts/verify-env.mjs
+./services
+./services/ingestion
+./services/ingestion/README.md
+./services/orchestrator
+./services/orchestrator/README.md
+./services/scientific
+./services/scientific/pyproject.toml
+./services/scientific/src
+./services/scientific/src/genesis_scientific
+./services/scientific/uv.lock
+./services/transcription
+./services/transcription/README.md
+./tests
+./tests/process-0
+./tests/process-0/antigravity
+./tests/process-0/antigravity/probe-script.mjs
+./tests/process-0/antigravity/probe.test.mjs
+./tests/process-0/antigravity/sample-artifact.txt
+./tests/process-0/logs
+./tests/process-0/logs/antigravity-capability.log
+./tests/process-0/logs/approval-and-deepwiki-test.json
+./tests/process-0/logs/daytona-test.json
+./tests/process-0/logs/mcp-capability-test.json
+./tests/process-0/logs/mcp-connectors-tools.json
+./tests/process-0/logs/ollama-models-test.json
+./tests/process-0/logs/openapi-key-schemas.json
+./tests/process-0/logs/openapi.json
+./tests/process-0/logs/sdk-code-snippets-sample.json
+./tests/process-0/logs/skills-contents.json
+./tests/process-0/logs/temp-agent-test.json
+./tests/process-0/logs/trueforge-inventory.json
+./tests/process-0/logs/web-search-comparison.json
+./tests/stage-1
+./tests/stage-1/foundation.test.mjs
+./tests/stage-1/test_scientific_foundation.py
+./tsconfig.base.json
+
+=== 2. GIT BOUNDARY CHECK ===
+Project git root: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+Project git branch: main
+?? .env.example
+?? .gitignore
+?? .nvmrc
+?? README.md
+?? apps/
+?? data/
+?? docs/
+?? infra/
+?? package-lock.json
+?? package.json
+?? packages/
+?? project-evidence/
+?? scripts/
+?? services/
+?? tests/
+?? tsconfig.base.json
+Parent CodexBase git root: /Users/siddharthwaikar/Personal/CodexBase
+MM .DS_Store
+A  "Crack a case/.DS_Store"
+A  "Crack a case/PPT/Copy of case verse.pdf"
+Mm KICHDI
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/add-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/add-todo.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/audit-milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/check-todos.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/complete-milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/debug.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/discuss-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/execute.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/help.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/insert-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/install.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/list-phase-assumptions.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/map.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/new-milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/new-project.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/pause.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/plan-milestone-gaps.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/plan.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/progress.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/remove-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/research-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/resume.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/sprint.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/update.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/verify.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/web-search.md"
+
+=== 3. SECRET EXPOSURE SCAN ===
+PASS: Zero secret patterns detected.
+
+=== 4. PRESERVED SERVICES & SYSTEM CHECK ===
+System python3: Python 3.9.6
+Isolated venv python: Python 3.12.13
+TrueForge :8790 health: 
+Ollama :11434 models count: 4
+
+=== 5. LIVE LOOPBACK STARTUP SMOKE TEST (API + SCIENTIFIC) ===
+API /health: {"status":"ok","service":"@genesis/api","stage":"stage-1-foundation","contractVersion":"1.0.0","globalInferenceConcurrency":1}
+API /api/v1/meta/boundaries: {"stage":"stage-1-foundation","contractVersion":"1.0.0","globalInferenceConcurrency":1,"maxUploadFileBytes":52428800,"databaseBoundary":{"connectionStringEnvKey":"DATABASE_URL","databaseName":"genesis_app","logicalSchemas":["auth","research","collaboration","knowledge","orchestration","audit"],"isolatedFromTrueForgeDb":"trueforge"},"connectionIds":["C-01","C-02","C-03","C-04","C-05","C-06","C-07","C-08","C-09","C-10","C-11","C-12","C-13"],"implementedRoutes":["/health","/api/v1/meta/boundaries"]}
+SCI /health: {"status":"ok","service":"genesis-scientific","stage":"stage-1-foundation","contract_version":"1.0.0","python_version":"3.12.13"}
+SCI /contracts/status: {"contract_version":"1.0.0","python_version":"3.12.13","packages":{"fastapi":"0.168.0","pydantic":"2.14.4","numpy":"2.5.5","pandas":"3.1.2","scipy":"1.18.1","sympy":"1.14.0","matplotlib":"3.11.2"}}
+=== LEVEL 3 AUDIT COMPLETE ===

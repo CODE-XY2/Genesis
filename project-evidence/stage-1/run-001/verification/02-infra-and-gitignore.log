@@ -1,0 +1,9 @@
+=== Docker Compose Config Validation ===
+docker-compose.yml: VALID
+docker-compose.services.yml: VALID
+=== Gitignore Checks ===
+.gitignore:2:.env	.env
+.gitignore:3:.env.*	.env.local
+.gitignore:33:data/*	data/test.bin
+=== Gitignore Preserved Files ===
+All non-secret files NOT ignored (expected)

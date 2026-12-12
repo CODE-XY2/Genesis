@@ -1,0 +1,175 @@
+{
+  "agentId": "01m9kebahrjg9xtseyskanbxw2",
+  "sessionId": "01m9kebaj2k02g68yd36qw1yba",
+  "turnId": "01m9kebajg984xcfr5m6s5jsm1",
+  "eventTypes": [
+    "turn.created",
+    "model.message",
+    "model.message.delta",
+    "turn.done"
+  ],
+  "eventsCount": 98,
+  "finalText": "",
+  "parsedOutput": null,
+  "sampleEvents": [
+    {
+      "type": "turn.created",
+      "id": "01m9kebajg984xcfr5m6s5jsm1",
+      "turn_id": "01m9kebaj5ge78y0erney9tt89",
+      "previous_turn_id": null,
+      "input": [
+        {
+          "type": "user.message",
+          "content": "Return the verification JSON object now."
+        }
+      ],
+      "state": {
+        "status": "running"
+      },
+      "created_at": "2026-12-11T20:57:37.101Z",
+      "thread_id": null
+    },
+    {
+      "type": "model.message",
+      "thread_id": "main",
+      "created_at": "2026-12-11T20:57:37.106Z",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "model": {
+        "name": "ollama-local/qwen-3-5-4b",
+        "params": {
+          "max_tokens": 2048
+        }
+      }
+    },
+    {
+      "reasoning_content": "The",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main",
+      "created_at": "2026-12-11T20:57:40.540Z"
+    },
+    {
+      "reasoning_content": " user",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "reasoning_content": " is",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "reasoning_content": " asking",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "reasoning_content": " me",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "reasoning_content": " to",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "reasoning_content": " return",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "reasoning_content": " a",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "content": "\",\n  \"number\": 4",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "content": "2",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "content": "\n}",
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main"
+    },
+    {
+      "type": "model.message.delta",
+      "id": "01m9kebajj703a7nxetwkamejd",
+      "thread_id": "main",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 465,
+        "output_tokens": 117,
+        "cache_read_tokens": 0,
+        "input_tokens_breakdown": {
+          "harness": 213,
+          "skills": 0,
+          "instructions": 42,
+          "tool_definitions": 0,
+          "messages": 210
+        }
+      }
+    },
+    {
+      "type": "turn.done",
+      "id": "01m9kebh9cb3evb57vf0qxq93k",
+      "created_at": "2026-12-11T20:57:43.980Z",
+      "state": {
+        "status": "done",
+        "output": {
+          "reasoning_content": "The user is asking me to return a verification JSON object. Based on the system prompt, I need to output a specific JSON format:\n\n{\"status\":\"ok\",\"agent\":\"antigravity-process0-probe\",\"number\":42}\n\nThis appears to be a straightforward task where I should just follow the instructions in the user-instructions tag and return the specified JSON object without any markdown or extra prose.",
+          "content": "{\n  \"status\": \"ok\",\n  \"agent\": \"antigravity-process0-probe\",\n  \"number\": 42\n}",
+          "type": "model.message",
+          "id": "01m9kebajj703a7nxetwkamejd",
+          "created_at": "2026-12-11T20:57:43.976Z",
+          "thread_id": "main",
+          "finish_reason": "stop",
+          "usage": {
+            "input_tokens": 465,
+            "output_tokens": 117,
+            "cache_read_tokens": 0,
+            "input_tokens_breakdown": {
+              "harness": 213,
+              "skills": 0,
+              "instructions": 42,
+              "tool_definitions": 0,
+              "messages": 210
+            }
+          },
+          "model": {
+            "name": "ollama-local/qwen-3-5-4b",
+            "params": {
+              "max_tokens": 2048
+            }
+          }
+        },
+        "required_actions": [],
+        "completed_at": "2026-12-11T20:57:43.980Z",
+        "metrics": {
+          "total_input_tokens": 465,
+          "total_output_tokens": 117,
+          "total_tokens": 582,
+          "total_cache_read_tokens": 0,
+          "total_reasoning_tokens": 0
+        }
+      },
+      "thread_id": null
+    }
+  ]
+}

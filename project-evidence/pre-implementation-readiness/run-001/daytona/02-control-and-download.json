@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-11T21:24:26.182Z",
+  "sandboxCreated": {
+    "type": "sandbox.created",
+    "id": "01m9kfwavnvndxyhf9t52sxqzk",
+    "created_at": "2026-12-11T21:24:23.029Z",
+    "sandbox_id": "v1:daytona:default.bac95ebc-6aed-4fb4-b200-5e723f655c8c",
+    "thread_id": null
+  },
+  "toolResponse": {
+    "tool_call_id": "call_7xdlo5lm",
+    "content": "{\"success\":true,\"response\":{\"exitCode\":0,\"result\":\"Current Working Directory: /home/trueforge\\nPython Version: 3.13.15 (main, Aug 10 2026, 21:12:22) [GCC 12.2.0]\\nHostname: f9952104-0c1d-44fd-8256-9f1e5287de36\\nJSON file written successfully.\\nSHA256 digest: 6d03f46d5260f57496702bfeda75abc6fe237346f975330702ef978059596ef7\\n\\nFile exists and is readable: True\\n\"}}",
+    "type": "tool.response",
+    "id": "01m9kfwavt7znjnb8f950eywym",
+    "created_at": "2026-12-11T21:24:23.029Z",
+    "thread_id": "main"
+  },
+  "turnStatus": "done",
+  "output": "```sandbox_artifacts\n/tmp/p05_daytona_probe.json\n```",
+  "downloadHttpStatus": 200,
+  "downloadedText": "{\"ok\": true, \"source\": \"daytona\", \"value\": 1337}",
+  "downloadedSha256": "6d03f46d5260f57496702bfeda75abc6fe237346f975330702ef978059596ef7"
+}

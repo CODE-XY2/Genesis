@@ -1,0 +1,373 @@
+ Image pgvector/pgvector:pg17 Pulling 
+ Image redis:7-alpine Pulling 
+ 16cda2556898 Pulling fs layer 0B
+ e8978eba2bb2 Pulling fs layer 0B
+ 54abef31ddd9 Pulling fs layer 0B
+ 8fe75981dbac Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ fea5b91588ca Pulling fs layer 0B
+ fb602ba0b128 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 7372181ec109 Pulling fs layer 0B
+ cc4b164bad34 Pulling fs layer 0B
+ 48fb00926fe4 Pulling fs layer 0B
+ 26e61be0dfcc Pulling fs layer 0B
+ 9f6ae4f0c797 Pulling fs layer 0B
+ e5c042577bc7 Pulling fs layer 0B
+ 21efb633ce7d Pulling fs layer 0B
+ a0e16054135d Pulling fs layer 0B
+ 337781fe71b6 Pulling fs layer 0B
+ c2f2b177da61 Pulling fs layer 0B
+ d559d1e2afaf Pulling fs layer 0B
+ 36f158cd9d76 Pulling fs layer 0B
+ 005685b0ea94 Pulling fs layer 0B
+ 7f295e925ca2 Pulling fs layer 0B
+ fad1029379e4 Pulling fs layer 0B
+ 16cda2556898 Download complete 0B
+ e8978eba2bb2 Download complete 0B
+ 54abef31ddd9 Downloading 1.049MB
+ 54abef31ddd9 Downloading 1.049MB
+ 54abef31ddd9 Downloading 2.097MB
+ 54abef31ddd9 Downloading 3.146MB
+ 54abef31ddd9 Downloading 4.194MB
+ 8fe75981dbac Download complete 0B
+ 54abef31ddd9 Downloading 5.243MB
+ 54abef31ddd9 Downloading 6.291MB
+ 54abef31ddd9 Downloading 7.34MB
+ fb602ba0b128 Download complete 0B
+ 54abef31ddd9 Downloading 8.389MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 11.53MB
+ 54abef31ddd9 Download complete 0B
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ 9f6ae4f0c797 Downloading 1.049MB
+ fea5b91588ca Downloading 2.097MB
+ 9f6ae4f0c797 Downloading 1.049MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 3.146MB
+ 9f6ae4f0c797 Downloading 1.049MB
+ 9f6ae4f0c797 Downloading 1.049MB
+ fea5b91588ca Downloading 3.146MB
+ 9f6ae4f0c797 Downloading 3.146MB
+ 7372181ec109 Download complete 0B
+ fea5b91588ca Download complete 0B
+ 8fe75981dbac Extracting 1B
+ fb602ba0b128 Pull complete 0B
+ fea5b91588ca Pull complete 0B
+ 9f6ae4f0c797 Downloading 4.194MB
+ 8fe75981dbac Pull complete 0B
+ 54abef31ddd9 Extracting 1B
+ 9f6ae4f0c797 Downloading 5.243MB
+ 4f4fb700ef54 Pull complete 0B
+ 16cda2556898 Pull complete 0B
+ e8978eba2bb2 Pull complete 0B
+ 54abef31ddd9 Pull complete 0B
+ 9f6ae4f0c797 Download complete 0B
+ cc4b164bad34 Downloading 1.049MB
+ cc4b164bad34 Downloading 1.049MB
+ cc4b164bad34 Downloading 2.097MB
+ cc4b164bad34 Downloading 2.097MB
+ cc4b164bad34 Downloading 3.146MB
+ cc4b164bad34 Downloading 3.146MB
+ cc4b164bad34 Downloading 5.243MB
+ cc4b164bad34 Downloading 6.291MB
+ cc4b164bad34 Downloading 7.34MB
+ 21efb633ce7d Download complete 0B
+ cc4b164bad34 Downloading 7.34MB
+ cc4b164bad34 Download complete 0B
+ 48fb00926fe4 Downloading 1.049MB
+ e5c042577bc7 Download complete 0B
+ 48fb00926fe4 Downloading 1.049MB
+ 48fb00926fe4 Downloading 1.049MB
+ 48fb00926fe4 Downloading 3.146MB
+ 48fb00926fe4 Downloading 3.146MB
+ 48fb00926fe4 Downloading 4.194MB
+ 48fb00926fe4 Downloading 4.194MB
+ 48fb00926fe4 Downloading 5.243MB
+ a0e16054135d Download complete 0B
+ 48fb00926fe4 Downloading 6.291MB
+ 48fb00926fe4 Downloading 7.34MB
+ 48fb00926fe4 Downloading 9.437MB
+ 48fb00926fe4 Downloading 9.437MB
+ 48fb00926fe4 Downloading 10.49MB
+ 48fb00926fe4 Downloading 10.49MB
+ 48fb00926fe4 Downloading 10.49MB
+ 26e61be0dfcc Download complete 0B
+ 48fb00926fe4 Downloading 10.49MB
+ 48fb00926fe4 Downloading 12.58MB
+ 337781fe71b6 Downloading 1.049MB
+ 48fb00926fe4 Downloading 13.63MB
+ 337781fe71b6 Downloading 1.049MB
+ 48fb00926fe4 Downloading 14.68MB
+ 337781fe71b6 Downloading 1.049MB
+ 36f158cd9d76 Download complete 0B
+ 48fb00926fe4 Downloading 14.68MB
+ 337781fe71b6 Downloading 2.097MB
+ 48fb00926fe4 Downloading 15.73MB
+ 337781fe71b6 Downloading 3.146MB
+ 48fb00926fe4 Downloading 15.73MB
+ 337781fe71b6 Downloading 3.146MB
+ 48fb00926fe4 Downloading 15.73MB
+ 337781fe71b6 Downloading 4.194MB
+ 48fb00926fe4 Downloading 15.73MB
+ d559d1e2afaf Download complete 0B
+ 337781fe71b6 Downloading 4.194MB
+ 48fb00926fe4 Downloading 18.87MB
+ 48fb00926fe4 Downloading 18.87MB
+ 337781fe71b6 Downloading 5.243MB
+ 337781fe71b6 Downloading 5.243MB
+ 48fb00926fe4 Downloading 18.87MB
+ 337781fe71b6 Downloading 5.243MB
+ 48fb00926fe4 Downloading 19.92MB
+ 337781fe71b6 Downloading 5.243MB
+ 48fb00926fe4 Downloading 19.92MB
+ c2f2b177da61 Download complete 0B
+ 337781fe71b6 Downloading 6.291MB
+ 48fb00926fe4 Downloading 19.92MB
+ 337781fe71b6 Downloading 6.291MB
+ 48fb00926fe4 Downloading 20.97MB
+ 337781fe71b6 Downloading 6.291MB
+ 48fb00926fe4 Downloading 23.07MB
+ 48fb00926fe4 Downloading 23.07MB
+ 337781fe71b6 Downloading 7.34MB
+ 337781fe71b6 Downloading 7.34MB
+ 48fb00926fe4 Downloading 24.12MB
+ 337781fe71b6 Downloading 7.34MB
+ 48fb00926fe4 Downloading 24.12MB
+ 48fb00926fe4 Downloading 25.17MB
+ 337781fe71b6 Downloading 7.34MB
+ 337781fe71b6 Downloading 8.389MB
+ 48fb00926fe4 Downloading 27.26MB
+ 337781fe71b6 Downloading 9.437MB
+ 48fb00926fe4 Downloading 28.31MB
+ 337781fe71b6 Downloading 9.437MB
+ 48fb00926fe4 Downloading 29.36MB
+ 337781fe71b6 Downloading 9.437MB
+ 48fb00926fe4 Downloading 29.36MB
+ 337781fe71b6 Downloading 10.49MB
+ 48fb00926fe4 Download complete 0B
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 10.49MB
+ 48fb00926fe4 Extracting 1B
+ 005685b0ea94 Download complete 0B
+ 337781fe71b6 Downloading 11.53MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 11.53MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 11.53MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 11.53MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 11.53MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 12.58MB
+ fad1029379e4 Downloading 2.097MB
+ 48fb00926fe4 Extracting 1B
+ 7f295e925ca2 Download complete 0B
+ 337781fe71b6 Downloading 12.58MB
+ fad1029379e4 Downloading 2.097MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 12.58MB
+ fad1029379e4 Downloading 2.097MB
+ 48fb00926fe4 Extracting 1B
+ 337781fe71b6 Downloading 13.63MB
+ fad1029379e4 Downloading 4.194MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 14.68MB
+ fad1029379e4 Downloading 4.194MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 14.68MB
+ fad1029379e4 Downloading 5.256MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 15.73MB
+ fad1029379e4 Download complete 0B
+ a99ab7f50347 Download complete 0B
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 15.73MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 15.73MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 16.78MB
+ 48fb00926fe4 Extracting 2B
+ 4704a97c8705 Download complete 0B
+ Image redis:7-alpine Pulled 
+ 337781fe71b6 Downloading 16.78MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 16.78MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 17.83MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 17.83MB
+ 48fb00926fe4 Extracting 2B
+ 337781fe71b6 Downloading 18.87MB
+ 48fb00926fe4 Extracting 3B
+ 337781fe71b6 Downloading 18.87MB
+ 48fb00926fe4 Extracting 3B
+ 337781fe71b6 Downloading 18.87MB
+ a7d89ea93896 Download complete 0B
+ 7372181ec109 Pull complete 0B
+ 9f6ae4f0c797 Extracting 1B
+ 48fb00926fe4 Pull complete 0B
+ 337781fe71b6 Downloading 19.92MB
+ 9f6ae4f0c797 Pull complete 0B
+ 21efb633ce7d Pull complete 0B
+ cc4b164bad34 Extracting 1B
+ 337781fe71b6 Downloading 19.92MB
+ cc4b164bad34 Pull complete 0B
+ e5c042577bc7 Pull complete 0B
+ a0e16054135d Pull complete 0B
+ 26e61be0dfcc Pull complete 0B
+ 337781fe71b6 Downloading 20.97MB
+ 337781fe71b6 Downloading 20.97MB
+ 337781fe71b6 Downloading 20.97MB
+ 337781fe71b6 Downloading 22.02MB
+ 337781fe71b6 Downloading 22.02MB
+ 337781fe71b6 Downloading 23.07MB
+ 337781fe71b6 Downloading 24.12MB
+ 337781fe71b6 Downloading 24.12MB
+ 337781fe71b6 Downloading 25.17MB
+ 337781fe71b6 Downloading 26.21MB
+ 337781fe71b6 Downloading 26.21MB
+ 337781fe71b6 Downloading 27.26MB
+ 337781fe71b6 Downloading 28.31MB
+ 337781fe71b6 Downloading 29.36MB
+ 337781fe71b6 Downloading 29.36MB
+ 337781fe71b6 Downloading 30.41MB
+ 337781fe71b6 Downloading 31.46MB
+ 337781fe71b6 Downloading 32.51MB
+ 337781fe71b6 Downloading 33.55MB
+ 337781fe71b6 Downloading 34.6MB
+ 337781fe71b6 Downloading 35.65MB
+ 337781fe71b6 Downloading 36.7MB
+ 337781fe71b6 Downloading 36.7MB
+ 337781fe71b6 Downloading 38.8MB
+ 337781fe71b6 Downloading 39.85MB
+ 337781fe71b6 Downloading 40.89MB
+ 337781fe71b6 Downloading 40.89MB
+ 337781fe71b6 Downloading 41.94MB
+ 337781fe71b6 Downloading 42.99MB
+ 337781fe71b6 Downloading 45.09MB
+ 337781fe71b6 Downloading 46.14MB
+ 337781fe71b6 Downloading 46.14MB
+ 337781fe71b6 Downloading 48.23MB
+ 337781fe71b6 Downloading 49.28MB
+ 337781fe71b6 Downloading 49.28MB
+ 337781fe71b6 Downloading 51.38MB
+ 337781fe71b6 Downloading 52.43MB
+ 337781fe71b6 Downloading 52.43MB
+ 337781fe71b6 Downloading 52.43MB
+ 337781fe71b6 Downloading 53.48MB
+ 337781fe71b6 Downloading 53.48MB
+ 337781fe71b6 Downloading 55.57MB
+ 337781fe71b6 Downloading 55.57MB
+ 337781fe71b6 Downloading 57.67MB
+ 337781fe71b6 Downloading 58.72MB
+ 337781fe71b6 Downloading 59.77MB
+ 337781fe71b6 Downloading 59.77MB
+ 337781fe71b6 Downloading 59.77MB
+ 337781fe71b6 Downloading 62.91MB
+ 337781fe71b6 Downloading 63.96MB
+ 337781fe71b6 Downloading 66.06MB
+ 337781fe71b6 Downloading 66.06MB
+ 337781fe71b6 Downloading 67.11MB
+ 337781fe71b6 Downloading 68.16MB
+ 337781fe71b6 Downloading 70.25MB
+ 337781fe71b6 Downloading 71.3MB
+ 337781fe71b6 Downloading 71.3MB
+ 337781fe71b6 Downloading 72.35MB
+ 337781fe71b6 Downloading 72.35MB
+ 337781fe71b6 Downloading 75.5MB
+ 337781fe71b6 Downloading 75.5MB
+ 337781fe71b6 Downloading 75.5MB
+ 337781fe71b6 Downloading 77.59MB
+ 337781fe71b6 Downloading 77.59MB
+ 337781fe71b6 Downloading 78.64MB
+ 337781fe71b6 Downloading 80.74MB
+ 337781fe71b6 Downloading 82.84MB
+ 337781fe71b6 Downloading 83.89MB
+ 337781fe71b6 Downloading 84.93MB
+ 337781fe71b6 Downloading 85.98MB
+ 337781fe71b6 Downloading 87.03MB
+ 337781fe71b6 Downloading 87.03MB
+ 337781fe71b6 Downloading 89.13MB
+ 337781fe71b6 Downloading 90.18MB
+ 337781fe71b6 Downloading 91.23MB
+ 337781fe71b6 Downloading 92.27MB
+ 337781fe71b6 Downloading 92.27MB
+ 337781fe71b6 Downloading 94.37MB
+ 337781fe71b6 Downloading 95.42MB
+ 337781fe71b6 Downloading 96.47MB
+ 337781fe71b6 Downloading 96.47MB
+ 337781fe71b6 Downloading 97.52MB
+ 337781fe71b6 Downloading 99.61MB
+ 337781fe71b6 Downloading 100.7MB
+ 337781fe71b6 Downloading 100.7MB
+ 337781fe71b6 Downloading 101.7MB
+ 337781fe71b6 Downloading 103.8MB
+ 337781fe71b6 Downloading 104.9MB
+ 337781fe71b6 Downloading 105.9MB
+ 337781fe71b6 Downloading 107MB
+ 337781fe71b6 Downloading 108MB
+ 337781fe71b6 Downloading 108MB
+ 337781fe71b6 Downloading 109.1MB
+ 337781fe71b6 Downloading 110.1MB
+ 337781fe71b6 Downloading 111.1MB
+ 337781fe71b6 Downloading 112.2MB
+ 337781fe71b6 Downloading 113.2MB
+ 337781fe71b6 Downloading 114.3MB
+ 337781fe71b6 Downloading 115.3MB
+ 337781fe71b6 Downloading 116.4MB
+ 337781fe71b6 Downloading 116.4MB
+ 337781fe71b6 Downloading 116.4MB
+ 337781fe71b6 Downloading 117.4MB
+ 337781fe71b6 Downloading 117.4MB
+ 337781fe71b6 Downloading 118.8MB
+ 337781fe71b6 Download complete 0B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 337781fe71b6 Extracting 1B
+ 36f158cd9d76 Pull complete 0B
+ d559d1e2afaf Pull complete 0B
+ c2f2b177da61 Pull complete 0B
+ 005685b0ea94 Pull complete 0B
+ 7f295e925ca2 Pull complete 0B
+ fad1029379e4 Extracting 1B
+ 337781fe71b6 Pull complete 0B
+ fad1029379e4 Pull complete 0B
+ Image pgvector/pgvector:pg17 Pulled 
+ Network genesis_p05_infra_default Creating 
+ Volume genesis_p05_redisdata Creating 
+ Volume genesis_p05_pgdata Creating 
+ Volume genesis_p05_redisdata Creating 
+ Volume genesis_p05_pgdata Creating 
+ Network genesis_p05_infra_default Creating 
+ Volume genesis_p05_pgdata Created 
+ Volume genesis_p05_pgdata Created 
+ Volume genesis_p05_redisdata Created 
+ Volume genesis_p05_redisdata Created 
+ Network genesis_p05_infra_default Created 
+ Network genesis_p05_infra_default Created 
+ Container genesis_p05_redis Creating 
+ Container genesis_p05_postgres Creating 
+ Container genesis_p05_redis Created 
+ Container genesis_p05_postgres Created 
+ Container genesis_p05_redis Starting 
+ Container genesis_p05_postgres Starting 
+ Container genesis_p05_redis Started 
+ Container genesis_p05_postgres Started 
+ Container genesis_p05_postgres Waiting 
+ Container genesis_p05_redis Waiting 
+ Container genesis_p05_redis Healthy 
+ Container genesis_p05_postgres Healthy 
+NAME                   IMAGE                    COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+genesis_p05_postgres   pgvector/pgvector:pg17   "docker-entrypoint.s…"   postgres   5 seconds ago   Up 3 seconds (healthy)   127.0.0.1:55432->5432/tcp
+genesis_p05_redis      redis:7-alpine           "docker-entrypoint.s…"   redis      5 seconds ago   Up 3 seconds (healthy)   127.0.0.1:56379->6379/tcp

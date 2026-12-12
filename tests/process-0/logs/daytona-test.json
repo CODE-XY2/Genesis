@@ -1,0 +1,38 @@
+{
+  "qwen25Coder7bBehavior": "Emitted raw tool JSON text instead of structured tool_call; sandbox not triggered",
+  "qwen35Run": {
+    "sessionId": "01m9kemm1zrk4t17z13y3vd4b7",
+    "turnId": "01m9kemm27xzfdx90qfnq2hnrf",
+    "eventTypes": [
+      "turn.created",
+      "model.message",
+      "model.message.delta",
+      "sandbox.created",
+      "tool.response",
+      "turn.done"
+    ],
+    "sandboxCreatedEvent": {
+      "type": "sandbox.created",
+      "id": "01m9ken6c5pmkzj7xmt1vw9854",
+      "created_at": "2026-12-11T21:03:00.485Z",
+      "sandbox_id": "v1:daytona:default.8473ad73-32e8-4a7e-bb91-65dd059e0506",
+      "thread_id": null
+    },
+    "toolResponses": [
+      {
+        "tool_call_id": "call_1bqnfp35",
+        "content": "{\"success\":true,\"response\":{\"exitCode\":0,\"result\":\"Python version: 3.13.15 (main, Aug 10 2026, 21:12:22) [GCC 12.2.0]\\nHostname: df2c4eaa-6b5e-4135-9e15-6f83c546f69a\\n--------------------------------------------------\\nFile content: DAYTONA_PROCESS0_OK\\n\\n\\nCurrent datetime: 2026-12-11 21:03:00.357071\\n\"}}",
+        "type": "tool.response",
+        "id": "01m9ken6c8g15zbfwwsvcgzr4m",
+        "created_at": "2026-12-11T21:03:00.485Z",
+        "thread_id": "main"
+      }
+    ],
+    "turnStatus": "done",
+    "output": "Successfully executed the Python script in the sandbox environment:\n\n## Summary:\n- ✅ **File created**: `process0_daytona_test.txt` - contains \"DAYTONA_PROCESS0_OK\"\n- ✅ **Python version**: 3.13.15 (main, Aug 10 2026, 21:12:22) [GCC 12.2.0]\n- ✅ **Hostname**: df2c4eaa-6b5e-4135-9e15-6f83c546f69a\n- ✅ **File read back**: Content verified as \"DAYTONA_PROCESS0_OK\"\n\nThe script executed with exit code 0, confirming all operations completed successfully.",
+    "downloadResult": null,
+    "deleteSessionStatus": 204,
+    "postDeleteDownloadStatus": 404,
+    "error": null
+  }
+}

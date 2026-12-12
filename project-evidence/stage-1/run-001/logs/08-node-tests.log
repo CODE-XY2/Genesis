@@ -1,0 +1,18 @@
+npm notice run genesis-research-lab@0.1.0 test
+npm notice run node --test tests/stage-1/*.test.mjs
+✔ isolated git repository root matches genesis-research-lab (8.871708ms)
+✔ .gitignore excludes secrets, virtualenvs, and build artifacts while keeping templates (31.503625ms)
+✔ .env.example preserves mandatory invariants and contains no live secret patterns (0.244375ms)
+✔ @genesis/database enforces strictly 6 logical schemas and separates trueforge DB (0.2795ms)
+✔ @genesis/shared helpers enforce constants, hashing, opaque keys, and redaction (0.305292ms)
+✔ @genesis/contracts validates core envelopes and rejects unsafe NEWTON artifact paths (3.467166ms)
+✔ Hono @genesis/api exposes /health and /api/v1/meta/boundaries consistently (7.869583ms)
+✔ Stage 1 build outputs, JSON schema exports, and reference PDFs exist (0.07325ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.200167

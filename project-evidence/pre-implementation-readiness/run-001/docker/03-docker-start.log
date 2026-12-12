@@ -1,0 +1,30 @@
+=== Timestamp: 2026-12-11T21:17:14Z ===
+--- docker desktop start --help ---
+Usage:  docker desktop start
+
+Start Docker Desktop
+
+Options:
+  -d, --detach            Do not synchronously wait for the requested
+                          operation to complete.
+      --timeout seconds   Terminate the running command after the
+                          specified timeout with a non-zero exit code. A
+                          value of zero (the default) or -1 means no timeout.
+--- docker desktop start --detach ---
+Docker Desktop is already running
+poll #1 status=stopped
+poll #2 status=stopped
+poll #3 status=stopped
+poll #4 status=stopped
+poll #5 status=stopped
+poll #6 status=stopped
+--- docker desktop status ---
+Name                Value
+SessionID           c5ce2e53-ddf1-4ca0-b2c4-f9cca6913699
+Status              stopped
+--- docker info (short) ---
+29.8.0 | docker-desktop | linux/aarch64 | CPUs=10 Mem=8319504384
+--- docker ps ---
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+--- container test ---
+CONTAINER_OK

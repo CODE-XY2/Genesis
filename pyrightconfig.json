@@ -1,0 +1,19 @@
+{
+  "venvPath": "services/scientific",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "extraPaths": [
+    "services/scientific/src"
+  ],
+  "include": [
+    "services/scientific/src",
+    "tests"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/.venv",
+    "**/.next",
+    "**/dist",
+    "**/__pycache__"
+  ]
+}

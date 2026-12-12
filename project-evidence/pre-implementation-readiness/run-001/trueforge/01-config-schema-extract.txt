@@ -1,0 +1,146 @@
+standalone, appDataDirSuffix, appDataDir, port, host, shared, configuration, TrueForgeAuthMode, config_default;
+var init_config = __esm({
+  "src/config.ts"() {
+    "use strict";
+    init_redis();
+    DEFAULT_PORT = 8790;
+    DEFAULT_HOST = "localhost";
+    DEFAULT_MAX_REQUEST_BODY_BYTES = 30 * 1024 * 1024;
+    PACKAGE_ROOT2 = path2.resolve(path2.dirname(fileURLToPath2(import.meta.url)), "..");
+    LOCAL_EXECUTOR_ID = "local";
+    ENV_PATHS_APP_NAME = "trueforge";
+    DEFAULT_POSTGRES_USER = "trueforge";
+    DEFAULT_POSTGRES_PASSWORD = "trueforge";
+    DEFAULT_POSTGRES_DB = "trueforge";
+    DEFAULT_POSTGRES_HOST = "localhost";
+    DEFAULT_POSTGRES_PORT = 5432;
+    DEFAULT_POSTGRES_SCHEMA = "trueforge";
+    POSTGRES_SCHEMA_NAME_RE = /^[a-z_][a-z0-9_]{0,62}$/;
+    STANDALONE_TRUEFORGE_API_KEY = "trueforge-standalone";
+    DEFAULT_OIDC_USER_REFERENCE_CLAIM = "sub";
+    DEFAULT_OIDC_USER_DISPLAY_NAME_CLAIM = "name";
+    DEFAULT_OIDC_USER_ROLE_CLAIM = "groups";
+    DEFAULT_OIDC_ADMIN_ROLE_VALUE = "admin";
+    DEFAULT_OIDC_SCOPES = "openid,profile,email";
+    POSTGRES_SSL_MODES = ["disable", "prefer", "require", "verify-ca", "verify-full", "no-verify"];
+    routingText = (fallback) => z.string().trim().min(1).default(fallback);
+    ({ conversation, task } = DEFAULT_ROUTING_QUESTION);
+    TrueFoundryModelRoutingSchema = z.object({
+      /** The root thread's prompt; every field defaults on its own. */
+      conversation: z.object({
+        instructions: routingText(conversation.instructions),
+        categories: z.object({
+          basic: routingText(conversation.categories.basic),
+          standard: routingText(conversation.categories.standard),
+          advanced: routingText(conversation.categories.advanced),
+          frontier: routingText(conversation.categories.frontier)
+        }).strict().default(conversation.categories)
+      }).strict().default(conversation),
+      /** A subagent's prompt, without `frontier`. */
+      task: z.object({
+        instructions: routingText(task.instructions),
+        categories: z.object({
+          basic: routingText(task.categories.basic),
+          standard: routingText(task.categories.standard),
+          advanced: routingText(task.categories.advanced)
+        }).strict().default(task.categories)
+      }).strict().default(task),
+      /** How sure the decision model must be to move the root thread below the category it last ran on. */
+      move_down_confidence: z.number().min(0).max(1).default(DEFAULT_MOVE_DOWN_CONFIDENCE),
+      /** The decision model every tenant classifies with (`account/model`), called with `api_key`. */
+      decision_model: z.object({
+        name: z.string().min(1),
+        api_key: z.string().min(1),
+        base_url: z.url().optional()
+      }),
+      all_tenants: z.enum(["off", "on"]).default("off"),
+      tenants: z.record(z.string(), z.object({ enabled: z.enum(["off", "on"]).default("off") })).default({})
+    });
+    S3ConfigSchema = z.object({
+      bucket: z.string().min(1),
+      region: z.string().min(1).optional(),
+      /** Prepended to every object key; leading and trailing slashes are dropped. */
+      prefix: z.string().default("").transform((prefix) => prefix.replace(/^\/+|\/+$/g, "")),
+      /** S3-compatible endpoint (e.g. MinIO); uses path-style addressing when set. */
+      endpoint: z.url().optional(),
+      presign_ttl_seconds: z.number().int().positive().default(300)
+    }).strict();
+    ArtifactsConfigSchema = z.object({
+      tenants: z.record(z.string(), z.object({ enabled: z.enum(["off", "on"]).default("off") })),
+      /** Max files in one artifact version. */
+      max_files: z.number().int().positive().default(25),
+      /** Max total bytes in one artifact version. */
+      max_total_bytes: z.number().int().positive().default(25 * 1024 * 1024)
+    });
+    serverExecutionTimeoutSeconds = parsePositiveInt({
+      envKey: "SERVER_EXECUTION_TIMEOUT_SECONDS",
+      raw: getEnv("SERVER_EXECUTION_TIMEOUT_SECONDS"),
+      defaultValue: 3600
+    });
+    mcpRequestTimeoutMs = parsePositiveInt({
+      envKey: "MCP_REQUEST_TIMEOUT_MS",
+      raw: getEnv("MCP_REQUEST_TIMEOUT_MS"),
+      defaultValue: 2 * 60 * 1e3
+    });
+    standalone = parseBoolean({
+      envKey: "STANDALONE",
+      raw: getEnv("STANDALONE"),
+      defaultValue: true
+    });
+    appDataDirSuffix = getEnv("APP_DATA_DIR_SUFFIX", { defaultValue: "" }) ?? "";
+    appDataDir = envPaths(ENV_PATHS_APP_NAME, { suffix: appDataDirSuffix }).data;
+    port = parsePort(getEnv("PORT"));
+    host = getEnv("HOST", { defaultValue: DEFAULT_HOST }) ?? DEFAULT_HOST;
+    shared = {
+      LOG_LEVEL: getEnv("LOG_LEVEL", { defaultValue: "info" }) ?? "info",
+      ACCESS_LOGS: parseBoolean({ envKey: "ACCESS_LOGS", raw: getEnv("ACCESS_LOGS"), defaultValue: true }),
+      NODE_ENV: getEnv("NODE_ENV"),
+      PORT: port,
+      HOST: host,
+      EXECUTOR_ID: standalone ? LOCAL_EXECUTOR_ID : randomAlphanumeric(6),
+      SWAGGER_ENABLED: parseBoolean({ envKey: "SWAGGER_ENABLED", raw: getEnv("SWAGGER_ENABLED"), defaultValue: true }),
+      MODEL_CATALOG_PATH: resolveOptionalPathEnv("MODEL_CATALOG_PATH"),
+      MCP_CATALOG_PATH: resolveOptionalPathEnv("MCP_CATALOG_PATH"),
+      SKILL_CATALOG_PATH: resolveOptionalPathEnv("SKILL_CATALOG_PATH"),
+      SANDBOX_CATALOG_PATH: resolveOptionalPathEnv("SANDBOX_CATALOG_PATH"),
+      WEB_SEARCH_CATALOG_PATH: resolveOptionalPathEnv("WEB_SEARCH_CATALOG_PATH"),
+      MEMORY_CATALOG_PATH: resolveOptionalPathEnv("MEMORY_CATALOG_PATH"),
+      FRONTEND_DIR: resolveFrontendDir(),
+      MCP_TOOL_CALL_MAX_RESPONSE_BYTES: parsePositiveInt({
+        envKey: "MCP_TOOL_CALL_MAX_RESPONSE_BYTES",
+        raw: getEnv("MCP_TOOL_CALL_MAX_RESPONSE_BYTES"),
+        defaultValue: 50 * 1024 * 1024
+      }),
+      MCP_DCR_OAUTH_CLIENT_NAME: getEnv("MCP_DCR_OAUTH_CLIENT_NAME", { defaultValue: "truefoundry-harness" }) ?? "truefoundry-harness",
+      SANDBOX_FILE_MAX_BYTES_FOR_DOWNLOAD: parsePositiveInt({
+        envKey: "SANDBOX_FILE_MAX_BYTES_FOR_DOWNLOAD",
+        raw: getEnv("SANDBOX_FILE_MAX_BYTES_FOR_DOWNLOAD"),
+        defaultValue: 20971520
+      }),
+      SANDBOX_ENVIRONMENT_CPU_MAX: parsePositiveInt({
+        envKey: "SANDBOX_ENVIRONMENT_CPU_MAX",
+        raw: getEnv("SANDBOX_ENVIRONMENT_CPU_MAX"),
+        defaultValue: 4
+      }),
+      SANDBOX_ENVIRONMENT_MEMORY_GIB_MAX: parsePositiveInt({
+        envKey: "SANDBOX_ENVIRONMENT_MEMORY_GIB_MAX",
+        raw: getEnv("SANDBOX_ENVIRONMENT_MEMORY_GIB_MAX"),
+        defaultValue: 8
+      }),
+      SANDBOX_ENVIRONMENT_DISK_GIB_MAX: parsePositiveInt({
+        envKey: "SANDBOX_ENVIRONMENT_DISK_GIB_MAX",
+        raw: getEnv("SANDBOX_ENVIRONMENT_DISK_GIB_MAX"),
+        defaultValue: 10
+      }),
+      SANDBOX_ENVIRONMENT_BUILD_SCRIPT_MAX_LENGTH: parsePositiveInt({
+        envKey: "SANDBOX_ENVIRONMENT_BUILD_SCRIPT_MAX_LENGTH",
+        raw: getEnv("SANDBOX_ENVIRONMENT_BUILD_SCRIPT_MAX_LENGTH"),
+        defaultValue: 2e4
+      }),
+      LIST_EVENTS_PAGE_LIMIT_MAX: parsePositiveInt({
+        envKey: "LIST_EVENTS_PAGE_LIMIT_MAX",
+        raw: getEnv("LIST_EVENTS_PAGE_LIMIT_MAX"),
+        defaultValue: 500
+      }),
+      MAX_REQUEST_BODY_BYTES: parsePositiveInt({
+        envKey: "MAX_REQUEST_BO

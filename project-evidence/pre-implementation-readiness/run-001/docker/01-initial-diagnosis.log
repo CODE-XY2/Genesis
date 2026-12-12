@@ -1,0 +1,152 @@
+=== Timestamp: 2026-12-11T21:17:02Z ===
+--- docker --version ---
+Docker version 29.8.0, build 88096ef
+--- docker compose version ---
+Docker Compose version v5.5.1
+--- docker desktop status ---
+Name                Value
+Status              stopped
+SessionID           c5ce2e53-ddf1-4ca0-b2c4-f9cca6913699
+--- docker context ls ---
+NAME              DESCRIPTION                               DOCKER ENDPOINT                                         ERROR
+default           Current DOCKER_HOST based configuration   unix:///var/run/docker.sock                             
+desktop-linux *   Docker Desktop                            unix:///Users/siddharthwaikar/.docker/run/docker.sock   
+--- docker context show ---
+desktop-linux
+--- docker info ---
+Client:
+ Version:    29.8.0
+ Context:    desktop-linux
+ Debug Mode: false
+ Plugins:
+  agent: Docker AI Agent Runner (Docker Inc.)
+    Version:  v1.140.0
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-agent
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.31.0
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-ai
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.37.1
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.5.1
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-compose
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.0.47
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-debug
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  v0.4.4
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-desktop
+  dhi: CLI for managing Docker Hardened Images (Docker Inc.)
+    Version:  v0.0.7
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-dhi
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.31
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-extension
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.0
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-init
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.43.3
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-mcp
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.2.6
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-model
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.6.27
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-offload
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.2.2
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-pass
+  sandbox: "docker sandbox" is deprecated, use Docker Sandboxes instead (Docker Inc.)
+    Version:  v0.13.0
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-sandbox
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.24.0
+    Path:     /Users/siddharthwaikar/.docker/cli-plugins/docker-scout
+
+Server:
+ Containers: 1
+  Running: 0
+  Paused: 0
+  Stopped: 1
+ Images: 2
+ Server Version: 29.8.0
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Discovered Devices:
+  cdi: docker.com/gpu=webgpu
+ Swarm: inactive
+ Runtimes: runc io.containerd.runc.v2
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 1294c24a7da8e5a793ed378161673abe94118892
+ runc version: v1.5.1-0-g8f2685a4
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.12-linuxkit
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: aarch64
+ CPUs: 10
+ Total Memory: 7.748GiB
+ Name: docker-desktop
+ ID: 8ba09330-1d2a-44c5-ae63-63d77ce4312a
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Labels:
+  com.docker.desktop.address=unix:///Users/siddharthwaikar/Library/Containers/com.docker.docker/Data/docker-cli.sock
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+--- Applications check ---
+drwxr-xr-x@  3 siddharthwaikar  admin    96 Sep 17 14:24 Docker.app
+--- Socket check ---
+ls: /var/run/docker.sock: No such file or directory
+/Users/siddharthwaikar/.docker/:
+total 24
+drwxr-xr-x  16 siddharthwaikar  staff   512 Dec 12 02:41 .
+drwxr-x---+ 48 siddharthwaikar  staff  1536 Dec 12 02:22 ..
+-rw-------@  1 siddharthwaikar  staff    74 Oct  8 01:35 .token_seed
+-rw-------@  1 siddharthwaikar  staff     0 Oct  8 01:35 .token_seed.lock
+drwxr-xr-x   8 siddharthwaikar  staff   256 Sep 24 20:04 bin
+drwx------   9 siddharthwaikar  staff   288 Dec 12 02:40 buildx
+drwx------  17 siddharthwaikar  staff   544 Sep 24 20:04 cli-plugins
+drwxr-xr-x   4 siddharthwaikar  staff   128 Sep 24 20:04 completions
+-rw-r--r--@  1 siddharthwaikar  staff   353 Dec 12 02:40 config.json
+drwxr-xr-x   3 siddharthwaikar  staff    96 Sep 24 20:04 contexts
+-rw-r--r--@  1 siddharthwaikar  staff   124 Dec 12 02:41 daemon.json
+drwx------   4 siddharthwaikar  staff   128 Oct 23 16:29 desktop-build
+drwxr-xr-x@  7 siddharthwaikar  staff   224 Oct 23 16:30 mcp
+drwxr-xr-x   4 siddharthwaikar  staff   128 Sep 24 20:04 models
+drwx------   4 siddharthwaikar  staff   128 Sep 24 20:04 mutagen
+drwxr-xr-x   5 siddharthwaikar  staff   160 Dec 12 02:40 run
+
+/Users/siddharthwaikar/.docker/run/:
+total 0
+drwxr-xr-x   5 siddharthwaikar  staff  160 Dec 12 02:40 .
+drwxr-xr-x  16 siddharthwaikar  staff  512 Dec 12 02:41 ..
+srwxr-xr-x@  1 siddharthwaikar  staff    0 Dec 12 02:40 docker-proxy.sock
+srwxr-xr-x@  1 siddharthwaikar  staff    0 Dec 12 02:40 docker.sock
+srwxr-xr-x@  1 siddharthwaikar  staff    0 Dec 12 02:40 user-analytics.otlp.grpc.sock

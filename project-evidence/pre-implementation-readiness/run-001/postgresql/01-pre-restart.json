@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-11T21:18:59.681Z",
+  "postgres": {
+    "serverVersion": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "databaseCreated": "genesis_p05_db2",
+    "pgvector": {
+      "extname": "vector",
+      "extversion": "1.0.0"
+    },
+    "transactionCommit": {
+      "id": 1,
+      "label": "committed_row",
+      "dims": 1024
+    },
+    "rollbackVerified": true
+  },
+  "redis": {
+    "ping": "PONG",
+    "get": "GENESIS_P05_PERSIST_OK"
+  },
+  "bullmq": {
+    "okJobResult": {
+      "processed": true,
+      "value": 42
+    },
+    "retryRecoveredResult": {
+      "recovered": true,
+      "attempts": 2
+    },
+    "terminalFailureCaught": "Simulated terminal failure",
+    "completedCount": 2,
+    "failedEventsCount": 2
+  }
+}

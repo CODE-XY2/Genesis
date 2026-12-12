@@ -1,0 +1,181 @@
+MAX_REQUEST_BODY_BYTES: parsePositiveInt({
+        envKey: "MAX_REQUEST_BODY_BYTES",
+        raw: getEnv("MAX_REQUEST_BODY_BYTES"),
+        defaultValue: DEFAULT_MAX_REQUEST_BODY_BYTES
+      }),
+      GRACEFUL_TIMEOUT_SECONDS: parsePositiveInt({
+        envKey: "GRACEFUL_TIMEOUT_SECONDS",
+        raw: getEnv("GRACEFUL_TIMEOUT_SECONDS"),
+        defaultValue: 30
+      }),
+      SERVER_EXECUTION_TIMEOUT_SECONDS: serverExecutionTimeoutSeconds,
+      MAX_PARALLEL_SUB_AGENTS: parsePositiveInt({
+        envKey: "MAX_PARALLEL_SUB_AGENTS",
+        raw: getEnv("MAX_PARALLEL_SUB_AGENTS"),
+        defaultValue: DEFAULT_MAX_PARALLEL_SUB_AGENTS
+      }),
+      TURN_STREAM_TTL_SECONDS: parsePositiveInt({
+        envKey: "TURN_STREAM_TTL_SECONDS",
+        raw: getEnv("TURN_STREAM_TTL_SECONDS"),
+        defaultValue: serverExecutionTimeoutSeconds + 300
+      }),
+      TURN_STREAM_POST_COMPLETION_TTL_SECONDS: parsePositiveInt({
+        envKey: "TURN_STREAM_POST_COMPLETION_TTL_SECONDS",
+        raw: getEnv("TURN_STREAM_POST_COMPLETION_TTL_SECONDS"),
+        defaultValue: 300
+      }),
+      TURN_SUBSCRIBE_TIMEOUT_MS: parsePositiveInt({
+        envKey: "TURN_SUBSCRIBE_TIMEOUT_MS",
+        raw: getEnv("TURN_SUBSCRIBE_TIMEOUT_MS"),
+        defaultValue: 3e5
+      }),
+      TURN_PAUSED_KEEPALIVE_SECONDS: parsePositiveInt({
+        envKey: "TURN_PAUSED_KEEPALIVE_SECONDS",
+        raw: getEnv("TURN_PAUSED_KEEPALIVE_SECONDS"),
+        defaultValue: 300
+      }),
+      TURN_LOCK_ACQUIRE_TIMEOUT_MS: parseNonNegativeInt({
+        envKey: "TURN_LOCK_ACQUIRE_TIMEOUT_MS",
+        raw: getEnv("TURN_LOCK_ACQUIRE_TIMEOUT_MS"),
+        defaultValue: 0
+      }),
+      TURN_SSE_STREAM_WRITE_TIMEOUT_MS: parsePositiveInt({
+        envKey: "TURN_SSE_STREAM_WRITE_TIMEOUT_MS",
+        raw: getEnv("TURN_SSE_STREAM_WRITE_TIMEOUT_MS"),
+        defaultValue: 6e4
+      }),
+      REDIS_REQUEST_REPLY_TIMEOUT_MS: parsePositiveInt({
+        envKey: "REDIS_REQUEST_REPLY_TIMEOUT_MS",
+        raw: getEnv("REDIS_REQUEST_REPLY_TIMEOUT_MS"),
+        defaultValue: 6e4
+      }),
+      REDIS_REQUEST_REPLY_HEARTBEAT_INTERVAL_MS: parsePositiveInt({
+        envKey: "REDIS_REQUEST_REPLY_HEARTBEAT_INTERVAL_MS",
+        raw: getEnv("REDIS_REQUEST_REPLY_HEARTBEAT_INTERVAL_MS"),
+        defaultValue: 5e3
+      }),
+      REDIS_REQUEST_REPLY_REPLY_TTL_MS: parsePositiveInt({
+        envKey: "REDIS_REQUEST_REPLY_REPLY_TTL_MS",
+        raw: getEnv("REDIS_REQUEST_REPLY_REPLY_TTL_MS"),
+        defaultValue: 12e4
+      }),
+      REDIS_REQUEST_REPLY_POLL_INTERVAL_MS: parsePositiveInt({
+        envKey: "REDIS_REQUEST_REPLY_POLL_INTERVAL_MS",
+        raw: getEnv("REDIS_REQUEST_REPLY_POLL_INTERVAL_MS"),
+        defaultValue: 500
+      }),
+      PUBLIC_BASE_URL: parsePublicBaseUrl(getEnv("PUBLIC_BASE_URL", { defaultValue: "" })),
+      SERVER_URL: getEnv("SERVER_URL", { defaultValue: `http://localhost:${String(port)}` }) ?? `http://localhost:${String(port)}`,
+      TRUEFORGE_API_KEY: standalone ? getEnv("TRUEFORGE_API_KEY", { defaultValue: STANDALONE_TRUEFORGE_API_KEY }) ?? STANDALONE_TRUEFORGE_API_KEY : getEnv("TRUEFORGE_API_KEY", { required: true }) ?? "",
+      MTLS_ENABLED: parseBoolean({
+        envKey: "MTLS_ENABLED",
+        raw: getEnv("MTLS_ENABLED"),
+        defaultValue: false
+      }),
+      MTLS_CERTS_DIR: getEnv("MTLS_CERTS_DIR", { defaultValue: "/etc/tls" }) ?? "/etc/tls",
+      NETWORK_POLICY_ENABLED: parseBoolean({
+        envKey: "NETWORK_POLICY_ENABLED",
+        raw: getEnv("NETWORK_POLICY_ENABLED"),
+        defaultValue: true
+      }),
+      OUTBOUND_URL_ALLOWED_HOSTS: parseJsonStringArrayEnv({
+        envKey: "OUTBOUND_URL_ALLOWED_HOSTS",
+        raw: getEnv("OUTBOUND_URL_ALLOWED_HOSTS")
+      }),
+      OUTBOUND_URL_BLOCKED_HOSTS: parseJsonStringArrayEnv({
+        envKey: "OUTBOUND_URL_BLOCKED_HOSTS",
+        raw: getEnv("OUTBOUND_URL_BLOCKED_HOSTS")
+      }),
+      OUTBOUND_HTTP_CONNECT_TIMEOUT_MS: parsePositiveInt({
+        envKey: "OUTBOUND_HTTP_CONNECT_TIMEOUT_MS",
+        raw: getEnv("OUTBOUND_HTTP_CONNECT_TIMEOUT_MS"),
+        defaultValue: 5e3
+      }),
+      OUTBOUND_HTTP_HEADERS_TIMEOUT_MS: parsePositiveInt({
+        envKey: "OUTBOUND_HTTP_HEADERS_TIMEOUT_MS",
+        raw: getEnv("OUTBOUND_HTTP_HEADERS_TIMEOUT_MS"),
+        defaultValue: 5e3
+      }),
+      OUTBOUND_HTTP_BODY_TIMEOUT_MS: parsePositiveInt({
+        envKey: "OUTBOUND_HTTP_BODY_TIMEOUT_MS",
+        raw: getEnv("OUTBOUND_HTTP_BODY_TIMEOUT_MS"),
+        defaultValue: 5e3
+      }),
+      OUTBOUND_HTTP_MAX_RETRIES: parseNonNegativeInt({
+        envKey: "OUTBOUND_HTTP_MAX_RETRIES",
+        raw: getEnv("OUTBOUND_HTTP_MAX_RETRIES"),
+        defaultValue: 2
+      }),
+      MODEL_HTTP_CONNECT_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MODEL_HTTP_CONNECT_TIMEOUT_MS",
+        raw: getEnv("MODEL_HTTP_CONNECT_TIMEOUT_MS"),
+        defaultValue: 5e3
+      }),
+      MODEL_HTTP_HEADERS_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MODEL_HTTP_HEADERS_TIMEOUT_MS",
+        raw: getEnv("MODEL_HTTP_HEADERS_TIMEOUT_MS"),
+        defaultValue: 2e4
+      }),
+      MODEL_HTTP_BODY_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MODEL_HTTP_BODY_TIMEOUT_MS",
+        raw: getEnv("MODEL_HTTP_BODY_TIMEOUT_MS"),
+        defaultValue: 2 * 60 * 1e3
+      }),
+      MODEL_HTTP_MAX_RETRIES: parseNonNegativeInt({
+        envKey: "MODEL_HTTP_MAX_RETRIES",
+        raw: getEnv("MODEL_HTTP_MAX_RETRIES"),
+        defaultValue: 2
+      }),
+      MCP_REQUEST_TIMEOUT_MS: mcpRequestTimeoutMs,
+      MCP_CONNECT_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MCP_CONNECT_TIMEOUT_MS",
+        raw: getEnv("MCP_CONNECT_TIMEOUT_MS"),
+        defaultValue: 30 * 1e3
+      }),
+      MCP_HTTP_HEADERS_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MCP_HTTP_HEADERS_TIMEOUT_MS",
+        raw: getEnv("MCP_HTTP_HEADERS_TIMEOUT_MS"),
+        defaultValue: mcpRequestTimeoutMs
+      }),
+      MCP_HTTP_CONNECT_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MCP_HTTP_CONNECT_TIMEOUT_MS",
+        raw: getEnv("MCP_HTTP_CONNECT_TIMEOUT_MS"),
+        defaultValue: 5e3
+      }),
+      MCP_HTTP_BODY_TIMEOUT_MS: parsePositiveInt({
+        envKey: "MCP_HTTP_BODY_TIMEOUT_MS",
+        raw: getEnv("MCP_HTTP_BODY_TIMEOUT_MS"),
+        defaultValue: 30 * 60 * 1e3
+      }),
+      MCP_HTTP_MAX_RETRIES: parseNonNegativeInt({
+        envKey: "MCP_HTTP_MAX_RETRIES",
+        raw: getEnv("MCP_HTTP_MAX_RETRIES"),
+        defaultValue: 2
+      }),
+      SENTRY_ENABLED: parseBoolean({
+        envKey: "SENTRY_ENABLED",
+        raw: getEnv("SENTRY_ENABLED"),
+        defaultValue: false
+      }),
+      SENTRY_DSN: getEnv("SENTRY_DSN", { required: false }),
+      SENTRY_ADDITIONAL_TAGS: parseSentryAdditionalTags(getEnv("SENTRY_ADDITIONAL_TAGS", { required: false }))
+    };
+    configuration = standalone ? {
+      ...shared,
+      STANDALONE: true,
+      SQLITE_PATH: resolveSqlitePath(appDataDir),
+      LOCAL_SANDBOX_ROOT_PARENT: resolveLocalSandboxRootParent(appDataDir),
+      CODE_MODE_SOCKET_PARENT: resolveCodeModeSocketParent()
+    } : {
+      ...shared,
+      STANDALONE: false,
+      DATABASE_URL: resolvePostgresDatabaseUrl(),
+      DATABASE_SSL: resolvePostgresSsl(),
+      DATABASE_POOL_MAX: parsePositiveInt({
+        envKey: "DATABASE_POOL_MAX",
+        raw: getEnv("DATABASE_POOL_MAX"),
+        defaultValue: 10
+      }),
+      S3_CONFIG: parseS3Config(getEnv("S3_CONFIG", { required: false })),
+      ARTIFACTS: parseArtifactsConfig(getEnv("ARTIFACTS", { required: false })),
+      POSTGRES_STATEMENT_TIMEOUT_MS: parsePositive

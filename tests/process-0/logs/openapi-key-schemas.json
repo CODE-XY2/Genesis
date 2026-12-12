@@ -1,0 +1,589 @@
+{
+  "CreateAgentRequest": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "$ref": "#/components/schemas/ResourceName"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "manifest": {
+        "$ref": "#/components/schemas/AgentSpec"
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "manifest"
+    ],
+    "additionalProperties": false
+  },
+  "UpdateAgentRequest": {
+    "type": "object",
+    "properties": {
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "manifest": {
+        "$ref": "#/components/schemas/AgentSpec"
+      }
+    },
+    "required": [
+      "manifest"
+    ],
+    "additionalProperties": false
+  },
+  "AgentSpec": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "$ref": "#/components/schemas/ModelDefinition"
+      },
+      "instructions": {
+        "type": "string",
+        "description": "Optional system prompt — the agent's role, behavior, and constraints."
+      },
+      "messages": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/InitialUserMessage"
+        },
+        "description": "Optional initial user messages injected at the start of every session."
+      },
+      "mcp_servers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MCPServer"
+        },
+        "description": "Optional MCP servers attached by configured name."
+      },
+      "response_format": {
+        "$ref": "#/components/schemas/ResponseFormat"
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Skill"
+        },
+        "maxItems": 50,
+        "description": "Skills used in this agent."
+      },
+      "config": {
+        "$ref": "#/components/schemas/RuntimeConfig"
+      }
+    },
+    "required": [
+      "model"
+    ],
+    "description": "Complete agent definition used inline on a session or saved as a named agent."
+  },
+  "DynamicSubAgentsConfig": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Allow the agent to spawn dynamic subagents. Default: true."
+      }
+    },
+    "default": {
+      "enabled": true
+    }
+  },
+  "ResponseFormat": {
+    "oneOf": [
+      {
+        "$ref": "#/components/schemas/ResponseFormatText"
+      },
+      {
+        "$ref": "#/components/schemas/ResponseFormatJsonObject"
+      },
+      {
+        "$ref": "#/components/schemas/ResponseFormatJsonSchema"
+      }
+    ],
+    "discriminator": {
+      "propertyName": "type",
+      "mapping": {
+        "text": "#/components/schemas/ResponseFormatText",
+        "json_object": "#/components/schemas/ResponseFormatJsonObject",
+        "json_schema": "#/components/schemas/ResponseFormatJsonSchema"
+      }
+    }
+  },
+  "ResponseFormatJsonObject": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "json_object"
+        ],
+        "description": "Model must return a JSON object."
+      }
+    },
+    "required": [
+      "type"
+    ],
+    "additionalProperties": {},
+    "description": "JSON object response format. Extra provider fields are allowed."
+  },
+  "ResponseFormatJsonSchema": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "json_schema"
+        ],
+        "description": "Model must return JSON matching a schema."
+      },
+      "json_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Schema name sent to the provider."
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional schema description for the model."
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "JSON Schema object for the response."
+          },
+          "strict": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "When true, ask the provider to enforce the schema strictly."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {},
+        "description": "JSON Schema payload. Extra provider fields are allowed."
+      }
+    },
+    "required": [
+      "type",
+      "json_schema"
+    ],
+    "additionalProperties": {},
+    "description": "JSON Schema response format. Extra provider fields are allowed."
+  },
+  "MCPServer": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of a configured MCP server (Settings → Connectors)."
+      },
+      "enable_tools": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MCPServerToolSelector"
+        },
+        "default": [
+          "@all"
+        ],
+        "description": "Tools exposed to the agent: `@all`, `@read-only`, or literal tool names. Default: `[\"@all\"]`."
+      },
+      "disable_tools": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MCPServerToolSelector"
+        },
+        "default": [],
+        "description": "Tools subtracted from the enabled set. Default: none."
+      },
+      "preload_tools": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MCPServerToolSelector"
+        },
+        "default": [],
+        "description": "Tools loaded eagerly into context while the rest stay deferred. A non-empty list implies `preload: false`."
+      },
+      "require_approval_for_tools": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MCPServerApprovalToolSelector"
+        },
+        "default": [
+          "@write",
+          "@destructive"
+        ],
+        "description": "Tools that pause for human approval: `@all`, `@write`, `@destructive`, or literal names. Default: `[\"@write\", \"@destructive\"]`."
+      },
+      "preload": {
+        "type": "boolean",
+        "default": false,
+        "description": "When true, load all tool schemas upfront. Default: false (deferred discovery)."
+      }
+    },
+    "required": [
+      "name"
+    ]
+  },
+  "Skill": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9._\\-/:]+$",
+        "description": "Skill name."
+      },
+      "preload": {
+        "type": "boolean",
+        "default": false,
+        "description": "Inline SKILL.md into the prompt."
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "RuntimeConfig": {
+    "type": "object",
+    "properties": {
+      "iteration_limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 1024,
+        "default": 512,
+        "description": "Max agent-loop iterations per turn (1–1024). Default: 512."
+      },
+      "sandbox": {
+        "$ref": "#/components/schemas/SandboxConfig"
+      },
+      "dynamic_sub_agents": {
+        "$ref": "#/components/schemas/DynamicSubAgentsConfig"
+      },
+      "context_management": {
+        "$ref": "#/components/schemas/ContextManagementConfig"
+      },
+      "generative_ui": {
+        "$ref": "#/components/schemas/GenerativeUIConfig"
+      },
+      "ask_user_questions": {
+        "$ref": "#/components/schemas/AskUserQuestionsConfig"
+      },
+      "web_search": {
+        "$ref": "#/components/schemas/WebSearchConfig"
+      },
+      "memory": {
+        "$ref": "#/components/schemas/MemoryConfig"
+      }
+    },
+    "default": {
+      "iteration_limit": 512,
+      "sandbox": {
+        "enabled": false,
+        "file_downloads": true
+      },
+      "dynamic_sub_agents": {
+        "enabled": true
+      },
+      "context_management": {
+        "compaction": {
+          "enabled": true
+        },
+        "large_tool_response": {
+          "enabled": true
+        }
+      },
+      "generative_ui": {
+        "enabled": true
+      },
+      "ask_user_questions": {
+        "enabled": true
+      },
+      "web_search": {
+        "enabled": false
+      },
+      "memory": {
+        "enabled": false
+      }
+    }
+  },
+  "SandboxConfig": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "description": "Give the agent a sandbox. Required for skills and Code Mode."
+      },
+      "file_downloads": {
+        "type": "boolean",
+        "default": true,
+        "description": "Allow downloading agent-produced files via the turn download endpoint. Default: true."
+      },
+      "environment_name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of a configured sandbox environment to use. Required when sandbox is enabled and the provider supports environments."
+      }
+    },
+    "default": {
+      "enabled": false,
+      "file_downloads": true
+    },
+    "required": [
+      "enabled"
+    ]
+  },
+  "WebSearchConfig": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable built-in web search and fetch tools. Default: false (host must configure a provider)."
+      }
+    },
+    "default": {
+      "enabled": false
+    }
+  },
+  "CreateSessionRequest": {
+    "type": "object",
+    "properties": {
+      "agent": {
+        "$ref": "#/components/schemas/CreateSessionAgent"
+      },
+      "metadata": {
+        "$ref": "#/components/schemas/SessionMetadata"
+      }
+    },
+    "required": [
+      "agent"
+    ],
+    "additionalProperties": false
+  },
+  "CreateTurnRequest": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "user.message"
+              ],
+              "description": "User message input item."
+            },
+            "content": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/TextContent"
+                      },
+                      {
+                        "$ref": "#/components/schemas/FileContent"
+                      },
+                      {
+                        "$ref": "#/components/schemas/AttachArtifactContent"
+                      }
+                    ],
+                    "discriminator": {
+                      "propertyName": "type",
+                      "mapping": {
+                        "text": "#/components/schemas/TextContent",
+                        "file": "#/components/schemas/FileContent",
+                        "artifact": "#/components/schemas/AttachArtifactContent"
+                      }
+                    }
+                  }
+                }
+              ],
+              "description": "Plain string or structured text, file, or artifact content parts."
+            }
+          },
+          "required": [
+            "type",
+            "content"
+          ]
+        },
+        "minItems": 1,
+        "description": "User messages for this turn. At least one is required."
+      },
+      "previous_turn_id": {
+        "$ref": "#/components/schemas/PreviousTurnIdInput"
+      },
+      "stream": {
+        "type": "boolean",
+        "default": true,
+        "description": "When true (default), stream turn events as SSE. When false, return the running turn immediately."
+      }
+    },
+    "required": [
+      "input"
+    ]
+  },
+  "CreateTurnEventRequest": {
+    "type": "object",
+    "properties": {
+      "events": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TurnUserEventMessage"
+        },
+        "minItems": 1,
+        "description": "One or more user events."
+      }
+    },
+    "required": [
+      "events"
+    ]
+  },
+  "UserToolApprovalInputEvent": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "user.tool_approval"
+        ],
+        "description": "Client resume after tool.approval_required."
+      },
+      "thread_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Thread that owns the pending tool call."
+      },
+      "tool_call_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Tool call id being approved or denied."
+      },
+      "approval": {
+        "$ref": "#/components/schemas/ApprovalDecision"
+      }
+    },
+    "required": [
+      "type",
+      "thread_id",
+      "tool_call_id",
+      "approval"
+    ]
+  },
+  "RemoteMCPServerManifest": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "remote"
+        ]
+      },
+      "name": {
+        "$ref": "#/components/schemas/ResourceName"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "description": "MCP endpoint URL."
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Concise summary of what this MCP server provides."
+      },
+      "auth": {
+        "$ref": "#/components/schemas/MCPServerManifestAuth"
+      }
+    },
+    "required": [
+      "type",
+      "name",
+      "url",
+      "description"
+    ],
+    "additionalProperties": false
+  },
+  "TrueFoundryMCPServerManifest": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "truefoundry"
+        ]
+      },
+      "name": {
+        "$ref": "#/components/schemas/ResourceName"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "description": "Resolved AI Gateway proxy URL for this TrueFoundry-managed MCP server."
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Concise summary of what this MCP server provides."
+      },
+      "auth": {
+        "$ref": "#/components/schemas/MCPServerManifestAuth"
+      }
+    },
+    "required": [
+      "type",
+      "name",
+      "url",
+      "description"
+    ],
+    "additionalProperties": false
+  },
+  "CreateMCPServerRequest": {
+    "type": "object",
+    "properties": {
+      "manifest": {
+        "$ref": "#/components/schemas/MCPServerManifest"
+      }
+    },
+    "required": [
+      "manifest"
+    ],
+    "additionalProperties": false
+  },
+  "CatalogWebSearchProvider": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "parallel"
+        ],
+        "description": "Parallel web-search provider."
+      }
+    },
+    "required": [
+      "type"
+    ],
+    "additionalProperties": false
+  }
+}

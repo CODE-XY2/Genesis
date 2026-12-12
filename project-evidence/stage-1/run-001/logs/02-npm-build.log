@@ -1,0 +1,37 @@
+npm notice run genesis-research-lab@0.1.0 build
+npm notice run npm run build -w @genesis/shared && npm run build -w @genesis/contracts && npm run build -w @genesis/database && npm run build -w @genesis/api && npm run build -w @genesis/web
+npm notice run @genesis/shared@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/contracts@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/database@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/api@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/web@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 747ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 918ms
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  Finished TypeScript in 225ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+✓ Generating static pages using 4 workers (3/3) in 33ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+

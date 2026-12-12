@@ -1,0 +1,273 @@
+=== GIT ROOT & BRANCH ===
+/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+main
+=== COMMIT HISTORY (EXPECT EMPTY / UNBORN IF NO COMMITS YET) ===
+fatal: your current branch 'main' does not have any commits yet
+=== GIT STATUS SHORT ===
+?? .env.example
+?? .gitignore
+?? .nvmrc
+?? .vscode/settings.json
+?? README.md
+?? apps/api/package.json
+?? apps/api/src/app.ts
+?? apps/api/src/index.ts
+?? apps/api/tsconfig.json
+?? apps/web/components.json
+?? apps/web/next-env.d.ts
+?? apps/web/next.config.ts
+?? apps/web/package.json
+?? apps/web/postcss.config.mjs
+?? apps/web/src/app/globals.css
+?? apps/web/src/app/layout.tsx
+?? apps/web/src/app/page.tsx
+?? apps/web/src/lib/utils.ts
+?? apps/web/tsconfig.json
+?? data/.gitkeep
+?? docs/ARCHITECTURE_BASELINE.md
+?? docs/DEVELOPMENT_GUIDE.md
+?? docs/process-0/PROCESS_0_CAPABILITY_REPORT.md
+?? docs/reference-pdfs/Genesis_Research_Lab_Architecture_Memory_Handover.pdf
+?? docs/reference-pdfs/Genesis_Research_Lab_Frontend_Specification.pdf
+?? infra/database/migrations/.gitkeep
+?? infra/database/migrations/README.md
+?? infra/docker/docker-compose.services.yml
+?? infra/docker/docker-compose.yml
+?? infra/docker/init-databases.sql
+?? infra/redis/README.md
+?? infra/trueforge/README.md
+?? infra/trueforge/hosted.env.example
+?? package-lock.json
+?? package.json
+?? packages/contracts/package.json
+?? packages/contracts/src/index.ts
+?? packages/contracts/tsconfig.json
+?? packages/database/package.json
+?? packages/database/src/index.ts
+?? packages/database/tsconfig.json
+?? packages/shared/package.json
+?? packages/shared/src/index.ts
+?? packages/shared/tsconfig.json
+?? project-evidence/pre-implementation-readiness/run-001/REPORT.md
+?? project-evidence/pre-implementation-readiness/run-001/architecture-review/01-architecture-audit.md
+?? project-evidence/pre-implementation-readiness/run-001/collaboration/01-rbac-and-drizzle.json
+?? project-evidence/pre-implementation-readiness/run-001/daytona/01-trueforge-daytona-internals.txt
+?? project-evidence/pre-implementation-readiness/run-001/daytona/02-control-and-download.json
+?? project-evidence/pre-implementation-readiness/run-001/daytona/03-newton-mitigation-3runs.json
+?? project-evidence/pre-implementation-readiness/run-001/daytona/newton-run-1-artifact.json
+?? project-evidence/pre-implementation-readiness/run-001/daytona/newton-run-2-artifact.json
+?? project-evidence/pre-implementation-readiness/run-001/daytona/newton-run-3-artifact.json
+?? project-evidence/pre-implementation-readiness/run-001/daytona/run-newton-mitigation-3x.mjs
+?? project-evidence/pre-implementation-readiness/run-001/docker/01-initial-diagnosis.log
+?? project-evidence/pre-implementation-readiness/run-001/docker/02-docker-verify.log
+?? project-evidence/pre-implementation-readiness/run-001/docker/03-docker-start.log
+?? project-evidence/pre-implementation-readiness/run-001/docker/04-compose-up.log
+?? project-evidence/pre-implementation-readiness/run-001/environment-inventory/01-docker-to-ollama-and-uv.log
+?? project-evidence/pre-implementation-readiness/run-001/environment-inventory/02-env-and-config-audit.json
+?? project-evidence/pre-implementation-readiness/run-001/environment-inventory/03-final-recheck.json
+?? project-evidence/pre-implementation-readiness/run-001/environment-inventory/run-final-recheck.mjs
+?? project-evidence/pre-implementation-readiness/run-001/failures-and-fixes/01-failures-and-fixes.md
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/01-npm-versions-and-engines.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/02-nextjs-build.log
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/03-nextjs-e2e-contract.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/backend/package-lock.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/backend/package.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/backend/src/run-nextjs-e2e.ts
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/backend/src/shared-types.ts
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/backend/src/verify-boundaries.ts
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/backend/tsconfig.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/app/layout.tsx
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/app/page.tsx
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/next-env.d.ts
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/next.config.ts
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/package-lock.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/package.json
+?? project-evidence/pre-implementation-readiness/run-001/frontend-backend/web/tsconfig.json
+?? project-evidence/pre-implementation-readiness/run-001/infrastructure/.gitignore
+?? project-evidence/pre-implementation-readiness/run-001/infrastructure/docker-compose.yml
+?? project-evidence/pre-implementation-readiness/run-001/infrastructure/package-lock.json
+?? project-evidence/pre-implementation-readiness/run-001/infrastructure/package.json
+?? project-evidence/pre-implementation-readiness/run-001/infrastructure/verify-infra.mjs
+?? project-evidence/pre-implementation-readiness/run-001/mcp/01-streamable-http-mcp-contract.json
+?? project-evidence/pre-implementation-readiness/run-001/model-scheduler/01-global-queue-test.json
+?? project-evidence/pre-implementation-readiness/run-001/postgresql/01-pre-restart.json
+?? project-evidence/pre-implementation-readiness/run-001/postgresql/02-post-restart.json
+?? project-evidence/pre-implementation-readiness/run-001/python/01-python-ts-boundary.json
+?? project-evidence/pre-implementation-readiness/run-001/python/app.py
+?? project-evidence/pre-implementation-readiness/run-001/python/test-ts-to-py.mjs
+?? project-evidence/pre-implementation-readiness/run-001/qwen-coder/01-model-inspection.log
+?? project-evidence/pre-implementation-readiness/run-001/qwen-coder/02-direct-ollama-tests.json
+?? project-evidence/pre-implementation-readiness/run-001/qwen-coder/03-trueforge-comparison.json
+?? project-evidence/pre-implementation-readiness/run-001/qwen-coder/run-qwen-comparison.mjs
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/01-config-schema-extract.txt
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/02-hosted-config-schema.txt
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/03-load-configuration.txt
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/04-hosted-env-details.txt
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/05-hosted-env-tail.txt
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/06-hosted-mode-test.json
+?? project-evidence/pre-implementation-readiness/run-001/trueforge/test-hosted-mode.mjs
+?? project-evidence/roadmap/run-001/COMPONENT_AND_CONNECTION_MATRIX.md
+?? project-evidence/roadmap/run-001/DEVELOPMENT_CONTROL_AND_REPORTING_PROTOCOL.md
+?? project-evidence/roadmap/run-001/MASTER_PROJECT_BRIEF.md
+?? project-evidence/roadmap/run-001/MASTER_SYSTEM_ARCHITECTURE.md
+?? project-evidence/roadmap/run-001/OPEN_DECISIONS_AND_RISKS.md
+?? project-evidence/roadmap/run-001/REFERENCE_DOCUMENT_REQUIREMENTS.md
+?? project-evidence/roadmap/run-001/REPORT.md
+?? project-evidence/roadmap/run-001/SEVEN_STAGE_IMPLEMENTATION_ROADMAP.md
+?? project-evidence/roadmap/run-001/STAGE_DEPENDENCY_DIAGRAM.md
+?? project-evidence/stage-1/run-001/FINAL_STAGE_1_REPORT.md
+?? project-evidence/stage-1/run-001/inspection/01-initial-workspace-state.log
+?? project-evidence/stage-1/run-001/logs/01-npm-install.log
+?? project-evidence/stage-1/run-001/logs/02-npm-build.log
+?? project-evidence/stage-1/run-001/logs/03-typecheck.log
+?? project-evidence/stage-1/run-001/logs/04-lint.log
+?? project-evidence/stage-1/run-001/logs/05-contracts-export.log
+?? project-evidence/stage-1/run-001/logs/06-verify-env.log
+?? project-evidence/stage-1/run-001/logs/07-uv-sync.log
+?? project-evidence/stage-1/run-001/logs/08-node-tests.log
+?? project-evidence/stage-1/run-001/logs/09-python-tests.log
+?? project-evidence/stage-1/run-001/logs/10-bootstrap-check.log
+?? project-evidence/stage-1/run-001/logs/11-final-bootstrap-check.log
+?? project-evidence/stage-1/run-001/verification/01-reference-pdfs-sha256.log
+?? project-evidence/stage-1/run-001/verification/02-infra-and-gitignore.log
+?? project-evidence/stage-1/run-001/verification/03-level3-audit.log
+?? project-evidence/stage-1/run-001/verification/stage1-summary.json
+?? project-evidence/stage-1/run-002/logs/01-git-and-repo-audit.log
+?? pyrightconfig.json
+?? scripts/bootstrap-check.sh
+?? scripts/export-contract-schemas.mjs
+?? scripts/verify-env.mjs
+?? services/ingestion/README.md
+?? services/orchestrator/README.md
+?? services/scientific/pyproject.toml
+?? services/scientific/src/genesis_scientific/__init__.py
+?? services/scientific/src/genesis_scientific/app.py
+?? services/scientific/src/genesis_scientific/contracts.py
+?? services/scientific/uv.lock
+?? services/transcription/README.md
+?? tests/process-0/antigravity/probe-script.mjs
+?? tests/process-0/antigravity/probe.test.mjs
+?? tests/process-0/antigravity/sample-artifact.txt
+?? tests/process-0/logs/antigravity-capability.log
+?? tests/process-0/logs/approval-and-deepwiki-test.json
+?? tests/process-0/logs/daytona-test.json
+?? tests/process-0/logs/mcp-capability-test.json
+?? tests/process-0/logs/mcp-connectors-tools.json
+?? tests/process-0/logs/ollama-models-test.json
+?? tests/process-0/logs/openapi-key-schemas.json
+?? tests/process-0/logs/openapi.json
+?? tests/process-0/logs/sdk-code-snippets-sample.json
+?? tests/process-0/logs/skills-contents.json
+?? tests/process-0/logs/temp-agent-test.json
+?? tests/process-0/logs/trueforge-inventory.json
+?? tests/process-0/logs/web-search-comparison.json
+?? tests/stage-1/foundation.test.mjs
+?? tests/stage-1/test_scientific_foundation.py
+?? tsconfig.base.json
+=== GIT DIFF --CHECK ===
+git diff --check exit: 0
+=== NESTED .GIT SEARCH ===
+./.git
+=== PARENT CODEXBASE GIT CHECK ===
+/Users/siddharthwaikar/Personal/CodexBase
+?? genesis-research-lab/
+ .DS_Store                                          | Bin 10244 -> 14340 bytes
+ KICHDI                                             |   0
+ .../.agent/workflows/add-phase.md                  |  96 ----
+ .../CLPS Lunar Module/.agent/workflows/add-todo.md |  69 ---
+ .../.agent/workflows/audit-milestone.md            | 107 -----
+ .../.agent/workflows/check-todos.md                |  80 ----
+ .../.agent/workflows/complete-milestone.md         | 192 --------
+ .../CLPS Lunar Module/.agent/workflows/debug.md    | 262 -----------
+ .../.agent/workflows/discuss-phase.md              | 123 -----
+ .../CLPS Lunar Module/.agent/workflows/execute.md  | 415 -----------------
+ .../CLPS Lunar Module/.agent/workflows/help.md     |  96 ----
+ .../.agent/workflows/insert-phase.md               | 109 -----
+ .../CLPS Lunar Module/.agent/workflows/install.md  | 177 --------
+ .../.agent/workflows/list-phase-assumptions.md     |  82 ----
+ .../CLPS Lunar Module/.agent/workflows/map.md      | 419 -----------------
+ .../.agent/workflows/new-milestone.md              | 155 -------
+ .../.agent/workflows/new-project.md                | 368 ---------------
+ .../CLPS Lunar Module/.agent/workflows/pause.md    | 176 --------
+ .../.agent/workflows/plan-milestone-gaps.md        | 116 -----
+ .../CLPS Lunar Module/.agent/workflows/plan.md     | 440 ------------------
+ .../CLPS Lunar Module/.agent/workflows/progress.md |  90 ----
+ .../.agent/workflows/remove-phase.md               | 139 ------
+ .../.agent/workflows/research-phase.md             | 184 --------
+ .../CLPS Lunar Module/.agent/workflows/resume.md   | 131 ------
+ .../CLPS Lunar Module/.agent/workflows/sprint.md   | 192 --------
+ .../CLPS Lunar Module/.agent/workflows/update.md   | 201 ---------
+ .../CLPS Lunar Module/.agent/workflows/verify.md   | 289 ------------
+ .../.agent/workflows/web-search.md                 | 121 -----
+ .../.agent/workflows/whats-new.md                  |  80 ----
+ .../.agents/agents/gsd-debugger.md                 |  90 ----
+ .../.agents/agents/gsd-executor.md                 | 102 -----
+ .../.agents/agents/gsd-planner.md                  |  78 ----
+ .../.agents/agents/gsd-researcher.md               |  94 ----
+ .../.agents/agents/gsd-verifier.md                 |  89 ----
+ .../.agents/skills/codebase-mapper/SKILL.md        | 226 ----------
+ .../.agents/skills/context-compressor/SKILL.md     | 201 ---------
+ .../.agents/skills/context-fetch/SKILL.md          | 184 --------
+ .../.agents/skills/context-health-monitor/SKILL.md | 105 -----
+ .../.agents/skills/debugger/SKILL.md               | 273 -----------
+ .../.agents/skills/empirical-validation/SKILL.md   |  97 ----
+ .../.agents/skills/executor/SKILL.md               | 501 ---------------------
+ .../.agents/skills/plan-checker/SKILL.md           | 283 ------------
+ .../.agents/skills/planner/SKILL.md                | 485 --------------------
+ .../.agents/skills/subagent-delegation/SKILL.md    | 156 -------
+ .../.agents/skills/token-budget/SKILL.md           | 166 -------
+ .../.agents/skills/verifier/SKILL.md               | 421 -----------------
+ .../CLPS Lunar Module/.gemini/GEMINI.md            |  67 ---
+ .../.gsd/examples/cross-platform.md                |  99 ----
+ .../.gsd/examples/multi-wave-workflow.md           | 256 -----------
+ .../.gsd/examples/quick-reference.md               |  73 ---
+ .../.gsd/examples/workflow-example.md              | 139 ------
+ .../CLPS Lunar Module/.gsd/templates/DEBUG.md      | 123 -----
+ .../CLPS Lunar Module/.gsd/templates/PLAN.md       |  90 ----
+ .../CLPS Lunar Module/.gsd/templates/RESEARCH.md   |  75 ---
+ .../CLPS Lunar Module/.gsd/templates/SUMMARY.md    | 103 -----
+ .../CLPS Lunar Module/.gsd/templates/UAT.md        | 168 -------
+ .../.gsd/templates/VERIFICATION.md                 |  70 ---
+ .../.gsd/templates/architecture.md                 |  67 ---
+ .../CLPS Lunar Module/.gsd/templates/context.md    |  91 ----
+ .../CLPS Lunar Module/.gsd/templates/decisions.md  |  37 --
+ .../CLPS Lunar Module/.gsd/templates/discovery.md  | 122 -----
+ .../CLPS Lunar Module/.gsd/templates/journal.md    |  46 --
+ .../CLPS Lunar Module/.gsd/templates/milestone.md  |  91 ----
+ .../.gsd/templates/phase-summary.md                |  52 ---
+ .../CLPS Lunar Module/.gsd/templates/project.md    | 124 -----
+ .../.gsd/templates/requirements.md                 |  92 ----
+ .../CLPS Lunar Module/.gsd/templates/roadmap.md    | 103 -----
+ .../CLPS Lunar Module/.gsd/templates/spec.md       |  51 ---
+ .../CLPS Lunar Module/.gsd/templates/sprint.md     |  57 ---
+ .../CLPS Lunar Module/.gsd/templates/stack.md      |  62 ---
+ .../CLPS Lunar Module/.gsd/templates/state.md      |  92 ----
+ .../.gsd/templates/state_snapshot.md               | 132 ------
+ .../CLPS Lunar Module/.gsd/templates/todo.md       |  32 --
+ .../.gsd/templates/token_report.md                 |  79 ----
+ .../CLPS Lunar Module/.gsd/templates/user-setup.md | 116 -----
+ .../CLPS Lunar Module/GSD-STYLE.md                 | 274 -----------
+ .../CLPS Lunar Module/PROJECT_RULES.md             | 315 -------------
+ NASA Space App Challenge/CLPS Lunar Module/VERSION |   1 -
+ .../CLPS Lunar Module/adapters/CLAUDE.md           |  77 ----
+ .../CLPS Lunar Module/adapters/GEMINI.md           |  92 ----
+ .../CLPS Lunar Module/adapters/GPT_OSS.md          | 130 ------
+ .../CLPS Lunar Module/model_capabilities.yaml      | 108 -----
+ .../CLPS Lunar Module/scripts/search_repo.ps1      |  95 ----
+ .../CLPS Lunar Module/scripts/search_repo.sh       |  58 ---
+ .../CLPS Lunar Module/scripts/setup_search.ps1     |  97 ----
+ .../CLPS Lunar Module/scripts/setup_search.sh      | 103 -----
+ .../CLPS Lunar Module/scripts/validate-agents.ps1  | 124 -----
+ .../CLPS Lunar Module/scripts/validate-agents.sh   | 115 -----
+ .../CLPS Lunar Module/scripts/validate-all.ps1     |  62 ---
+ .../CLPS Lunar Module/scripts/validate-all.sh      |  56 ---
+ .../scripts/validate-encoding.ps1                  |  68 ---
+ .../CLPS Lunar Module/scripts/validate-encoding.sh |  56 ---
+ .../CLPS Lunar Module/scripts/validate-skills.ps1  |  68 ---
+ .../CLPS Lunar Module/scripts/validate-skills.sh   |  65 ---
+ .../scripts/validate-templates.ps1                 |  58 ---
+ .../scripts/validate-templates.sh                  |  58 ---
+ .../scripts/validate-workflows.ps1                 |  59 ---
+ .../scripts/validate-workflows.sh                  |  58 ---
+ TIFFINX                                            |   0
+ 99 files changed, 13366 deletions(-)

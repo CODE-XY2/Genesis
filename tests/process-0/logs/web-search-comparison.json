@@ -1,0 +1,36 @@
+[
+  {
+    "label": "builtin-web-search",
+    "turnStatus": "done",
+    "toolCallsCount": 0,
+    "toolCallNames": [],
+    "toolResponsesCount": 2,
+    "toolRespSnippets": [
+      {
+        "preview": "\"{\\\"hits\\\":[{\\\"title\\\":\\\"Specification - Model Context Protocol\\\",\\\"url\\\":\\\"https://modelcontextprotocol.io/specification\\\",\\\"snippet\\\":\\\"# Specification\\\\n\\\\nCopy page Copy page\\\\n\\\\nCopy page Copy page\\\\n\\\\n[Model Context Protocol](https://modelcon"
+      },
+      {
+        "preview": "\"{\\\"pages\\\":[{\\\"url\\\":\\\"https://modelcontextprotocol.io/specification\\\",\\\"title\\\":\\\"Specification - Model Context Protocol\\\",\\\"content\\\":\\\"# Specification\\\\n[Model Context Protocol](https://modelcontextprotocol.io/) (MCP) is an open protocol that ena"
+      }
+    ],
+    "outputPreview": "The official Model Context Protocol (MCP) specification is hosted at:  \n**https://modelcontextprotocol.io/specification**\n\nThis page contains the authoritative protocol requirements and references the TypeScript schema for implementation, which can be accessed via [https://github.com/modelcontextprotocol/specification/blob/main/schema/2026-07-28/sc",
+    "error": null
+  },
+  {
+    "label": "parallel-web-mcp",
+    "turnStatus": "done",
+    "toolCallsCount": 0,
+    "toolCallNames": [],
+    "toolResponsesCount": 2,
+    "toolRespSnippets": [
+      {
+        "preview": "\"{\\\"search_id\\\":\\\"search_40f2de8b132461da910436f2ef8f1e97\\\",\\\"results\\\":[{\\\"url\\\":\\\"https://modelcontextprotocol.io/specification\\\",\\\"title\\\":\\\"Specification - Model Context Protocol\\\",\\\"publish_date\\\":null,\\\"excerpts\\\":[\\\"# Specification\\\\n\\\\nCopy p"
+      },
+      {
+        "preview": "\"Content too big (26544 characters; this exceeds the 24000-character tool call response limit). To handle a large tool call it MUST do the following:\\n1. It MUST check whether a parameter can reduce the output size.\\n\\nPreview (first and last 100 cha"
+      }
+    ],
+    "outputPreview": "**Model Context Protocol (MCP) Specification:**\n\n1. The Model Context Protocol (MCP) is an open standard defined by Anthropic that enables LLM applications to reliably connect, share resources, and exchange data using a standardized protocol built on JSON-RPC 2.0 messaging patterns with flexible transport options like stdio and Streamable HTTP.\n\n2.",
+    "error": null
+  }
+]

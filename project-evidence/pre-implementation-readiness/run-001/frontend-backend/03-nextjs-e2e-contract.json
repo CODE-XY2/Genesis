@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-11T21:27:49.548Z",
+  "nextReady": true,
+  "nextPageStatus": 200,
+  "nextPageContainsHeading": true,
+  "corsAllowOrigin": "http://127.0.0.1:18873",
+  "createStatus": 201,
+  "persistedRow": {
+    "id": 4,
+    "project_id": "proj-alpha",
+    "title": "Live NextJS->Hono->PG",
+    "state": "running",
+    "created_at": "2026-12-11T21:27:49.536Z"
+  },
+  "errorStatus": 400,
+  "errorBody": {
+    "error": "Too small: expected string to have >=1 characters",
+    "code": "VALIDATION_ERROR"
+  },
+  "sseStatesConsumed": [
+    "running",
+    "paused",
+    "failed",
+    "completed"
+  ]
+}

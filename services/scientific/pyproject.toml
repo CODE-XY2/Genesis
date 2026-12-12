@@ -1,0 +1,29 @@
+[project]
+name = "genesis-scientific"
+version = "0.1.0"
+description = "Stage 1 scientific computation service foundation for Genesis Research Lab"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115.0",
+  "matplotlib>=3.10.0",
+  "numpy>=2.2.0",
+  "pandas>=2.2.0",
+  "pydantic>=2.10.0",
+  "scipy>=1.15.0",
+  "sympy>=1.13.0",
+  "uvicorn>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28.0",
+  "jsonschema>=4.23.0",
+  "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/genesis_scientific"]

@@ -1,0 +1,37 @@
+{
+  "drizzle": {
+    "insertedId": 1,
+    "selectedVectorDims": 1024,
+    "updatedState": "completed",
+    "rollbackConfirmed": true
+  },
+  "trueforgeSdkAgentsCount": 3,
+  "betterAuthInitialized": true,
+  "collabResults": {
+    "viewerReadAlpha": 200,
+    "viewerWriteDenied": 403,
+    "outsiderCrossProjectDenied": 403,
+    "adminAuditAccess": 200,
+    "nonOwnerApproveDenied": 403,
+    "ownerApproveStatus": 200,
+    "researcherWriteAfterApproval": 201,
+    "invalidZodPayload": 400
+  },
+  "sseRawLines": [
+    "event: workflow.state",
+    "data: {\"id\":1,\"state\":\"running\",\"payload\":{\"ts\":\"2026-12-11T21:26:49.750Z\",\"state\":\"running\"}}",
+    "id: 1",
+    "",
+    "event: workflow.state",
+    "data: {\"id\":2,\"state\":\"paused\",\"payload\":{\"ts\":\"2026-12-11T21:26:49.751Z\",\"state\":\"paused\"}}",
+    "id: 2",
+    "",
+    "event: workflow.state",
+    "data: {\"id\":3,\"state\":\"failed\",\"payload\":{\"ts\":\"2026-12-11T21:26:49.752Z\",\"state\":\"failed\"}}",
+    "id: 3",
+    "",
+    "event: workflow.state",
+    "data: {\"id\":4,\"state\":\"completed\",\"payload\":{\"ts\":\"2026-12-11T21:26:49.753Z\",\"state\":\"completed\"}}",
+    "id: 4"
+  ]
+}

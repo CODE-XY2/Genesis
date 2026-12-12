@@ -1,0 +1,8 @@
+npm notice run genesis-research-lab@0.1.0 lint
+npm notice run npm run lint --workspaces --if-present
+npm notice run @genesis/api@0.1.0 lint
+npm notice run tsc --noEmit
+npm notice run @genesis/web@0.1.0 lint
+npm notice run @genesis/contracts@0.1.0 lint
+npm notice run @genesis/database@0.1.0 lint
+npm notice run @genesis/shared@0.1.0 lint

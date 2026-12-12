@@ -1,0 +1,17 @@
+=== OLLAMA :11434 TAGS ===
+['qwen3-embedding:0.6b', 'qwen2.5-coder:7b', 'qwen3.5:4b', 'gemma4:e4b']
+=== LOOPBACK API & SCIENTIFIC SMOKE TEST ===
+API /health: {"status":"ok","service":"@genesis/api","stage":"stage-1-foundation","contractVersion":"1.0.0","globalInferenceConcurrency":1}
+API /api/v1/meta/boundaries: {"stage":"stage-1-foundation","contractVersion":"1.0.0","globalInferenceConcurrency":1,"maxUploadFileBytes":52428800,"databaseBoundary":{"connectionStringEnvKey":"DATABASE_URL","databaseName":"genesis_app","logicalSchemas":["auth","research","collaboration","knowledge","orchestration","audit"],"isolatedFromTrueForgeDb":"trueforge"},"connectionIds":["C-01","C-02","C-03","C-04","C-05","C-06","C-07","C-08","C-09","C-10","C-11","C-12","C-13"],"implementedRoutes":["/health","/api/v1/meta/boundaries"]}
+SCI /health: {"status":"ok","service":"genesis-scientific","stage":"stage-1-foundation","contract_version":"1.0.0","python_version":"3.12.13"}
+SCI /contracts/status: {"contract_version":"1.0.0","python_version":"3.12.13","packages":{"fastapi":"0.168.0","pydantic":"2.14.4","numpy":"2.5.5","pandas":"3.1.2","scipy":"1.18.1","sympy":"1.14.0","matplotlib":"3.11.2"}}
+=== EXPORTED JSON SCHEMA FILES ===
+total 48
+drwxr-xr-x@ 8 siddharthwaikar  staff   256 Dec 12 10:37 .
+drwxr-xr-x@ 7 siddharthwaikar  staff   224 Dec 12 10:37 ..
+-rw-r--r--@ 1 siddharthwaikar  staff  3379 Dec 12 10:45 AgentHandoffEnvelope.schema.json
+-rw-r--r--@ 1 siddharthwaikar  staff  3065 Dec 12 10:45 AgentResultEnvelope.schema.json
+-rw-r--r--@ 1 siddharthwaikar  staff  1267 Dec 12 10:45 NewtonCodeArtifact.schema.json
+-rw-r--r--@ 1 siddharthwaikar  staff   529 Dec 12 10:45 ScientificAnalyzeRequest.schema.json
+-rw-r--r--@ 1 siddharthwaikar  staff   570 Dec 12 10:45 ScientificAnalyzeResponse.schema.json
+-rw-r--r--@ 1 siddharthwaikar  staff  1767 Dec 12 10:45 WorkflowSseEvent.schema.json

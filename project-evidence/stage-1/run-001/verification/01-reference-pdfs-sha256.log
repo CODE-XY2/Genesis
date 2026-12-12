@@ -1,0 +1,12 @@
+=== Reference PDF Verification ===
+3c7b1d8b79c72daa676b7b8ef0b3cdee58e25a86e578c261268d61c626f8420f  /Users/siddharthwaikar/Downloads/Genesis/Genesis_Research_Lab_Architecture_Memory_Handover.pdf
+3c7b1d8b79c72daa676b7b8ef0b3cdee58e25a86e578c261268d61c626f8420f  docs/reference-pdfs/Genesis_Research_Lab_Architecture_Memory_Handover.pdf
+b48b8453de9c5bd003b43fbcf836506b60ceb7c6cd8c86d565c9e78f58108b4d  /Users/siddharthwaikar/Downloads/Genesis/Genesis_Research_Lab_Frontend_Specification.pdf
+b48b8453de9c5bd003b43fbcf836506b60ceb7c6cd8c86d565c9e78f58108b4d  docs/reference-pdfs/Genesis_Research_Lab_Frontend_Specification.pdf
+total 5032
+-rw-r--r--@ 1 siddharthwaikar  staff    73K Dec 12 10:33 Genesis_Research_Lab_Architecture_Memory_Handover.pdf
+-rw-r--r--@ 1 siddharthwaikar  staff   2.4M Dec 12 10:33 Genesis_Research_Lab_Frontend_Specification.pdf
+kMDItemFSName        = "Genesis_Research_Lab_Architecture_Memory_Handover.pdf"
+kMDItemNumberOfPages = 15
+kMDItemFSName        = "Genesis_Research_Lab_Frontend_Specification.pdf"
+kMDItemNumberOfPages = 20

@@ -1,0 +1,49 @@
+=== UV LOCK CHECK ===
+Resolved 43 packages in 8ms
+Would use project environment at: .venv
+Resolved 43 packages in 2ms
+Checked 42 packages in 4ms
+Would make no changes
+=== FASTAPI/STARLETTE TESTCLIENT DEPRECATION SOURCE ===
+from __future__ import annotations
+
+import contextlib
+import inspect
+import json
+import math
+import warnings
+from collections.abc import Awaitable, Callable, Generator, Iterable, Mapping, Sequence
+from concurrent.futures import Future, wait as wait_futures
+from contextlib import AbstractContextManager
+from types import GeneratorType
+from typing import TYPE_CHECKING, Any, Literal, Self, TypedDict, TypeGuard, cast
+from urllib.parse import unquote, urljoin
+
+import anyio
+import anyio.abc
+import anyio.from_thread
+from anyio.streams.stapled import StapledObjectStream
+
+from starlette._utils import is_async_callable
+from starlette.exceptions import StarletteDeprecationWarning
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+from starlette.websockets import WebSocketDisconnect
+
+if TYPE_CHECKING:
+    import httpx2 as httpx
+else:
+    try:
+        import httpx2 as httpx
+    except ModuleNotFoundError:  # pragma: no cover
+        try:
+            import httpx
+        except ModuleNotFoundError:
+            raise RuntimeError(
+                "The starlette.testclient module requires the httpx2 package to be installed.\n"
+                "You can install this with:\n"
+                "    $ pip install httpx2\n"
+            ) from None
+        else:
+            warnings.warn(
+=== INSTALLED FASTAPI / STARLETTE / HTTPX VERSIONS ===
+{'fastapi': '0.168.0', 'starlette': '1.10.0', 'httpx': '0.29.0', 'pydantic': '2.14.4', 'jsonschema': '4.26.0'}

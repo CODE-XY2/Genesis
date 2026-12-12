@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+:root {
+  --genesis-bg: #080b0a;
+  --genesis-surface: #131917;
+  --genesis-surface-elevated: #19221f;
+  --genesis-border: #22302b;
+  --genesis-accent: #28c76f;
+  --genesis-text: #eef4f1;
+  --genesis-muted: #93a39b;
+}
+
+body {
+  background-color: var(--genesis-bg);
+  color: var(--genesis-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

@@ -1,0 +1,212 @@
+=== Timestamp: 2026-12-12T05:02:39Z ===
+--- Workspace PWD ---
+/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+--- Existing Tree (excluding node_modules/.venv/.next) ---
+.
+./docs
+./docs/process-0
+./docs/process-0/PROCESS_0_CAPABILITY_REPORT.md
+./project-evidence
+./project-evidence/pre-implementation-readiness
+./project-evidence/pre-implementation-readiness/run-001
+./project-evidence/pre-implementation-readiness/run-001/REPORT.md
+./project-evidence/pre-implementation-readiness/run-001/architecture-review
+./project-evidence/pre-implementation-readiness/run-001/collaboration
+./project-evidence/pre-implementation-readiness/run-001/daytona
+./project-evidence/pre-implementation-readiness/run-001/docker
+./project-evidence/pre-implementation-readiness/run-001/environment-inventory
+./project-evidence/pre-implementation-readiness/run-001/failures-and-fixes
+./project-evidence/pre-implementation-readiness/run-001/frontend-backend
+./project-evidence/pre-implementation-readiness/run-001/infrastructure
+./project-evidence/pre-implementation-readiness/run-001/mcp
+./project-evidence/pre-implementation-readiness/run-001/model-scheduler
+./project-evidence/pre-implementation-readiness/run-001/ollama
+./project-evidence/pre-implementation-readiness/run-001/postgresql
+./project-evidence/pre-implementation-readiness/run-001/python
+./project-evidence/pre-implementation-readiness/run-001/qwen-coder
+./project-evidence/pre-implementation-readiness/run-001/redis
+./project-evidence/pre-implementation-readiness/run-001/trueforge
+./project-evidence/roadmap
+./project-evidence/roadmap/run-001
+./project-evidence/roadmap/run-001/COMPONENT_AND_CONNECTION_MATRIX.md
+./project-evidence/roadmap/run-001/DEVELOPMENT_CONTROL_AND_REPORTING_PROTOCOL.md
+./project-evidence/roadmap/run-001/MASTER_PROJECT_BRIEF.md
+./project-evidence/roadmap/run-001/MASTER_SYSTEM_ARCHITECTURE.md
+./project-evidence/roadmap/run-001/OPEN_DECISIONS_AND_RISKS.md
+./project-evidence/roadmap/run-001/REFERENCE_DOCUMENT_REQUIREMENTS.md
+./project-evidence/roadmap/run-001/REPORT.md
+./project-evidence/roadmap/run-001/SEVEN_STAGE_IMPLEMENTATION_ROADMAP.md
+./project-evidence/roadmap/run-001/STAGE_DEPENDENCY_DIAGRAM.md
+./project-evidence/stage-1
+./project-evidence/stage-1/run-001
+./project-evidence/stage-1/run-001/inspection
+./project-evidence/stage-1/run-001/logs
+./project-evidence/stage-1/run-001/verification
+./tests
+./tests/process-0
+./tests/process-0/antigravity
+./tests/process-0/antigravity/probe-script.mjs
+./tests/process-0/antigravity/probe.test.mjs
+./tests/process-0/antigravity/sample-artifact.txt
+./tests/process-0/logs
+./tests/process-0/logs/antigravity-capability.log
+./tests/process-0/logs/approval-and-deepwiki-test.json
+./tests/process-0/logs/daytona-test.json
+./tests/process-0/logs/mcp-capability-test.json
+./tests/process-0/logs/mcp-connectors-tools.json
+./tests/process-0/logs/ollama-models-test.json
+./tests/process-0/logs/openapi-key-schemas.json
+./tests/process-0/logs/openapi.json
+./tests/process-0/logs/sdk-code-snippets-sample.json
+./tests/process-0/logs/skills-contents.json
+./tests/process-0/logs/temp-agent-test.json
+./tests/process-0/logs/trueforge-inventory.json
+./tests/process-0/logs/web-search-comparison.json
+--- Git Root Check (workspace & parent) ---
+/Users/siddharthwaikar/Personal/CodexBase
+MM .DS_Store
+A  "Crack a case/.DS_Store"
+A  "Crack a case/PPT/Copy of case verse.pdf"
+Mm KICHDI
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/add-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/add-todo.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/audit-milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/check-todos.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/complete-milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/debug.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/discuss-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/execute.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/help.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/insert-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/install.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/list-phase-assumptions.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/map.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/new-milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/new-project.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/pause.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/plan-milestone-gaps.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/plan.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/progress.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/remove-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/research-phase.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/resume.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/sprint.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/update.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/verify.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/web-search.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agent/workflows/whats-new.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/agents/gsd-debugger.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/agents/gsd-executor.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/agents/gsd-planner.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/agents/gsd-researcher.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/agents/gsd-verifier.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/codebase-mapper/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/context-compressor/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/context-fetch/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/context-health-monitor/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/debugger/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/empirical-validation/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/executor/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/plan-checker/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/planner/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/subagent-delegation/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/token-budget/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.agents/skills/verifier/SKILL.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gemini/GEMINI.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/examples/cross-platform.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/examples/multi-wave-workflow.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/examples/quick-reference.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/examples/workflow-example.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/DEBUG.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/PLAN.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/RESEARCH.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/SUMMARY.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/UAT.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/VERIFICATION.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/architecture.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/context.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/decisions.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/discovery.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/journal.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/milestone.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/phase-summary.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/project.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/requirements.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/roadmap.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/spec.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/sprint.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/stack.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/state.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/state_snapshot.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/todo.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/token_report.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/.gsd/templates/user-setup.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/GSD-STYLE.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/PROJECT_RULES.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/VERSION"
+AD "NASA Space App Challenge/CLPS Lunar Module/adapters/CLAUDE.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/adapters/GEMINI.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/adapters/GPT_OSS.md"
+AD "NASA Space App Challenge/CLPS Lunar Module/model_capabilities.yaml"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/search_repo.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/search_repo.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/setup_search.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/setup_search.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-agents.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-agents.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-all.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-all.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-encoding.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-encoding.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-skills.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-skills.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-templates.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-templates.sh"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-workflows.ps1"
+AD "NASA Space App Challenge/CLPS Lunar Module/scripts/validate-workflows.sh"
+Am TIFFINX
+?? "NASA Space App Challenge/.DS_Store"
+?? "NASA Space App Challenge/CLPS Lunar Module/.gitignore"
+?? "NASA Space App Challenge/CLPS Lunar Module/CLPS_Luna_Browser.pdf"
+?? "NASA Space App Challenge/CLPS Lunar Module/Documentation.pdf"
+?? "NASA Space App Challenge/CLPS Lunar Module/Login_IDs.md"
+?? "NASA Space App Challenge/CLPS Lunar Module/Readme.md"
+?? "NASA Space App Challenge/CLPS Lunar Module/Report.pdf"
+?? "NASA Space App Challenge/CLPS Lunar Module/assets/"
+?? "NASA Space App Challenge/CLPS Lunar Module/backend/"
+?? "NASA Space App Challenge/CLPS Lunar Module/data/"
+?? "NASA Space App Challenge/CLPS Lunar Module/docs/"
+?? "NASA Space App Challenge/CLPS Lunar Module/firmware/"
+?? "NASA Space App Challenge/CLPS Lunar Module/frontend/"
+?? "NASA Space App Challenge/CLPS Lunar Module/run_clps.sh"
+?? "NASA Space App Challenge/Docs/"
+?? genesis-research-lab/
+origin	https://github.com/SidzArt/CodexBase.git (fetch)
+origin	https://github.com/SidzArt/CodexBase.git (push)
+e6728e8 first commit
+bbaad5e Final Prototype
+ls: /Users/siddharthwaikar/Personal/CodexBase/.gitignore: No such file or directory
+--- Tools ---
+v26.9.0
+12.2.3
+git version 2.55.0
+uv 0.12.1 (329541a50 2026-07-31 aarch64-apple-darwin)
+Python 3.9.6
+Docker version 29.8.0, build 88096ef
+Docker Compose version v5.5.1
+ollama version is 0.40.16
+--- Docker State ---
+ServerVersion=29.8.0 Context=docker-desktop OS=linux/aarch64
+CONTAINER ID   NAMES           IMAGE                    STATUS
+63ba3b8c6184   campusmind-db   pgvector/pgvector:pg16   Exited (0) 2 months ago
+DRIVER    VOLUME NAME
+local     518abe8cc9275f9be70022830d5499afb6424d913fcc692cfdbd5d77813002cd
+--- Reference PDFs SHA-256 ---
+--- TrueForge & Ollama Health ---
+{"status":"ok","version":"0.189.0"}
+Ollama models: [
+  'qwen3-embedding:0.6b',
+  'qwen2.5-coder:7b',
+  'qwen3.5:4b',
+  'gemma4:e4b'
+]

@@ -1,0 +1,41 @@
+{
+  "maxSimultaneous": 1,
+  "jobsCount": 5,
+  "executionOrder": [
+    {
+      "jobType": "qwen3.5_chat",
+      "enqueuedAt": 1797024409787,
+      "startedAt": 1797024409796,
+      "finishedAt": 1797024409877,
+      "waitMs": 9
+    },
+    {
+      "jobType": "qwen2.5_coder",
+      "enqueuedAt": 1797024409787,
+      "startedAt": 1797024409883,
+      "finishedAt": 1797024409964,
+      "waitMs": 96
+    },
+    {
+      "jobType": "gemma4_analysis",
+      "enqueuedAt": 1797024409787,
+      "startedAt": 1797024409966,
+      "finishedAt": 1797024410047,
+      "waitMs": 179
+    },
+    {
+      "jobType": "qwen3_embedding",
+      "enqueuedAt": 1797024409787,
+      "startedAt": 1797024410050,
+      "finishedAt": 1797024410131,
+      "waitMs": 263
+    },
+    {
+      "jobType": "audio_transcription",
+      "enqueuedAt": 1797024409787,
+      "startedAt": 1797024410135,
+      "finishedAt": 1797024410216,
+      "waitMs": 348
+    }
+  ]
+}

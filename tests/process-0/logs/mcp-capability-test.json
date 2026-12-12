@@ -1,0 +1,68 @@
+{
+  "stdioResult": [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "process0-local-probe",
+          "version": "0.0.1"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "name": "process0_ping",
+            "description": "Harmless Process 0 test tool that echoes a message.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "echo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "echo"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"echo\":\"hello-stdio\",\"server\":\"process0-local-probe\"}"
+          }
+        ]
+      }
+    }
+  ],
+  "ephemeralHttpPort": 58765,
+  "trueforgeLocalRemoteMcpTest": {
+    "localhost": {
+      "registerStatus": 201,
+      "registerBody": "{\"data\":{\"name\":\"process0-http-localhost\",\"manifest\":{\"type\":\"remote\",\"name\":\"process0-http-localhost\",\"url\":\"http://localhost:58765/mcp\",\"description\":\"Temporary Process 0 localhost MCP connectivity probe\"},\"auth_status\":{\"status\":\"not_required\"}}}",
+      "toolsStatus": 200,
+      "toolsBody": "{\"data\":[{\"name\":\"process0_ping\",\"description\":\"Harmless Process 0 remote HTTP MCP test tool.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"echo\":{\"type\":\"string\"}},\"required\":[\"echo\"]},\"preload\":true}]}"
+    },
+    "loopback_ip": {
+      "registerStatus": 201,
+      "registerBody": "{\"data\":{\"name\":\"process0-http-loopback-ip\",\"manifest\":{\"type\":\"remote\",\"name\":\"process0-http-loopback-ip\",\"url\":\"http://127.0.0.1:58765/mcp\",\"description\":\"Temporary Process 0 localhost MCP connectivity probe\"},\"auth_status\":{\"status\":\"not_required\"}}}",
+      "toolsStatus": 200,
+      "toolsBody": "{\"data\":[{\"name\":\"process0_ping\",\"description\":\"Harmless Process 0 remote HTTP MCP test tool.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"echo\":{\"type\":\"string\"}},\"required\":[\"echo\"]},\"preload\":true}]}"
+    }
+  }
+}

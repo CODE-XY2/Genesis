@@ -1,0 +1,25 @@
+{
+  "data": {
+    "base_url": "http://localhost:8790",
+    "snippets": [
+      {
+        "label_name": "TypeScript",
+        "language": "typescript",
+        "icon": "https://assets.production.truefoundry.com/typescript.svg",
+        "sample_code": {
+          "stream": "// npm install @truefoundry/trueforge-sdk\nimport { TrueForge, TrueForgeApi, isEventDelta, mergeEventDelta } from \"@truefoundry/trueforge-sdk\";\n\nconst client = new TrueForge({\n  baseUrl: \"http://localhost:8790\",\n});\n\nconst { data: session } = await client.sessions.create({\n  agent: { name: \"genesis-academic-research-mcp\" },\n});\n\nconst events = new Map<string, TrueForgeApi.TurnStreamingEvent>();\n\nconst stream = await client.sessions.createTurnStream(session.id, {\n  input: [{ type: \"user.message\", content: \"Hello!\" }],\n});\n\nfor await (const event of stream) {\n  console.log(event);\n  if (isEventDelta(event)) {\n    const base = events.get(event.id);\n    if (base) mergeEventDelta(base, event);\n  } else {\n    events.set(event.id, event);\n  }\n}\n",
+          "non_stream": "// npm install @truefoundry/trueforge-sdk\nimport { TrueForge } from \"@truefoundry/trueforge-sdk\";\n\nconst client = new TrueForge({\n  baseUrl: \"http://localhost:8790\",\n});\n\nconst { data: session } = await client.sessions.create({\n  agent: { name: \"genesis-academic-research-mcp\" },\n});\n\nconst { data: turn } = await client.sessions.createTurn(session.id, {\n  input: [{ type: \"user.message\", content: \"Hello!\" }],\n});\n\nconsole.log(turn.id, turn.state);\n\n// Call getTurn to read check turn state.\nconst { data: latest } = await client.sessions.getTurn(session.id, turn.id);\nconsole.log(latest.state);\n"
+        }
+      },
+      {
+        "label_name": "Python",
+        "language": "python",
+        "icon": "https://assets.production.truefoundry.com/python.svg",
+        "sample_code": {
+          "stream": "# pip install trueforge-sdk\nfrom trueforge_sdk import TrueForge\nfrom trueforge_sdk.events import is_event_delta, merge_event_delta\n\nclient = TrueForge(\n    base_url=\"http://localhost:8790\",\n)\n\nsession = client.sessions.create(\n    agent={\"name\": \"genesis-academic-research-mcp\"},\n)\n\nevents = {}\n\nwith client.sessions.create_turn_stream(\n    session_id=session.data.id,\n    input=[{\"type\": \"user.message\", \"content\": \"Hello!\"}],\n) as stream:\n    for event in stream:\n        print(event)\n        if is_event_delta(event):\n            base = events.get(event.id)\n            if base is not None:\n                merge_event_delta(base, event)\n        else:\n            events[event.id] = event\n",
+          "non_stream": "# pip install trueforge-sdk\nfrom trueforge_sdk import TrueForge\n\nclient = TrueForge(\n    base_url=\"http://localhost:8790\",\n)\n\nsession = client.sessions.create(\n    agent={\"name\": \"genesis-academic-research-mcp\"},\n)\n\nturn = client.sessions.create_turn(\n    session_id=session.data.id,\n    input=[{\"type\": \"user.message\", \"content\": \"Hello!\"}],\n)\n\nprint(turn.data.id, turn.data.state)\n\n# Call get_turn to check turn state.\nlatest = client.sessions.get_turn(session_id=session.data.id, turn_id=turn.data.id)\nprint(latest.data.state)\n"
+        }
+      }
+    ]
+  }
+}

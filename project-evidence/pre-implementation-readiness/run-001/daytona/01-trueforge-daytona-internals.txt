@@ -1,0 +1,254 @@
+
+=== main.js :: download-sandbox-file ===
+ a: RequestErrorResponseSchema } },
+      description: "Session or turn not found."
+    }
+  }
+});
+var downloadSandboxFileRoute = createRoute15({
+  method: "get",
+  path: "/{session_id}/turns/{turn_id}/download-sandbox-file",
+  tags: ["Agent Sessions" /* AGENT_SESSIONS */],
+  summary: "Download a file from the turn sandbox",
+  description: "Download a file from the sandbox this turn ran in. Paths come from the assistant's `sandbox_artifacts` block. Only the session creator may download.",
+  "x-fern-sdk-group-name": ["sessions"],
+  "x-fern-sdk-method-name": "download_sandbox_file",
+  request: {
+    params: TurnIdParamsSchema,
+    query: DownloadSandboxFileRequestQuerySchema
+  },
+  responses: {
+    200: {
+      content: { "application/octet-stream": { schema: z40.string().openapi({ format: "binary" }) } },
+      description: "File contents."
+    },
+    400: {
+      content: { "application/json": { schema: RequestErrorResponseSchema } },
+      description: "Invalid path, or the path is a directory."
+    },
+    403: {
+      content: { "application/json": { schema: RequestErrorResponseSchema } },
+      description: "Caller is not the session creator."
+    },
+    404: {
+      content: { "application/json": { schema: RequestErrorResponseSchema } },
+      description: "Session, turn, or file not found."
+    },
+    410: {
+      content: { "application/json": { schema: RequestErrorResponse
+
+=== main.js :: sandbox_artifacts ===
+ Response");
+var DownloadSandboxFileRequestQuerySchema = z35.object({
+  path: z35.string().min(1).describe(
+    "Absolute or sandbox-working-directory-relative file path, as listed in the assistant's `sandbox_artifacts` block."
+  )
+}).openapi("DownloadSandboxFileRequestQuery");
+
+// src/routes/sessionRoutes.ts
+import { createRoute as createRoute14, z as z39 } from "@hono/zod-openapi";
+
+// src/schemas/session.ts
+init_common();
+import { z as z37 } from "@hono/zod-openapi";
+import {
+  AgentSpecSchema as AgentSpecSchema3,
+  SessionMetadataSchema,
+  SessionSchema,
+  SessionSourceScheduleSchema,
+  SessionSourceTypeSchema,
+  TokenPaginationSchema as TokenPaginationSchema7
+} from "@truefoundry/trueforge-core/agent-session";
+
+// src/schemas/deepObjectQuery.ts
+import { z as z36 } from "@hono/zod-openapi";
+function deepObjectQueryIssue({ name, message }) {
+  return new z36.ZodError([
+    {
+      code: "custom",
+      path: [name],
+      message
+    }
+  ]);
+}
+function requireSingleString({ name, key, value }) {
+  if (typeof value === "string") {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    throw deepObjectQueryIssue({ name, message: `Query parameter "${key}" must appear at most once` });
+  }
+  throw deepObjectQueryIssue({ name, message: `Query parameter "${key}" must be a string` });
+}
+function honoQueriesToRecord(queries) {
+  const out = {};
+  for (const [key, values2] of Object.
+
+=== main.js :: DaytonaSandbox ===
+ == "daytona";
+}
+
+// src/runtime/sessionResources.ts
+init_LocalSandboxProvider();
+
+// src/sandbox/providerUtils.ts
+init_config();
+import { Daytona, DaytonaError } from "@daytona/sdk";
+import {
+  createDaytonaSandboxEnvironment,
+  DaytonaSandboxProvider,
+  TFYSandboxProvider
+} from "@truefoundry/trueforge-core/core";
+
+// src/schemas/sandboxProvider.ts
+import { z as z10 } from "@hono/zod-openapi";
+var DaytonaSandboxProviderAuthSchema = z10.object({
+  api_key: z10.string().min(1).describe(
+    "Daytona API key. Responses are redacted; on PUT, a real value sets/rotates and a redacted value keeps the stored key."
+  )
+}).strict().describe("Daytona authentication credentials.").openapi("DaytonaSandboxProviderAuth");
+var DaytonaSandboxProviderSchema = z10.object({
+  type: z10.literal("daytona").describe("Daytona sandbox provider."),
+  auth: DaytonaSandboxProviderAuthSchema,
+  exec_timeout_ms: z10.number().int().positive().describe("Default sandbox command exec timeout in milliseconds."),
+  auto_stop_interval_in_minutes: z10.number().int().nonnegative().describe("Minutes of idle time before Daytona auto-stops the sandbox (0 disables)."),
+  auto_archive_interval_in_minutes: z10.number().int().nonnegative().describe("Minutes before Daytona auto-archives the sandbox (0 disables)."),
+  auto_delete_interval_in_minutes: z10.number().int().nonnegative().describe("Minutes before Daytona auto-del
+
+=== main.js :: downloadFile ===
+     return "skill_downloader.py";
+      }
+      getArtifactTransferPath() {
+        return "artifact_transfer_v1.py";
+      }
+      getArtifactsDir() {
+        return "artifacts";
+      }
+      async downloadFile(params) {
+        this.ensureSandboxRoot(params.sandboxId);
+        await this.ensureSrt();
+        await this.ensureVenv(params.sandboxId);
+        const sandboxRootPath = params.sandboxId;
+        const absolutePath = this.resolveInSandboxRoot(sandboxRootPath, params.path);
+        const relPath = toSandboxRelativePath({ sandboxRootPath, absolutePath });
+        const info = await this.getFileInfo({ sandboxRootPath, relPath, userPath: params.path });
+        if (info.isDir) {
+          throw new SandboxPathIsDirectoryError(params.path);
+        }
+        if (info.size > this.fileMaxBytesForDownload) {
+          throw new SandboxFileTooLargeError(params.path, info.size, this.fileMaxBytesForDownload);
+        }
+        const result = await this.runSandboxCommand({
+          sandboxRootPath,
+          command: this.base64EncodeCommand(relPath)
+        });
+        if (result.exitCode !== 0) {
+          throw new SandboxFileNotFoundError(params.path);
+        }
+        const buf = Buffer.from(result.stdoutText.trim(), "base64");
+        if (buf.length > this.fileMaxBytesForDownload) {
+          throw new SandboxFileTooLargeError(params.path, buf.length, this.fileMaxBytesF
+
+=== core/index.mjs ===
+{ CodeModeDispatcher } from "./sandbox/codeMode/CodeModeDispatcher.mjs";
+import { CodeModeErrorSourceSchema, CodeModeReplySchema, CodeModeRequestSchema } from "./sandbox/codeMode/types.mjs";
+import { DaytonaSandboxProvider } from "./sandbox/provider/DaytonaProvider.mjs";
+import {
+  DAYTONA_SNAPSHOT_NOT_STARTED_REASON,
+  createDaytonaSandboxEnvironment
+} from "./sandbox/provider/DaytonaSandboxEnvironment.mjs";
+import { absolutizeRelativeExecEnv } from "./sandbox/provider/execEnv.mjs";
+import { ensureExecSuccess, shellEscape } from "./sandbox/provider/Provider.mjs";
+import { TFYSandboxProvider } from "./sandbox/provider/TFYSandboxProvider.mjs";
+import { SKILL_DOWNLOAD_TIMEOUT_SECONDS, Sandbox, buildWriteAndRunScriptCommand } from "./sandbox/Sandbox.mjs";
+import {
+  SandboxError,
+  SandboxFileNotFoundError,
+  SandboxFileTooLargeError,
+  SandboxNotAvailableError,
+  SandboxPathIsDirectoryError,
+  validateNoPathTraversal,
+  validateSandboxOwnedByTenant
+} from "./sandbox/SandboxErrors.mjs";
+import { SANDBOX_IMAGE_URI } from "./sandbox/sandboxImage.mjs";
+import { existingSandboxIdForProvider, formatSandboxId, parseSandboxId, rawSandboxId } from "./sandbox/sandboxRef.mjs";
+import { Parallel
+
+=== core/sandbox/Sandbox.mjs ===
+ not have direct access to the sandbox filesystem. When the Agent wants to output a file to the user, it MUST:
+        1. Ensure that the file is present in the sandbox.
+        2. Then emit a fenced sandbox_artifacts block referencing the file.
+
+        \`\`\`sandbox_artifacts
+        [Human-readable label](/absolute/path/to/file.ext)
+        \`\`\`
+
+        For large outputs or downloadable artifacts that can be generated through code, prefer writing to a file and emitting the sandbox_artifacts block.
+
+        Rules:
+        - Use absolute paths, not ~/ or relative paths.
+        - One link per line. Markdown link syntax: [label](path).`
+    );
+  }
+  buildSkillsSection(builder) {
+    builder.addContent(this.renderSkillsSection());
+  }
+  buildMCPSection(builder) {
+    const toolSetNames = this.codeExecToolSets.map((m) => m.name).join(",");
+    if (!toolSetNames) {
+      return;
+    }
+    builder.addSection(
+      SANDBOX_MCP_REMINDER_TAG,
+      dedent`
+        The following MCP servers are accessible for Code Mode from ${SANDBOX_EXEC_TOOL_NAME} via the pre-installed mcp_client module: ${toolSetNames}
+        Tool and functions are same.
+        Tool and MCP tools are same.
+
+      
+
+=== core/sandbox/provider/DaytonaProvider.mjs ===
+// src/core/sandbox/provider/DaytonaProvider.ts
+import { DaytonaError } from "@daytona/sdk";
+import { context } from "@opentelemetry/api";
+import { suppressTracing } from "@opentelemetry/core";
+import { randomUUID } from "crypto";
+import { join } from "path/posix";
+import { extractErrorLogFields } from "../../util/errorLogFields.mjs";
+import { withTimeout } from "../../util/promiseUtils.mjs";
+import {
+  SandboxFileNotFoundError,
+  SandboxFileTooLargeError,
+  SandboxNotAvailableError,
+  SandboxPathIsDirectoryError,
+  validateSandboxOwnedByTenant
+} from "../SandboxErrors.mjs";
+import { CodeModeNatsTransport } from "../codeMode/nats/CodeModeNatsTransport.mjs";
+import { DEFAULT_PREVIEW_URL_EXPIRY_SECONDS, DEFAULT_SANDBOX_NATS_WS_PORT } from "../constants.mjs";
+import { DAYTONA_SNAPSHOT_NOT_STARTED_REASON } from "./DaytonaSandboxEnvironment.mjs";
+var SANDBOX_NOT_FOUND_STATUS = 404;
+var SANDBOX_STATE_STARTED = "started";
+var SNAPSHOT_CONFLICT_STATUS = 409;
+var BUILD_STATE_ACTIVE = "active";
+var BUILD_STATE_INACTIVE = "i
+
+=== core/sandbox/provider/DaytonaSandboxEnvironment.mjs ===
+// src/core/sandbox/provider/DaytonaSandboxEnvironment.ts
+import { SANDBOX_IMAGE_URI } from "../sandboxImage.mjs";
+var DAYTONA_SNAPSHOT_NOT_STARTED_REASON = "Sandbox image build not started.";
+function createDaytonaSandboxEnvironment(options) {
+  return {
+    snapshot_ref: options.snapshot_ref,
+    image_uri: options.image_uri ?? SANDBOX_IMAGE_URI,
+    resources: options.resources,
+    ...options.image !== void 0 ? { image: options.image } : {},
+    ...options.environment_variables !== void 0 ? { environment_variables: options.environment_variables } : {},
+    ...options.mounted_secrets !== void 0 ? { mounted_secrets: options.mounted_secrets } : {},
+    ...options.networking !== void 0 ? { networking: options.networking } : {}
+  };
+}
+export {
+  DAYTONA_SNAPSHOT_NOT_STARTED_REASON,
+  createDaytonaSandboxEnvironment
+};
+//# sourceMappingURL=DaytonaSandboxEnvironment.mjs.map

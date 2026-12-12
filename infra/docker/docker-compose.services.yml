@@ -1,0 +1,38 @@
+# Stage 1 Service Topology Reference Template (Stages 2–6)
+# Extends infra/docker/docker-compose.yml when running services in containers.
+# Note: Ollama runs natively on the Mac host (:11434) and is reached from containers
+# via host.docker.internal:11434 (verified in Process 0.5).
+
+name: genesis-research-lab-services
+
+services:
+  scientific:
+    image: python:3.12-slim
+    container_name: genesis_scientific
+    working_dir: /app/services/scientific
+    environment:
+      SCI_SERVICE_PORT: ${SCI_SERVICE_PORT:-8001}
+    ports:
+      - "127.0.0.1:${SCI_SERVICE_PORT:-8001}:8001"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  trueforge:
+    image: node:22-bookworm-slim
+    container_name: genesis_trueforge_hosted
+    environment:
+      STANDALONE: "false"
+      PORT: "8791"
+      PUBLIC_BASE_URL: ${TRUEFORGE_BASE_URL:-http://127.0.0.1:8791}
+      SERVER_URL: ${TRUEFORGE_BASE_URL:-http://127.0.0.1:8791}
+      TRUEFORGE_API_KEY: ${TRUEFORGE_API_KEY:?Set TRUEFORGE_API_KEY in .env}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-genesis}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@host.docker.internal:${POSTGRES_PORT:-5432}/${TRUEFORGE_POSTGRES_DB:-trueforge}
+      POSTGRES_SCHEMA: ${TRUEFORGE_POSTGRES_SCHEMA:-trueforge}
+      REDIS_URL: redis://host.docker.internal:${REDIS_PORT:-6379}/1
+      NETWORK_POLICY_ENABLED: ${NETWORK_POLICY_ENABLED:-true}
+      OUTBOUND_URL_ALLOWED_HOSTS: ${OUTBOUND_URL_ALLOWED_HOSTS:-["localhost","127.0.0.1","host.docker.internal"]}
+      SANDBOX_FILE_MAX_BYTES_FOR_DOWNLOAD: ${SANDBOX_FILE_MAX_BYTES_FOR_DOWNLOAD:-52428800}
+    ports:
+      - "127.0.0.1:8791:8791"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

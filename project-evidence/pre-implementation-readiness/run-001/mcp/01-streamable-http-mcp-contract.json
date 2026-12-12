@@ -1,0 +1,33 @@
+{
+  "registerStatus": 201,
+  "discoveredTools": [
+    "get_structured_state",
+    "trigger_domain_error"
+  ],
+  "structuredCall": {
+    "toolResponses": [
+      {
+        "tool_call_id": "call_yrjplwm9",
+        "content": "{\"project_id\":\"proj-alpha\",\"status\":\"active\",\"version\":1}",
+        "type": "tool.response",
+        "id": "01m9kg345rwgrd8s3qfm1g8ng9",
+        "created_at": "2026-12-11T21:28:05.560Z",
+        "thread_id": "main"
+      }
+    ],
+    "output": "Here is the structured state information for project \"proj-alpha\":\n\n```json\n{\n  \"project_id\": \"proj-alpha\",\n  \"status\": \"active\",\n  \"version\": 1\n}\n```\n\nThe project has an **active** status and is currently at **version 1**."
+  },
+  "errorCall": {
+    "toolResponses": [
+      {
+        "tool_call_id": "call_07rcc7mz",
+        "content": "{\"error\":[{\"type\":\"text\",\"text\":\"DOMAIN_ERROR: permission_denied\"}]}",
+        "type": "tool.response",
+        "id": "01m9kg3bjnvxfcxpttcg6356x3",
+        "created_at": "2026-12-11T21:28:13.141Z",
+        "thread_id": "main"
+      }
+    ],
+    "output": "The `trigger_domain_error` function has been called with the reason \"permission_denied\". \n\nThe result is:\n```json\n{\"error\":[{\"type\":\"text\",\"text\":\"DOMAIN_ERROR: permission_denied\"}]}\n```"
+  }
+}

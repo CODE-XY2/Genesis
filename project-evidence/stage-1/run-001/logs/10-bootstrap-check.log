@@ -1,0 +1,111 @@
+=== Genesis Research Lab: Stage 1 Foundation Check ===
+Root: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+Git top-level: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+Node: v26.9.0 | npm: 12.2.3 | uv: uv 0.12.1 (329541a50 2026-07-31 aarch64-apple-darwin)
+npm notice run genesis-research-lab@0.1.0 build
+npm notice run npm run build -w @genesis/shared && npm run build -w @genesis/contracts && npm run build -w @genesis/database && npm run build -w @genesis/api && npm run build -w @genesis/web
+npm notice run @genesis/shared@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/contracts@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/database@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/api@0.1.0 build
+npm notice run tsc
+npm notice run @genesis/web@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 46ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 373ms
+  Running TypeScript ...
+  Finished TypeScript in 234ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+✓ Generating static pages using 4 workers (3/3) in 36ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+npm notice run genesis-research-lab@0.1.0 typecheck
+npm notice run npm run typecheck --workspaces --if-present
+npm notice run @genesis/api@0.1.0 typecheck
+npm notice run tsc --noEmit
+npm notice run @genesis/web@0.1.0 typecheck
+npm notice run @genesis/contracts@0.1.0 typecheck
+npm notice run @genesis/database@0.1.0 typecheck
+npm notice run @genesis/shared@0.1.0 typecheck
+npm notice run genesis-research-lab@0.1.0 lint
+npm notice run npm run lint --workspaces --if-present
+npm notice run @genesis/api@0.1.0 lint
+npm notice run tsc --noEmit
+npm notice run @genesis/web@0.1.0 lint
+npm notice run @genesis/contracts@0.1.0 lint
+npm notice run @genesis/database@0.1.0 lint
+npm notice run @genesis/shared@0.1.0 lint
+npm notice run genesis-research-lab@0.1.0 contracts:export
+npm notice run node scripts/export-contract-schemas.mjs
+{
+  "contractSchemaVersion": "1.0.0",
+  "outputDirectory": "packages/contracts/dist/schemas",
+  "exportedSchemas": [
+    "AgentHandoffEnvelope",
+    "AgentResultEnvelope",
+    "NewtonCodeArtifact",
+    "ScientificAnalyzeRequest",
+    "ScientificAnalyzeResponse",
+    "WorkflowSseEvent"
+  ]
+}
+npm notice run genesis-research-lab@0.1.0 verify:env
+npm notice run node scripts/verify-env.mjs
+{
+  "templatePath": ".env.example",
+  "templateKeyCount": 44,
+  "requiredCoreOk": true,
+  "localEnvExists": false,
+  "localEnvPresentKeys": 0,
+  "localEnvMissingKeysCount": 44
+}
+npm notice run genesis-research-lab@0.1.0 test
+npm notice run node --test tests/stage-1/*.test.mjs
+✔ isolated git repository root matches genesis-research-lab (8.606458ms)
+✔ .gitignore excludes secrets, virtualenvs, and build artifacts while keeping templates (32.322625ms)
+✔ .env.example preserves mandatory invariants and contains no live secret patterns (0.555584ms)
+✔ @genesis/database enforces strictly 6 logical schemas and separates trueforge DB (0.301042ms)
+✔ @genesis/shared helpers enforce constants, hashing, opaque keys, and redaction (0.297708ms)
+✔ @genesis/contracts validates core envelopes and rejects unsafe NEWTON artifact paths (3.352291ms)
+✔ Hono @genesis/api exposes /health and /api/v1/meta/boundaries consistently (7.820083ms)
+✔ Stage 1 build outputs, JSON schema exports, and reference PDFs exist (0.076166ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.423375
+npm notice run genesis-research-lab@0.1.0 sci:check
+npm notice run services/scientific/.venv/bin/python -m pytest tests/stage-1/test_scientific_foundation.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab
+plugins: anyio-4.16.0
+collected 4 items
+
+tests/stage-1/test_scientific_foundation.py ....                         [100%]
+
+=============================== warnings summary ===============================
+services/scientific/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/services/scientific/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 4 passed, 1 warning in 0.44s =========================
+Docker compose templates: VALID

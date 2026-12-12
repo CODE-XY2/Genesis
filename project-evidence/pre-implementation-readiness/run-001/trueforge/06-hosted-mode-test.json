@@ -1,0 +1,298 @@
+{
+  "timestamp": "2026-12-11T21:20:48.495Z",
+  "checks": {
+    "postgresDbCreated": true,
+    "healthz": {
+      "status": 200,
+      "data": {
+        "status": "ok",
+        "version": "0.189.0"
+      }
+    },
+    "openapi": {
+      "status": 200,
+      "version": "0.189.0",
+      "pathsCount": 62
+    },
+    "postgresTables": [
+      "access_control",
+      "agent",
+      "artifact",
+      "artifact_version",
+      "configuration",
+      "kysely_migration",
+      "kysely_migration_lock",
+      "mcp_server",
+      "memory_ingest_cursor",
+      "memory_provider",
+      "model_provider",
+      "oauth_pending_authorization",
+      "oauth_token",
+      "sandbox_environment",
+      "sandbox_environment_secret",
+      "sandbox_environment_version",
+      "sandbox_provider",
+      "schedule",
+      "schedule_run",
+      "session",
+      "session_event",
+      "skill",
+      "thread_capability_state",
+      "thread_context_log",
+      "turn",
+      "turn_inbound_events",
+      "turn_thread",
+      "web_search_provider"
+    ],
+    "authMe": {
+      "status": 200,
+      "data": {
+        "data": {
+          "type": "default",
+          "tenant_id": "default",
+          "subject": {
+            "id": "trueforge-default",
+            "type": "user",
+            "display_name": "trueforge-default"
+          },
+          "roles": [
+            "admin"
+          ]
+        }
+      }
+    },
+    "initialAgentsList": {
+      "status": 200,
+      "data": {
+        "data": [],
+        "pagination": {
+          "limit": 50
+        }
+      }
+    },
+    "sandboxProvidersBefore": {
+      "status": 404,
+      "data": {
+        "error": {
+          "message": "No sandbox provider configured"
+        }
+      }
+    },
+    "sandboxCatalog": {
+      "status": 200,
+      "data": {
+        "data": [
+          {
+            "type": "daytona",
+            "exec_timeout_ms": 60000,
+            "auto_stop_interval_in_minutes": 5,
+            "auto_archive_interval_in_minutes": 60,
+            "auto_delete_interval_in_minutes": 7200
+          }
+        ]
+      }
+    },
+    "registerOllama": {
+      "status": 201,
+      "name": "ollama-local"
+    },
+    "registerDeepwiki": {
+      "status": 201
+    },
+    "mcpDiscovery": {
+      "status": 200,
+      "tools": [
+        "ask_wiki_question",
+        "read_wiki_contents",
+        "read_wiki_structure"
+      ]
+    },
+    "createAgent": {
+      "status": 201,
+      "id": "01m9kfnxtprxz7v418txde77mm"
+    },
+    "createSession": {
+      "status": 201,
+      "id": "01m9kfnxtw4k29zt9mash8z4kc"
+    },
+    "turnPreApproval": {
+      "id": "01m9kfnxv8cbkcvqap17kw12zj",
+      "status": "paused"
+    },
+    "approvalSubmit": {
+      "status": 201
+    },
+    "turnPostApproval": {
+      "status": "done",
+      "outputPreview": "I've successfully called `read_wiki_structure` on `modelcontextprotocol/modelcontextprotocol`. Here are the available documentation topics:\n\n**Available pages for modelcontextprotocol/modelcontextprot"
+    },
+    "deleteAgent": {
+      "status": 200
+    }
+  },
+  "startupLogs": [
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Sentry is not enabled (SENTRY_ENABLED=false or local-like NODE_ENV)\",\"timestamp\":\"2026-12-11T21:20:49.843Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"TrueForge starting\",\"mode\":\"distributed\",\"timestamp\":\"2026-12-11T21:20:49.845Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Connecting to Postgres\",\"timestamp\":\"2026-12-11T21:20:49.845Z\"}",
+    "[out] name-hyphen-only migration [model_provider]: total=0 updated=0",
+    "[out] name-hyphen-only migration [skill]: total=0 updated=0",
+    "[out] name-hyphen-only migration [mcp_server]: total=0 updated=0",
+    "[out] name-hyphen-only migration [schedule.name]: total=0 updated=0",
+    "[out] name-hyphen-only migration [agent]: total=0 updated=0",
+    "[out] name-hyphen-only migration: nothing to rename",
+    "[out] migration \"20260727_000001_init\" was executed successfully",
+    "[out] migration \"20260728_000001_session_store\" was executed successfully",
+    "[out] migration \"20260803_000001_mcp_oauth\" was executed successfully",
+    "[out] migration \"20260803_000001_model_provider\" was executed successfully",
+    "[out] migration \"20260803_000002_session_scoped_keys\" was executed successfully",
+    "[out] migration \"20260808_000001_skill\" was executed successfully",
+    "[out] migration \"20260809_000001_sandbox_provider\" was executed successfully",
+    "[out] migration \"20260810_000001_agent\" was executed successfully",
+    "[out] migration \"20260811_000001_session_created_by\" was executed successfully",
+    "[out] migration \"20260812_000001_session_agent_name\" was executed successfully",
+    "[out] migration \"20260813_000001_mcp_oauth_user_scoped\" was executed successfully",
+    "[out] migration \"20260814_000001_session_list_updated_at_idx\" was executed successfully",
+    "[out] migration \"20260815_000001_sandbox_provider_status\" was executed successfully",
+    "[out] migration \"20260815_000002_mcp_server_description\" was executed successfully",
+    "[out] migration \"20260818_000001_mcp_pending_auth_return_to\" was executed successfully",
+    "[out] migration \"20260821_000001_agent_compaction\" was executed successfully",
+    "[out] migration \"20260827_000001_schedule\" was executed successfully",
+    "[out] migration \"20260827_000001_session_metrics\" was executed successfully",
+    "[out] migration \"20260828_000001_schedule_name_uq\" was executed successfully",
+    "[out] migration \"20260831_000001_session_external_id\" was executed successfully",
+    "[out] migration \"20260901_000001_agent_metadata\" was executed successfully",
+    "[out] migration \"20260902_000001_session_metadata\" was executed successfully",
+    "[out] migration \"20260902_000002_agent_external_id\" was executed successfully",
+    "[out] migration \"20260903_000001_drop_agent_metadata\" was executed successfully",
+    "[out] migration \"20260903_000002_created_by_subject\" was executed successfully",
+    "[out] migration \"20260904_000001_schedule_agent_id\" was executed successfully",
+    "[out] migration \"20260904_000002_session_source\" was executed successfully",
+    "[out] migration \"20260904_000003_session_metadata_gin\" was executed successfully",
+    "[out] migration \"20260907_000001_schedule_run_reason\" was executed successfully",
+    "[out] migration \"20260909_000001_agent_description\" was executed successfully",
+    "[out] migration \"20260911_000001_name_hyphen_only\" was executed successfully",
+    "[out] migration \"20260916_000001_agent_web_search\" was executed successfully",
+    "[out] migration \"20260918_000001_turn_active_executor_id\" was executed successfully",
+    "[out] migration \"20260921_000001_web_search_provider\" was executed successfully",
+    "[out] migration \"20260924_000001_turn_inbound_events\" was executed successfully",
+    "[out] migration \"20260924_000002_session_shared\" was executed successfully",
+    "[out] migration \"20260926_000001_sandbox_environment\" was executed successfully",
+    "[out] migration \"20260929_000001_sandbox_environment_default_backfill\" was executed successfully",
+    "[out] migration \"20260930_000001_sandbox_environment_secret\" was executed successfully",
+    "[out] migration \"20261009_000001_model_message_model_backfill\" was executed successfully",
+    "[out] migration \"20261016_000001_schedule_run_session_id\" was executed successfully",
+    "[out] migration \"20261018_000001_session_last_turn_details\" was executed successfully",
+    "[out] migration \"20261022_000001_drop_session_last_turn_id\" was executed successfully",
+    "[out] migration \"20261027_000001_access_control\" was executed successfully",
+    "[out] migration \"20261028_000001_session_tfg_source_backfill\" was executed successfully",
+    "[out] migration \"20261028_000002_session_tfg_source_list_idx\" was executed successfully",
+    "[out] migration \"20261028_000003_access_control_tenant_backfill\" was executed successfully",
+    "[out] migration \"20261030_000001_configuration\" was executed successfully",
+    "[out] migration \"20261030_000001_memory_ingest_cursor\" was executed successfully",
+    "[out] migration \"20261103_000001_sandbox_environment_type_truefoundry\" was executed successfully",
+    "[out] migration \"20261103_000002_query_path_indexes\" was executed successfully",
+    "[out] migration \"20261104_000002_memory_provider\" was executed successfully",
+    "[out] migration \"20261105_000001_sandbox_environment_enabled_default\" was executed successfully",
+    "[out] migration \"20261105_000002_turn_thread_pending_mcp_auth\" was executed successfully",
+    "[out] migration \"20261105_000003_turn_done_approval_to_paused\" was executed successfully",
+    "[out] migration \"20261111_000001_drop_session_shared\" was executed successfully",
+    "[out] migration \"20261111_000002_trueforge_sandbox_name\" was executed successfully",
+    "[out] migration \"20261111_000003_session_event_type_idx\" was executed successfully",
+    "[out] migration \"20261111_000004_configuration_memory_enabled\" was executed successfully",
+    "[out] migration \"20261112_000001_session_tfg_source_schedule_backfill\" was executed successfully",
+    "[out] migration \"20261116_000001_sandbox_environment_name_backfill\" was executed successfully",
+    "[out] migration \"20261118_000001_turn_thread_model\" was executed successfully",
+    "[out] migration \"20261119_000001_artifact\" was executed successfully",
+    "[out] migration \"20261123_000001_drop_artifact_slug\" was executed successfully",
+    "[out] migration \"20261123_000002_artifact_name_latest_entry_point\" was executed successfully",
+    "[out] migration \"20261123_000003_session_tfg_is_create_agent\" was executed successfully",
+    "[out] migration \"20261125_000001_artifact_version_created_by_and_files_metadata\" was executed successfully",
+    "[out] migration \"20261126_000001_agent_spec_model_type\" was executed successfully",
+    "[out] migration \"20261202_000001_artifact_latest_file_metadata\" was executed successfully",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Executor id: t4xi7j\",\"timestamp\":\"2026-12-11T21:20:50.006Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Connecting to Redis\",\"timestamp\":\"2026-12-11T21:20:50.006Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Connected to Redis\",\"timestamp\":\"2026-12-11T21:20:50.015Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"warn\",\"message\":\"Auth is disabled; browser login is off\",\"timestamp\":\"2026-12-11T21:20:50.015Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Serving frontend from /Users/siddharthwaikar/.npm/_npx/18da9bb0c07c9a14/node_modules/@truefoundry/trueforge/dist/_frontend\",\"timestamp\":\"2026-12-11T21:20:50.037Z\"}",
+    "[out] {\"component\":\"server\",\"executorId\":\"t4xi7j\",\"level\":\"info\",\"message\":\"[RequestReplyExecutor] Subscribed to request channel\",\"timestamp\":\"2026-12-11T21:20:50.039Z\"}",
+    "[out] {\"component\":\"server\",\"executorId\":\"t4xi7j\",\"level\":\"info\",\"message\":\"[RequestReplyExecutor] Starting heartbeat\",\"timestamp\":\"2026-12-11T21:20:50.039Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Agent server listening on http://127.0.0.1:8791 (docs at /api/v1/docs)\",\"timestamp\":\"2026-12-11T21:20:50.040Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":18,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/openapi.json\",\"request_id\":\"33e4d689-e215-41ad-9e40-8f12699a4b2e\",\"status\":200,\"timestamp\":\"2026-12-11T21:20:50.098Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":0,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/auth/me\",\"request_id\":\"48274db2-749d-4a10-bc32-de01b83366ce\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:50.107Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":2,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/agents\",\"request_id\":\"74e117e1-5490-4d7d-b6f3-9fd58738f0d7\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:50.110Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":1,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/settings/sandbox-providers\",\"request_id\":\"f0627e26-bb39-486f-be3e-c1dbc77a4561\",\"status\":404,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:50.111Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":0,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/catalogs/sandbox-providers\",\"request_id\":\"928a6d47-ea59-4740-b66f-f19504e70085\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:50.112Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":3,\"level\":\"info\",\"message\":\"request\",\"method\":\"POST\",\"path\":\"/api/v1/settings/model-providers\",\"request_id\":\"3c193935-ab4e-4ae1-bd2a-9c6b2d9f511e\",\"status\":201,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:50.116Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"POST\",\"path\":\"/api/v1/settings/mcp-servers\",\"request_id\":\"23d47cc3-d30f-4a76-8ed0-af1ac675bf46\",\"status\":201,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:50.121Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":2949,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/mcp-servers/deepwiki/tools\",\"request_id\":\"34df2411-f9bb-4f4e-951f-b5418836f751\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:53.071Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":9,\"level\":\"info\",\"message\":\"request\",\"method\":\"POST\",\"path\":\"/api/v1/agents\",\"request_id\":\"8ae67cb1-a3ea-4f6a-b1ca-c1d6e19860f6\",\"status\":201,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:53.082Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"POST\",\"path\":\"/api/v1/sessions\",\"request_id\":\"d78e9a0e-8cc3-41f2-b740-09112cbff9d8\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":201,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:53.090Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":40,\"level\":\"info\",\"message\":\"request\",\"method\":\"POST\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns\",\"request_id\":\"eed4ac2c-60a0-455c-9140-5fe1e13c6bf8\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:53.131Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":12,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"7908c16c-6aa4-49ae-82bb-ca523da0d9db\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:53.647Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":9,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"a745473a-8e55-4945-8f0c-add3af62a420\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:54.157Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"8de005cf-7ec5-44b3-93d9-a97c7a8165c4\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:54.666Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":20,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"b6f9c6fd-85a6-4602-8dff-b7b8176398f7\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:55.233Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"9d5e6325-713e-4d29-b9e2-f469062b9e6e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:55.741Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"c5402bc6-57e7-45a6-8dba-00c164bf4ce9\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:56.249Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"c8c10fa9-739d-4b35-8c56-5a67c0888e65\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:56.757Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"17a8eb0d-a88d-466f-84b8-44e2c696b28d\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:57.266Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":14,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"06e428be-456d-4f1f-8db9-adb35ce79c90\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:57.782Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"fdba0b3b-0bd1-4835-be03-f2ef9d6df450\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:58.290Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"4cc43807-257e-49d4-b37e-16a8ced1aeeb\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:58.798Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"03778c71-ca50-469c-bfb9-52ee1a4f93fb\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:59.307Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"d7de93fd-593a-47bd-a7b4-4518bafcbba2\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:20:59.817Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"9f2ea688-901e-40c0-804f-248bcf29fb9a\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:00.324Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"ceb6d5b6-9685-44db-8c9c-ede8da582c8c\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:00.832Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":13,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"de57eaf5-d91a-44c6-9e18-2f99d7666614\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:01.348Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"6f598e48-22d8-4513-9a2b-3bf3001ef3f2\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:01.856Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"2dba8575-d945-4bae-a76e-0e5f9ed70d1e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:02.362Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"425b8575-0116-4501-a75a-a2af3364b489\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:02.867Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"14d9bbb7-8def-4cc3-9b52-aca56e6ded8b\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:03.373Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"12159eb7-e581-471b-81f4-2b6c82d0f58f\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:03.879Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"f958b12b-5524-4944-8dd7-08bac9665be2\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:04.387Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"c59b4997-8133-4825-831b-cc95bfd19926\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:04.896Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"48b9e7d0-97d4-4a0b-adb4-2f40cbcddd09\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:05.405Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"7a864a7e-a7e9-4ec6-9864-bdff6056cf66\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:05.913Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"fc2c9367-b0ad-435f-b619-fbafcb7b4a4e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:06.423Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"69c70ec3-ff67-4522-b8d0-4f8cdb7940b5\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:06.932Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"014c93fc-67c3-4fae-9cc7-3f83dab2f593\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:07.440Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"cb557f8d-4a3f-4d2f-8b82-7ef1ba8271b8\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:07.946Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Paused keepalive started\",\"module\":\"ActiveTurnRegistry\",\"pausedKeepaliveMs\":300000,\"request_id\":\"eed4ac2c-60a0-455c-9140-5fe1e13c6bf8\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.121Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":9,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"db6fa05a-ff67-4392-baff-907ce2fb3015\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.457Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj/events\",\"request_id\":\"7e102173-fd40-4b61-9854-0f8d4f0276f4\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.467Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"action\":\"run\",\"component\":\"server\",\"level\":\"info\",\"message\":\"Owned turn send\",\"request_id\":\"e0abdd06-3e94-49ce-8a71-6e4d564a552e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":\"paused\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.479Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Paused keepalive cleared\",\"module\":\"ActiveTurnRegistry\",\"request_id\":\"e0abdd06-3e94-49ce-8a71-6e4d564a552e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.480Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"action\":\"run\",\"component\":\"server\",\"level\":\"info\",\"message\":\"Owned turn send finished\",\"reason\":\"run\",\"request_id\":\"e0abdd06-3e94-49ce-8a71-6e4d564a552e\",\"result\":\"applied\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":\"paused\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.488Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Paused keepalive started\",\"module\":\"ActiveTurnRegistry\",\"pausedKeepaliveMs\":300000,\"request_id\":\"e0abdd06-3e94-49ce-8a71-6e4d564a552e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.488Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":20,\"level\":\"info\",\"message\":\"request\",\"method\":\"POST\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj/events\",\"request_id\":\"e0abdd06-3e94-49ce-8a71-6e4d564a552e\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":201,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.488Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Paused keepalive cleared\",\"module\":\"ActiveTurnRegistry\",\"request_id\":\"eed4ac2c-60a0-455c-9140-5fe1e13c6bf8\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.500Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"e76fbb8c-0c83-4f69-a009-edb491c319a9\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:08.999Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"7e3f29a8-719e-41ba-a6d1-62eb8b6ebf32\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:09.510Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"7ec37ad4-c469-4eb1-9671-5e828f5da6c4\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:10.020Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"f0959d34-7c3e-4cf0-bb02-dae8c4186d69\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:10.531Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"9de67f93-448b-4f20-94c3-d36c47aadbb8\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:11.037Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"5c2881ac-825a-4554-b0d4-a71e147010e3\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:11.546Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"646cf40a-41f7-4b1d-bf8c-d8ad47484221\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:12.053Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":12,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"7c1a1d8c-22ad-4bc7-bf18-b8c52d7d94f2\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:12.568Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"9115c624-6f5e-440a-9273-87542195b18a\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:13.075Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"0c421266-0554-4d15-97e7-0f57e5b1a653\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:13.582Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"69cfbae4-1ac9-4105-a1a8-5cdab27005fa\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:14.087Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"0337a558-e8ff-4c04-b007-b78c4ed8ccb5\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:14.595Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"24298e98-2efc-4526-afbc-054256d96c0f\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:15.104Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"5c6125d8-d778-4a33-a42a-907f8ffe8519\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:15.614Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":5,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"b9f809c9-b402-4d9e-9d7e-72d887d402d6\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:16.121Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"3db2b725-e9d3-47e4-a50c-e328adba7e5d\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:16.629Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"0d4ec087-aff4-4a71-8dd9-6e4635dd3846\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:17.135Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"23e47239-cb4b-4044-a417-0b23272cb63a\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:17.643Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":4,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"bd191bb2-aefb-4145-b70c-75a4a193a29a\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:18.148Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":6,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"3011577c-7553-4a1b-9791-b01b181874a9\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:18.655Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"dacb7b9e-0d72-4dcb-afab-685594c15abd\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:19.164Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":8,\"level\":\"info\",\"message\":\"request\",\"method\":\"GET\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc/turns/01m9kfnxv8cbkcvqap17kw12zj\",\"request_id\":\"201d26ae-27aa-468f-a1db-bac3c713b4ac\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:19.676Z\",\"turn_id\":\"01m9kfnxv8cbkcvqap17kw12zj\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":7,\"level\":\"info\",\"message\":\"request\",\"method\":\"DELETE\",\"path\":\"/api/v1/sessions/01m9kfnxtw4k29zt9mash8z4kc\",\"request_id\":\"1a32f8e1-3c8e-4a04-932e-9285ada70a20\",\"session_id\":\"01m9kfnxtw4k29zt9mash8z4kc\",\"status\":204,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:19.685Z\"}",
+    "[out] {\"component\":\"server\",\"duration_ms\":3,\"level\":\"info\",\"message\":\"request\",\"method\":\"DELETE\",\"path\":\"/api/v1/agents/01m9kfnxtprxz7v418txde77mm\",\"request_id\":\"4caec075-26d2-4583-8876-cafed2145615\",\"status\":200,\"subject_id\":\"trueforge-default\",\"subject_type\":\"user\",\"tenant_id\":\"default\",\"timestamp\":\"2026-12-11T21:21:19.689Z\"}",
+    "[out] {\"component\":\"server\",\"level\":\"info\",\"message\":\"Received SIGTERM, draining connections before shutdown\",\"timestamp\":\"2026-12-11T21:21:19.691Z\"}",
+    "[out] {\"component\":\"server\",\"executorId\":\"t4xi7j\",\"level\":\"info\",\"message\":\"[RequestReplyExecutor] Closing\",\"timestamp\":\"2026-12-11T21:21:19.691Z\"}",
+    "[out] {\"component\":\"server\",\"executorId\":\"t4xi7j\",\"level\":\"info\",\"message\":\"[RequestReplyExecutor] Stopping heartbeat\",\"timestamp\":\"2026-12-11T21:21:19.692Z\"}",
+    "[out] {\"component\":\"server\",\"executorId\":\"t4xi7j\",\"level\":\"warn\",\"message\":\"[RequestReplyExecutor] Subscriber connection ended\",\"timestamp\":\"2026-12-11T21:21:19.693Z\"}"
+  ]
+}

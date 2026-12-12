@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-11T21:23:29.848Z",
+  "base": "http://127.0.0.1:18871",
+  "tests": {
+    "validCalc": {
+      "status": 200,
+      "body": {
+        "count": 4,
+        "mean": 3,
+        "std": 1.2909944487358056,
+        "p_value_vs_zero": 0.018782784176974782,
+        "symbolic_integral": "9",
+        "matplotlib_backend": "Agg"
+      }
+    },
+    "validationFailure": {
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "too_short",
+            "loc": [
+              "body",
+              "values"
+            ],
+            "msg": "List should have at least 2 items after validation, not 1",
+            "input": [
+              1
+            ],
+            "ctx": {
+              "field_type": "List",
+              "min_length": 2,
+              "actual_length": 1
+            }
+          }
+        ]
+      }
+    },
+    "timeoutHandling": {
+      "name": "TimeoutError",
+      "message": "The operation was aborted due to timeout"
+    }
+  }
+}

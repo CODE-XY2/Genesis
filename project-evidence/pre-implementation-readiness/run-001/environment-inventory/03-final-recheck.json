@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-12-11T21:28:50.334Z",
+  "checks": {
+    "docker": {
+      "serverVersion": "29.8.0",
+      "runningContainers": [
+        "genesis_p05_redis:Up 9 minutes (healthy)",
+        "genesis_p05_postgres:Up 9 minutes (healthy)"
+      ]
+    },
+    "postgresql": {
+      "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "pgvector_ver": "1.0.0"
+    },
+    "redis": {
+      "ping": "PONG"
+    },
+    "trueforge": {
+      "healthz": {
+        "status": "ok",
+        "version": "0.189.0"
+      },
+      "sdkAgentsCount": 1
+    },
+    "daytonaEnv": [
+      {
+        "name": "trueforge-sandbox-env",
+        "status": "ready",
+        "enabled": true
+      }
+    ],
+    "ollamaTags": [
+      "qwen3-embedding:0.6b",
+      "qwen2.5-coder:7b",
+      "qwen3.5:4b",
+      "gemma4:e4b"
+    ],
+    "ollamaModels": {
+      "qwen3.5:4b": {
+        "status": 200,
+        "contentPreview": "OK",
+        "done": true
+      },
+      "qwen2.5-coder:7b": {
+        "status": 200,
+        "contentPreview": "OK.",
+        "done": true
+      },
+      "gemma4:e4b": {
+        "status": 200,
+        "contentPreview": "OK.",
+        "done": true
+      },
+      "qwen3-embedding:0.6b": {
+        "status": 200,
+        "dims": 1024
+      }
+    },
+    "parallelWebSearch": {
+      "status": "done",
+      "toolResponses": 1,
+      "outputPreview": "The Model Context Protocol (MCP) is an open-source standard that allows AI applications like ChatGPT and Claude to connect to external syste"
+    },
+    "deepwiki": {
+      "status": "done",
+      "toolResponses": 1,
+      "outputPreview": "Based on the deepwiki documentation structure for modelcontextprotocol/modelcontextprotocol, here are 2 topics:\n\n## 1. **Protocol Specificat"
+    },
+    "exa": {
+      "status": "done",
+      "toolResponses": 1,
+      "outputPreview": "**pgvector** - PostgreSQL extension for efficient vector search and similarity search"
+    },
+    "pythonFastApiHealth": true
+  }
+}

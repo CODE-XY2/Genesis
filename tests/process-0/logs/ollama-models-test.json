@@ -1,0 +1,36 @@
+[
+  {
+    "modelName": "qwen3-embedding:0.6b",
+    "endpoint": "http://localhost:11434/v1/embeddings",
+    "status": 200,
+    "dimensions": 1024
+  },
+  {
+    "modelName": "ollama-local/qwen-2-5-coder-7b",
+    "turnStatus": "done",
+    "output": "OK",
+    "usage": {
+      "total_input_tokens": 291,
+      "total_output_tokens": 2,
+      "total_tokens": 293,
+      "total_cache_read_tokens": 0,
+      "total_reasoning_tokens": 0
+    },
+    "error": null,
+    "ollamaPsAfter": "NAME                ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen2.5-coder:7b    dae161e27b0e    6.4 GB    100% GPU     32768      llamacpp    4 minutes from now"
+  },
+  {
+    "modelName": "ollama-local/gemma-4-e-4b",
+    "turnStatus": "done",
+    "output": "OK",
+    "usage": {
+      "total_input_tokens": 221,
+      "total_output_tokens": 2,
+      "total_tokens": 223,
+      "total_cache_read_tokens": 0,
+      "total_reasoning_tokens": 0
+    },
+    "error": null,
+    "ollamaPsAfter": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:e4b    c6eb396dbd59    3.6 GB    100% GPU     65536      llamacpp    4 minutes from now"
+  }
+]

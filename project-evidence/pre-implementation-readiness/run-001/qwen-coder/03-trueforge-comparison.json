@@ -1,0 +1,116 @@
+{
+  "qwenCoderDefaultSuccess": "0/5",
+  "qwenCoderTemp0MitigationSuccess": "0/5",
+  "qwen35ControlSuccess": "5/5",
+  "qwenCoderTrials": [
+    {
+      "trial": 1,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 2,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 3,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 4,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\n  \"name\": \"probe_runtime\",\n  \"arguments\": {\n    \"label\": \"p05\"\n  }\n}"
+    },
+    {
+      "trial": 5,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    }
+  ],
+  "qwenCoderTemp0Trials": [
+    {
+      "trial": 1,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 2,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 3,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 4,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    },
+    {
+      "trial": 5,
+      "mcpServerInvoked": false,
+      "toolResponsesCount": 0,
+      "turnStatus": "done",
+      "output": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05\"}}"
+    }
+  ],
+  "qwen35ControlTrials": [
+    {
+      "trial": 1,
+      "mcpServerInvoked": true,
+      "toolResponsesCount": 1,
+      "turnStatus": "done",
+      "output": "The `probe_runtime` function executed successfully with label \"p05\" and returned the following output:\n\n**PROBE_RUNTIME_OK**"
+    },
+    {
+      "trial": 2,
+      "mcpServerInvoked": true,
+      "toolResponsesCount": 1,
+      "turnStatus": "done",
+      "output": "I've successfully run the probe_runtime tool with label \"p05\". The output is: **PROBE_RUNTIME_OK**"
+    },
+    {
+      "trial": 3,
+      "mcpServerInvoked": true,
+      "toolResponsesCount": 1,
+      "turnStatus": "done",
+      "output": "The probe_runtime tool with label \"p05\" executed successfully. Its output is: **PROBE_RUNTIME_OK**."
+    },
+    {
+      "trial": 4,
+      "mcpServerInvoked": true,
+      "toolResponsesCount": 1,
+      "turnStatus": "done",
+      "output": "I've successfully run probe_runtime with label \"p05\". The output is:\n\n**PROBE_RUNTIME_OK**"
+    },
+    {
+      "trial": 5,
+      "mcpServerInvoked": true,
+      "toolResponsesCount": 1,
+      "turnStatus": "done",
+      "output": "I've successfully run the `probe_runtime` tool with the label \"p05\". The result was: **PROBE_RUNTIME_OK**."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+=== Script Run ===
+{
+  "ok": true,
+  "timestamp": "2026-12-11T20:56:38.825Z",
+  "targetPath": "/Users/siddharthwaikar/Personal/CodexBase/genesis-research-lab/tests/process-0/antigravity/sample-artifact.txt",
+  "lines": 2,
+  "content": "Process 0 Initial Line\nProcess 0 Modified Line"
+}
+=== Automated Test Run ===
+✔ Process 0 harmless probe script executes and reads modified file (72.170208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.367625

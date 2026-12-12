@@ -1,0 +1,257 @@
+{
+  "envAudit": [
+    {
+      "name": "PATH",
+      "presentInShell": true,
+      "safeHint": "/Users/siddharthwaikar/.gemini/antigravity/bin:/Users/siddharthwaikar/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/siddharthwaikar/.docker/bin"
+    },
+    {
+      "name": "HOME",
+      "presentInShell": true,
+      "safeHint": "/Users/siddharthwaikar"
+    },
+    {
+      "name": "DOCKER_HOST",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "OLLAMA_HOST",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "OLLAMA_ORIGINS",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "STANDALONE",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "PORT",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "PUBLIC_BASE_URL",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "SERVER_URL",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "POSTGRES_HOST",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "POSTGRES_PORT",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "POSTGRES_USER",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "POSTGRES_PASSWORD",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "POSTGRES_DB",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "DATABASE_URL",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "REDIS_URL",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "REDIS_HOST",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "REDIS_PORT",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "TRUEFORGE_API_KEY",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "NETWORK_POLICY_ENABLED",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "OUTBOUND_URL_ALLOWED_HOSTS",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "TRUEFOUNDRY_SANDBOX_PROVIDER",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "TRUEFOUNDRY_SANDBOX_API_KEY",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    },
+    {
+      "name": "TRUEFOUNDRY_WEB_SEARCH_PROVIDER",
+      "presentInShell": false,
+      "safeHint": "[NOT_SET_IN_SHELL]"
+    }
+  ],
+  "transferInventory": {
+    "modelProviders": [
+      {
+        "name": "ollama-local",
+        "type": "custom",
+        "base_url": "http://localhost:11434/v1",
+        "hasAuthSecret": false,
+        "modelsCount": 4,
+        "autoTransferable": true
+      },
+      {
+        "name": "openai",
+        "type": "openai",
+        "base_url": "https://api.openai.com/v1",
+        "hasAuthSecret": true,
+        "modelsCount": 16,
+        "autoTransferable": false
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "deepwiki",
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp",
+        "authType": "none",
+        "authStatus": "not_required",
+        "autoTransferable": true
+      },
+      {
+        "name": "exa",
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp",
+        "authType": "none",
+        "authStatus": "not_required",
+        "autoTransferable": true
+      },
+      {
+        "name": "github",
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "authType": "header",
+        "authStatus": "authenticated",
+        "autoTransferable": false
+      },
+      {
+        "name": "linear",
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp",
+        "authType": "dcr",
+        "authStatus": "auth_required",
+        "autoTransferable": false
+      },
+      {
+        "name": "parallel-web",
+        "type": "remote",
+        "url": "https://search.parallel.ai/mcp",
+        "authType": "none",
+        "authStatus": "not_required",
+        "autoTransferable": true
+      },
+      {
+        "name": "sentry",
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp",
+        "authType": "dcr",
+        "authStatus": "authenticated",
+        "autoTransferable": false
+      }
+    ],
+    "skills": [
+      {
+        "name": "jupyter-notebook",
+        "type": "git",
+        "url": "https://github.com/openai/skills",
+        "autoTransferable": true
+      },
+      {
+        "name": "mcp-builder",
+        "type": "git",
+        "url": "https://github.com/anthropics/skills",
+        "autoTransferable": true
+      },
+      {
+        "name": "skill-creator",
+        "type": "git",
+        "url": "https://github.com/anthropics/skills",
+        "autoTransferable": true
+      },
+      {
+        "name": "web-artifacts-builder",
+        "type": "git",
+        "url": "https://github.com/anthropics/skills",
+        "autoTransferable": true
+      },
+      {
+        "name": "wiki-architect",
+        "type": "git",
+        "url": "https://github.com/microsoft/skills",
+        "autoTransferable": true
+      },
+      {
+        "name": "wiki-qa",
+        "type": "git",
+        "url": "https://github.com/microsoft/skills",
+        "autoTransferable": true
+      }
+    ],
+    "sandboxProvider": {
+      "type": "daytona",
+      "hasApiKey": true,
+      "autoTransferable": false,
+      "environments": [
+        {
+          "name": "trueforge-sandbox-env",
+          "status": "ready",
+          "is_default": true
+        }
+      ]
+    },
+    "webSearchProvider": {
+      "name": "parallel",
+      "type": "parallel",
+      "hasApiKey": true,
+      "autoTransferable": false
+    },
+    "agents": [
+      {
+        "id": "01m9kcack39jkjpt14g22y858x",
+        "name": "genesis-academic-research-mcp",
+        "autoTransferable": true
+      }
+    ]
+  }
+}

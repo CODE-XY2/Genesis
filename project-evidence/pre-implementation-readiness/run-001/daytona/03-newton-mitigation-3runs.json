@@ -1,0 +1,103 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-12-11T21:24:47.900Z",
+      "newtonArtifact": {
+        "kind": "python_simulation",
+        "files": [
+          {
+            "path": "main.py",
+            "content": "import json\nimport math\nimport socket\n\nn = 10\nsum_of_squares = sum(i**2 for i in range(1, n+1))\nresult = {\n    \"run\": 1,\n    \"n\": n,\n    \"sum_of_squares\": sum_of_squares,\n    \"host\": socket.gethostname()\n}\nwith open('simulation_result.json', 'w') as f:\n    json.dump(result, f)"
+          }
+        ],
+        "entrypoint": "main.py",
+        "dependencies": [],
+        "expected_outputs": [
+          "simulation_result.json"
+        ],
+        "validation_plan": [
+          "Check exit code 0",
+          "Verify simulation_result.json exists and contains numeric result"
+        ]
+      },
+      "sandboxId": "v1:daytona:default.74c31fa8-a56c-4c15-b21d-0e94e6a0139b",
+      "execResponse": "{\"success\":true,\"response\":{\"exitCode\":0,\"result\":\"cb48373f8f960ddf819190b91984fd43d4cbe590378d8346bfaf02f28ede2dad  simulation_result.json\\n\"}}",
+      "downloadStatus": 200,
+      "downloadedBody": {
+        "run": 1,
+        "n": 10,
+        "sum_of_squares": 385,
+        "host": "2758fb89-8986-4520-8ede-b6b0669dcf22"
+      },
+      "sha256": "cb48373f8f960ddf819190b91984fd43d4cbe590378d8346bfaf02f28ede2dad",
+      "persistedFile": "newton-run-1-artifact.json"
+    },
+    {
+      "run": 2,
+      "timestamp": "2026-12-11T21:25:31.085Z",
+      "newtonArtifact": {
+        "kind": "python_simulation",
+        "files": [
+          {
+            "path": "main.py",
+            "content": "import json\nimport math\nimport socket\n\nn = 20\nsum_of_squares = sum(i**2 for i in range(1, n+1))\nresult = {\n    \"run\": 2,\n    \"n\": n,\n    \"sum_of_squares\": sum_of_squares,\n    \"host\": socket.gethostname()\n}\nwith open('simulation_result.json', 'w') as f:\n    json.dump(result, f)"
+          }
+        ],
+        "entrypoint": "main.py",
+        "dependencies": [],
+        "expected_outputs": [
+          "simulation_result.json"
+        ],
+        "validation_plan": [
+          "Check exit code 0",
+          "Verify simulation_result.json exists and contains numeric result"
+        ]
+      },
+      "sandboxId": "v1:daytona:default.cd1792ed-ccbd-4a07-9056-55f9cdf35e36",
+      "execResponse": "{\"success\":true,\"response\":{\"exitCode\":0,\"result\":\"569d9989f197e0f7fb5830c7be0eb9b8bb107263df81000a46a3569b59f23ee7  simulation_result.json\\n\"}}",
+      "downloadStatus": 200,
+      "downloadedBody": {
+        "run": 2,
+        "n": 20,
+        "sum_of_squares": 2870,
+        "host": "87de9a63-3e29-4933-8e62-81f16f83dc08"
+      },
+      "sha256": "569d9989f197e0f7fb5830c7be0eb9b8bb107263df81000a46a3569b59f23ee7",
+      "persistedFile": "newton-run-2-artifact.json"
+    },
+    {
+      "run": 3,
+      "timestamp": "2026-12-11T21:26:27.175Z",
+      "newtonArtifact": {
+        "kind": "python_simulation",
+        "files": [
+          {
+            "path": "main.py",
+            "content": "import json\nimport math\nimport socket\n\nn = 30\nsum_of_squares = sum(i**2 for i in range(1, n+1))\nresult = {\n    \"run\": 3,\n    \"n\": n,\n    \"sum_of_squares\": sum_of_squares,\n    \"host\": socket.gethostname()\n}\nwith open('simulation_result.json', 'w') as f:\n    json.dump(result, f)"
+          }
+        ],
+        "entrypoint": "main.py",
+        "dependencies": [],
+        "expected_outputs": [
+          "simulation_result.json"
+        ],
+        "validation_plan": [
+          "Check exit code 0",
+          "Verify simulation_result.json exists and contains numeric result"
+        ]
+      },
+      "sandboxId": "v1:daytona:default.49027905-81b2-4a5b-a32e-99d254900acf",
+      "execResponse": "{\"success\":true,\"response\":{\"exitCode\":0,\"result\":\"a20138b47c13c89f45916cae51025cd3e1e34785202715bbd8a247c620f4f0b1  simulation_result.json\\n\"}}",
+      "downloadStatus": 200,
+      "downloadedBody": {
+        "run": 3,
+        "n": 30,
+        "sum_of_squares": 9455,
+        "host": "9b350145-856f-4567-96a5-1de11dabe4f7"
+      },
+      "sha256": "a20138b47c13c89f45916cae51025cd3e1e34785202715bbd8a247c620f4f0b1",
+      "persistedFile": "newton-run-3-artifact.json"
+    }
+  ]
+}

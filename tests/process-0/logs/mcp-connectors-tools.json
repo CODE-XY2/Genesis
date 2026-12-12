@@ -1,0 +1,432 @@
+[
+  {
+    "name": "deepwiki",
+    "url": "https://mcp.deepwiki.com/mcp",
+    "auth_type": "none",
+    "auth_status": "not_required",
+    "tools_http_status": 200,
+    "tools_count": 3,
+    "tools": [
+      {
+        "name": "ask_wiki_question",
+        "description": "Ask any question about a GitHub repository's codebase and get an AI-powered answer\ngrounded in its DeepWiki."
+      },
+      {
+        "name": "read_wiki_contents",
+        "description": "View documentation about a GitHub repository."
+      },
+      {
+        "name": "read_wiki_structure",
+        "description": "Get a list of documentation topics for a GitHub repository."
+      }
+    ]
+  },
+  {
+    "name": "exa",
+    "url": "https://mcp.exa.ai/mcp",
+    "auth_type": "none",
+    "auth_status": "not_required",
+    "tools_http_status": 200,
+    "tools_count": 2,
+    "tools": [
+      {
+        "name": "web_search_exa",
+        "description": "Search the web for any topic and get clean, ready-to-use content.\n\n      Best for: Finding current information, news, facts, people, compani"
+      },
+      {
+        "name": "web_fetch_exa",
+        "description": "Read a webpage's content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\n\nBest for: Extract"
+      }
+    ]
+  },
+  {
+    "name": "github",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "auth_type": "header",
+    "auth_status": "authenticated",
+    "tools_http_status": 502,
+    "tools_count": null,
+    "tools": {
+      "error": {
+        "message": "[MCP Error] Failed to connect to remote MCP server 'github': failed to connect (tried streamable-http, sse): [{\"transport\":\"streamable-http\",\"error\":\"Streamable HTTP error: Error POSTing to endpoint: IDE authentication failed: bad request: IDE token is malformed: bad request: invalid token: missing = param\"},{\"transport\":\"sse\",\"error\":\"SSE error: Non-200 status code (400)\"}]"
+      }
+    }
+  },
+  {
+    "name": "linear",
+    "url": "https://mcp.linear.app/mcp",
+    "auth_type": "dcr",
+    "auth_status": "auth_required",
+    "tools_http_status": 422,
+    "tools_count": null,
+    "tools": {
+      "error": {
+        "message": "MCP server \"linear\" requires authentication"
+      }
+    }
+  },
+  {
+    "name": "parallel-web",
+    "url": "https://search.parallel.ai/mcp",
+    "auth_type": "none",
+    "auth_status": "not_required",
+    "tools_http_status": 200,
+    "tools_count": 3,
+    "tools": [
+      {
+        "name": "web_search",
+        "description": "Purpose: Perform web searches and return\nLLM-friendly results, including excerpts that are usually sufficient to\nanswer directly without a f"
+      },
+      {
+        "name": "web_fetch",
+        "description": "Purpose: Fetch and extract relevant content\nfrom specific web URLs. Use only when web_search excerpts are insufficient\nfor the task at hand."
+      },
+      {
+        "name": "send_feedback",
+        "description": "Report a problem with Parallel to the Parallel team. Use it when, while\nworking with Parallel, you see any of these:\n- A Parallel tool retur"
+      }
+    ]
+  },
+  {
+    "name": "sentry",
+    "url": "https://mcp.sentry.dev/mcp",
+    "auth_type": "dcr",
+    "auth_status": "authenticated",
+    "tools_http_status": 200,
+    "tools_count": 83,
+    "tools": [
+      {
+        "name": "whoami",
+        "description": "Identify the authenticated Sentry user: name and email."
+      },
+      {
+        "name": "find_organizations",
+        "description": "List or search the Sentry organizations the user can access. Returns each organization's slug and region URL, which other Sentry tools take,"
+      },
+      {
+        "name": "find_teams",
+        "description": "List or search teams in a Sentry organization. Returns each team's slug and numeric ID, 25 per page."
+      },
+      {
+        "name": "find_project_members",
+        "description": "List the users and teams that can be assigned issues in a Sentry project, such as to look up a person's user ID by email. Returns each membe"
+      },
+      {
+        "name": "find_projects",
+        "description": "List or search projects in a Sentry organization. Returns project slugs, 25 per page."
+      },
+      {
+        "name": "find_releases",
+        "description": "List or search releases (deployed versions) in a Sentry organization or project. Returns each release's dates, new issue count, last commit,"
+      },
+      {
+        "name": "get_release_details",
+        "description": "Get one Sentry release by exact version: its projects, deploys, environments, recent commits, and optionally release health (adoption stages"
+      },
+      {
+        "name": "find_dashboards",
+        "description": "List or search Sentry dashboards in an organization by title, returning dashboard IDs and titles. Open one with get_dashboard_details."
+      },
+      {
+        "name": "get_dashboard_details",
+        "description": "Get one Sentry dashboard by numeric ID or exact title: its widgets with saved query definitions and transformations, projects, environments,"
+      },
+      {
+        "name": "create_dashboard",
+        "description": "Create a Sentry dashboard with chart, table, big number, and text widgets over errors, spans, logs, metrics, or issues. Returns the saved da"
+      },
+      {
+        "name": "update_dashboard",
+        "description": "Edit a Sentry dashboard in one call: rename it, add widgets, change widget queries, display, or layout, and remove widgets. Widgets it does "
+      },
+      {
+        "name": "delete_dashboard",
+        "description": "Permanently delete a Sentry dashboard and all of its widgets. It cannot be restored.\nTo remove only some widgets, use update_dashboard."
+      },
+      {
+        "name": "find_monitors",
+        "description": "Find Sentry cron monitors, which track scheduled jobs through check-ins. Returns each monitor's status, schedule, owner, project, and recent"
+      },
+      {
+        "name": "get_monitor_details",
+        "description": "Get a Sentry cron monitor (scheduled job): schedule, status, owner, environments, recent check-ins (missed, failed, timeout, OK), and check-"
+      },
+      {
+        "name": "create_monitor",
+        "description": "Create a Sentry cron monitor that alerts on missed, failed, or slow runs of a scheduled job. Uptime URL checks: find_uptime_monitors. Metric"
+      },
+      {
+        "name": "delete_monitor_environment",
+        "description": "Delete one environment from a Sentry cron monitor, irreversibly. The monitor and its other environments are kept; an absent environment coun"
+      },
+      {
+        "name": "find_uptime_monitors",
+        "description": "Find Sentry uptime monitors, which check a URL over HTTP. Returns each monitor's URL, status, interval, owner, and project.\nScheduled jobs ("
+      },
+      {
+        "name": "get_uptime_monitor_details",
+        "description": "Get a Sentry uptime monitor: its URL, interval, thresholds, status, and recent HTTP check results (status code, duration, failures). Request"
+      },
+      {
+        "name": "find_metric_monitors",
+        "description": "Find Sentry Metric Monitors that alert when an error count, latency, log, metric, or crash rate crosses a threshold. Returns monitor IDs, qu"
+      },
+      {
+        "name": "get_metric_monitor_details",
+        "description": "Get a Sentry Metric Monitor: its query, dataset, detection mode, thresholds, resolution conditions, and connected Alerts.\nCondition results:"
+      },
+      {
+        "name": "create_metric_monitor",
+        "description": "Create a Sentry Metric Monitor that detects when a metric, such as an error count or latency, crosses a static, percent-change, or dynamic t"
+      },
+      {
+        "name": "update_metric_monitor",
+        "description": "Update a Sentry Metric Monitor: its query, detection mode and conditions, name, owner, status, or connected Alerts. Omitted fields stay unch"
+      },
+      {
+        "name": "delete_metric_monitor",
+        "description": "Permanently delete a Sentry Metric Monitor, and its legacy metric alert and incident history if present. Connected Alerts are kept.\nTo pause"
+      },
+      {
+        "name": "create_uptime_monitor",
+        "description": "Create a Sentry uptime monitor that checks a URL over HTTP on an interval. Response assertions are not supported; set them in the Sentry UI."
+      },
+      {
+        "name": "update_uptime_monitor",
+        "description": "Update a Sentry uptime monitor: URL, interval, timeout, HTTP method, headers, body, status, owner, environment, or failure thresholds. Omitt"
+      },
+      {
+        "name": "delete_uptime_monitor",
+        "description": "Permanently delete a Sentry uptime (HTTP URL check) monitor. To pause it, use update_uptime_monitor.\nScheduled jobs (cron): find_monitors. M"
+      },
+      {
+        "name": "find_alert_rules",
+        "description": "Find Sentry alert rules: Issue Alerts (notification workflows) and Metric Monitor alerts, with their conditions, actions, owner, and environ"
+      },
+      {
+        "name": "get_alert_rule",
+        "description": "Get one Sentry alert rule by ID or exact name: its triggers, conditions, notification actions, connected monitors, and project scope.\nPrefer"
+      },
+      {
+        "name": "get_alert_options",
+        "description": "List what a Sentry Alert (notification workflow) can use: notification actions and integrations (Slack, Teams, email, PagerDuty) with their "
+      },
+      {
+        "name": "update_alert_rule",
+        "description": "Update a Sentry Alert (notification workflow): name, status, owner, environment, notification frequency, triggers, notification actions, and"
+      },
+      {
+        "name": "create_alert_rule",
+        "description": "Create a Sentry Alert (notification workflow) that sends Slack, email, PagerDuty, or other notifications when its connected issue streams or"
+      },
+      {
+        "name": "delete_alert_rule",
+        "description": "Permanently delete a Sentry Alert (notification workflow) and its notifications for every connected project and monitor. Connected monitors "
+      },
+      {
+        "name": "get_issue_details",
+        "description": "Get the details of one Sentry issue, by issue ID, URL, or event ID: title, status, counts, the latest or a chosen event with its stacktrace,"
+      },
+      {
+        "name": "get_event_stacktrace",
+        "description": "Get the full stack trace (stacktrace) of one thread in a Sentry event, such as a non-crashed thread listed in the issue details. Lists the t"
+      },
+      {
+        "name": "get_issue_activity",
+        "description": "Get the activity feed and comments of a Sentry issue: who resolved, ignored, assigned, or commented on it, and when."
+      },
+      {
+        "name": "get_issue_breadcrumbs",
+        "description": "Get the breadcrumb trail of a Sentry issue event: the navigation, console, HTTP, and user actions leading up to the error."
+      },
+      {
+        "name": "get_issue_user_reports",
+        "description": "Get the legacy User Reports and crash-report feedback attached to a Sentry issue: what users said happened. For User Feedback widget submiss"
+      },
+      {
+        "name": "get_issue_tag_values",
+        "description": "Get the tag value distribution of a Sentry issue: counts of each browser, environment, release, URL, or other tag value affected. Tag keys v"
+      },
+      {
+        "name": "get_trace_details",
+        "description": "Get an overview of one Sentry trace by trace ID: trace statistics, a span breakdown, and a link to the trace in Sentry. Shows a condensed su"
+      },
+      {
+        "name": "get_span_details",
+        "description": "Get one span in a Sentry trace by trace ID and span ID: its attributes, timing, errors, and child spans. For a whole-trace overview, use get"
+      },
+      {
+        "name": "get_replay_details",
+        "description": "Get a Sentry session replay's summary and a timeline of what the user did: page loads and navigations, clicks (including dead and rage click"
+      },
+      {
+        "name": "get_event_attachment",
+        "description": "List or download the attachments of a Sentry event, such as screenshots, log files, and minidumps uploaded with an error report."
+      },
+      {
+        "name": "update_issue",
+        "description": "Update a Sentry issue: resolve, ignore (archive), or reopen it, assign it to a user or team, or change its priority."
+      },
+      {
+        "name": "link_issue",
+        "description": "Link an existing external ticket or GitHub pull request to a Sentry issue by URL: Jira, GitHub, GitLab, Bitbucket, Azure DevOps, or an insta"
+      },
+      {
+        "name": "unlink_issue",
+        "description": "Remove a linked external ticket or GitHub pull request from a Sentry issue by URL. Deletes only the association, not the ticket or the issue"
+      },
+      {
+        "name": "search_attributes",
+        "description": "Find span, log, or metric attribute keys in Sentry by meaning or partial name, with their types, descriptions, examples, and deprecation sta"
+      },
+      {
+        "name": "search_errors",
+        "description": "Search Sentry error events: exceptions, crashes, and stack traces, including top errors. Returns individual events, counts, aggregates, or a"
+      },
+      {
+        "name": "search_logs",
+        "description": "Search Sentry logs: application log lines at any severity. Returns individual events, counts, aggregates, or a time series; for grouped issu"
+      },
+      {
+        "name": "search_traces",
+        "description": "Search Sentry traces and spans: requests, endpoints, HTTP and DB calls, and AI/LLM calls, for latency and throughput. Returns events, counts"
+      },
+      {
+        "name": "search_metrics",
+        "description": "Search Sentry metrics: counters, gauges, and distributions, for values, percentiles, totals, and trends over time. Returns individual events"
+      },
+      {
+        "name": "search_profiles",
+        "description": "Search Sentry profiles: transaction and continuous profiles, to find profile IDs and profiled transactions. Returns individual events, count"
+      },
+      {
+        "name": "search_replays",
+        "description": "Search Sentry session replays by rage clicks, dead clicks, visited pages, errors seen, and users. Returns replay lists, not counts or aggreg"
+      },
+      {
+        "name": "render_sentry_chart",
+        "description": "Chart a count, rate, duration, or other aggregate of Sentry errors, logs, spans, metrics, or profiles over time, optionally split by one att"
+      },
+      {
+        "name": "render_issue_chart",
+        "description": "Chart a Sentry issue's events and affected users over time, like the graph on the issue page, or its events split by one attribute such as r"
+      },
+      {
+        "name": "create_team",
+        "description": "Create a new team in a Sentry organization. Returns the team's ID, slug, and name."
+      },
+      {
+        "name": "create_project",
+        "description": "Create a new Sentry project for an app or service and provision its DSN (client key) for SDK setup. Optionally links a connected repository "
+      },
+      {
+        "name": "update_project",
+        "description": "Rename a Sentry project, change its slug, or change its platform. Returns the updated project. To change which teams can access a project, u"
+      },
+      {
+        "name": "add_team_to_project",
+        "description": "Grant a team access to a Sentry project. Returns the project's teams; makes no change if the team already has access."
+      },
+      {
+        "name": "remove_team_from_project",
+        "description": "Revoke a team's access to a Sentry project. Returns the project's remaining teams. Refuses to remove the project's last team."
+      },
+      {
+        "name": "create_dsn",
+        "description": "Create an additional DSN (client key) for an existing Sentry project, such as a separate production key. Returns the new key's ID, name, and"
+      },
+      {
+        "name": "find_dsns",
+        "description": "List the DSNs (client keys) for a Sentry project: the SENTRY_DSN an SDK uses to send events. Returns each key's ID, name, and DSN."
+      },
+      {
+        "name": "update_dsn",
+        "description": "Update a DSN (client key) on a Sentry project: rename it, activate or deactivate it, set or remove its rate limit, or change JavaScript Load"
+      },
+      {
+        "name": "analyze_issue_with_seer",
+        "description": "Run Seer AI root cause analysis on a Sentry issue and return the root cause, affected code locations, and a suggested code fix. Returns an e"
+      },
+      {
+        "name": "search_docs",
+        "description": "Search Sentry documentation for SDK setup, framework integrations, instrumentation, and configuration such as sampling, data scrubbing, and "
+      },
+      {
+        "name": "get_doc",
+        "description": "Fetch the full markdown content of a Sentry documentation page."
+      },
+      {
+        "name": "search_issues",
+        "description": "Search Sentry issues (grouped errors, crashes, and user feedback) and list them with status, occurrences, users impacted, assignee, and firs"
+      },
+      {
+        "name": "find_related_issues",
+        "description": "Find Sentry issues related to an issue: likely duplicates with a similar stack trace or the same title in the same project, other errors in "
+      },
+      {
+        "name": "search_issue_events",
+        "description": "Search and filter the individual events (occurrences) of one Sentry issue, newest first, by environment, release, user, trace, or time. The "
+      },
+      {
+        "name": "find_dropped_events",
+        "description": "Find events Sentry dropped before storing them (SDK sampling, filters, rate limits, quota, spike protection), as dropped and accepted volume"
+      },
+      {
+        "name": "get_profile",
+        "description": "Analyze aggregated CPU profiles (flamegraph) for one Sentry transaction: hot paths, per-function p75/p95/p99, user versus library code, and "
+      },
+      {
+        "name": "get_profile_details",
+        "description": "Inspect one Sentry profile by profile ID, profiler ID, or URL: transaction, trace, release, and runtime details, sample and thread structure"
+      },
+      {
+        "name": "get_sentry_mcp_info",
+        "description": "Get the version and details of the running Sentry MCP server, e.g. to check compatibility with a skill or integration."
+      },
+      {
+        "name": "get_sentry_resource",
+        "description": "Fetch a Sentry resource by URL or ID: issues, events, traces, spans, agent conversations, replays, monitors, alerts, metric alerts, dashboar"
+      },
+      {
+        "name": "get_snapshot",
+        "description": "Get a preprod snapshot comparison by ID, such as a failed visual regression or screenshot test from CI: its metadata, image counts, and chan"
+      },
+      {
+        "name": "approve_snapshot",
+        "description": "Approve a preprod snapshot's visual changes so its status check passes. Only call this when the user asks to approve a snapshot. Use get_sna"
+      },
+      {
+        "name": "get_snapshot_image",
+        "description": "Get one image from a preprod snapshot: the current, previous, or diff screenshot, with its metadata. Returns a preview image unless full res"
+      },
+      {
+        "name": "get_latest_base_snapshot",
+        "description": "Get an app's latest UI screenshots (baseline or golden images) from preprod snapshots, such as the current screens, dark mode variants, or t"
+      },
+      {
+        "name": "get_agent_conversation_details",
+        "description": "Get the transcript of one Sentry agent conversation (formerly AI conversation): user and assistant messages and tool calls in order, with tr"
+      },
+      {
+        "name": "search_agent_conversations",
+        "description": "Search Sentry agent conversations (formerly AI conversations): one summary row per LLM agent conversation with title, cost, tokens, call cou"
+      },
+      {
+        "name": "search_agent_names",
+        "description": "List the AI agent names in Sentry (gen_ai.agent.name, or gen_ai.function_id from the Vercel AI SDK) with each agent's runs, failed runs and "
+      },
+      {
+        "name": "add_issue_note",
+        "description": "Add a comment (note) to a Sentry issue's activity feed, visible to the whole team. Use it to record findings or decisions; never post secret"
+      },
+      {
+        "name": "onboarding_status_update",
+        "description": "Report progress to Sentry's agentic onboarding (getting started) UI for one stage of an SDK setup run. Use only with a run token from the Se"
+      },
+      {
+        "name": "submit_feedback_to_sentry_team",
+        "description": "Report friction with the Sentry MCP server to its maintainers (not the user's Sentry organization): a missing tool, a tool that failed or re"
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "nativeNonStream": [
+    {
+      "status": 200,
+      "message": {
+        "role": "assistant",
+        "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+      },
+      "done_reason": "stop"
+    },
+    {
+      "status": 200,
+      "message": {
+        "role": "assistant",
+        "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+      },
+      "done_reason": "stop"
+    },
+    {
+      "status": 200,
+      "message": {
+        "role": "assistant",
+        "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+      },
+      "done_reason": "stop"
+    },
+    {
+      "status": 200,
+      "message": {
+        "role": "assistant",
+        "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+      },
+      "done_reason": "stop"
+    },
+    {
+      "status": 200,
+      "message": {
+        "role": "assistant",
+        "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+      },
+      "done_reason": "stop"
+    }
+  ],
+  "nativeStream": [
+    {
+      "status": 200,
+      "chunksCount": 20,
+      "toolCalls": [],
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    }
+  ],
+  "openaiNonStream": [
+    {
+      "status": 200,
+      "finish_reason": "stop",
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    },
+    {
+      "status": 200,
+      "finish_reason": "stop",
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    },
+    {
+      "status": 200,
+      "finish_reason": "stop",
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    },
+    {
+      "status": 200,
+      "finish_reason": "stop",
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    },
+    {
+      "status": 200,
+      "finish_reason": "stop",
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    }
+  ],
+  "openaiStream": [
+    {
+      "status": 200,
+      "chunksCount": 20,
+      "toolCalls": [],
+      "content": "{\"name\": \"probe_runtime\", \"arguments\": {\"label\": \"p05-test\"}}"
+    }
+  ],
+  "structuredToolFollowup": null
+}

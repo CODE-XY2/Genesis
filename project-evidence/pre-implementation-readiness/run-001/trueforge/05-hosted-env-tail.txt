@@ -1,0 +1,117 @@
+=== STANDALONE: false tail ===
+ defaultValue: 1e4
+      }),
+      TRUEFOUNDRY_SERVICEFOUNDRY_HTTP_AGENT_TIMEOUT_MS: parsePositiveInt({
+        envKey: "TRUEFOUNDRY_SERVICEFOUNDRY_HTTP_AGENT_TIMEOUT_MS",
+        raw: getEnv("TRUEFOUNDRY_SERVICEFOUNDRY_HTTP_AGENT_TIMEOUT_MS"),
+        defaultValue: 3e3
+      }),
+      TRUEFOUNDRY_MTLS_ENABLED: parseBoolean({
+        envKey: "TRUEFOUNDRY_MTLS_ENABLED",
+        raw: getEnv("TRUEFOUNDRY_MTLS_ENABLED"),
+        defaultValue: false
+      }),
+      TRUEFOUNDRY_MTLS_CERTS_DIR: getEnv("TRUEFOUNDRY_MTLS_CERTS_DIR", { defaultValue: "/etc/tls/truefoundry" }) ?? "/etc/tls/truefoundry",
+      TRUEFOUNDRY_SANDBOX_ENABLED: parseBoolean({
+        envKey: "TRUEFOUNDRY_SANDBOX_ENABLED",
+        raw: getEnv("TRUEFOUNDRY_SANDBOX_ENABLED"),
+        defaultValue: false
+      }),
+      TRUEFOUNDRY_SANDBOX_PROVIDER: parseTrueFoundrySandboxProvider(
+        getEnv("TRUEFOUNDRY_SANDBOX_PROVIDER", { required: false })
+      ),
+      TRUEFOUNDRY_SANDBOX_API_KEY: getEnv("TRUEFOUNDRY_SANDBOX_API_KEY", { required: false }),
+      TRUEFOUNDRY_SANDBOX_SERVER_URL: getEnv("TRUEFOUNDRY_SANDBOX_SERVER_URL", { required: false }),
+      TRUEFOUNDRY_SANDBOX_SETTINGS: getEnv("TRUEFOUNDRY_SANDBOX_SETTINGS", { required: false }),
+      TRUEFOUNDRY_TENANT_ID_TO_ALLOWED_MODEL_PROVIDER_ACCOUNTS: parseTenantIdToAllowedModelProviderAccounts(
+        getEnv("TRUEFOUNDRY_TENANT_ID_TO_ALLOWED_MODEL_PROVIDER_ACCOUNTS", { required: false })
+      ),
+      TRUEFOUNDRY_MODEL_ROUTING: parseTrueFoundryModelRouting(getEnv("TRUEFOUNDRY_MODEL_ROUTING", { required: false })),
+      TRUEFOUNDRY_GLOBAL_MODEL_LOGGING_ENABLED: parseBoolean({
+        envKey: "TRUEFOUNDRY_GLOBAL_MODEL_LOGGING_ENABLED",
+        raw: getEnv("TRUEFOUNDRY_GLOBAL_MODEL_LOGGING_ENABLED"),
+        defaultValue: false
+      }),
+      TRUEFOUNDRY_WEB_SEARCH_PROVIDER: parseTrueFoundryWebSearchProvider(
+        getEnv("TRUEFOUNDRY_WEB_SEARCH_PROVIDER", { required: false })
+      ),
+      TRUEFOUNDRY_AUTH_SERVER_URL: getEnv("TRUEFOUNDRY_AUTH_SERVER_URL", { required: false }),
+      TRUEFOUNDRY_TENANT_NAME: getEnv("TRUEFOUNDRY_TENANT_NAME", { required: false }),
+      TRUEFOUNDRY_MEMORY_ENABLED: parseBoolean({
+        envKey: "TRUEFOUNDRY_MEMORY_ENABLED",
+        raw: getEnv("TRUEFOUNDRY_MEMORY_ENABLED"),
+        defaultValue: false
+      }),
+      TRUEFOUNDRY_MEMORY_PROVIDER: parseTrueFoundryMemoryProvider(
+        getEnv("TRUEFOUNDRY_MEMORY_PROVIDER", { required: false })
+      ),
+      TRUEFOUNDRY_MEMORY_API_KEY: getEnv("TRUEFOUNDRY_MEMORY_API_KEY", { required: false }),
+      TRUEFOUNDRY_MEMORY_SERVER_URL: getEnv("TRUEFOUNDRY_MEMORY_SERVER_URL", { required: false }),
+      TRUEFOUNDRY_MEMORY_TENANT_ALLOWLIST: parseJsonStringArrayEnv({
+        envKey: "TRUEFOUNDRY_MEMORY_TENANT_ALLOWLIST",
+        raw: getEnv("TRUEFOUNDRY_MEMORY_TENANT_ALLOWLIST")
+      }),
+      TRUEFOUNDRY_MEMORY_SETTINGS: getEnv("TRUEFOUNDRY_MEMORY_SETTINGS", { required: false })
+    };
+    TrueForgeAuthMode = /* @__PURE__ */ ((TrueForgeAuthMode3) => {
+      TrueForgeAuthMode3["Standalone"] = "standalone";
+      TrueForgeAuthMode3["Oidc"] = "oidc";
+
+
+=== resolveRedisConnection ===
+function resolveRedisConnection() {
+  const sentinelEnabled = parseBoolean({
+    envKey: "REDIS_SENTINEL_ENABLED",
+    raw: getEnv("REDIS_SENTINEL_ENABLED"),
+    defaultValue: false
+  });
+  const url = optionalNonEmptyEnv("REDIS_URL");
+  const host2 = optionalNonEmptyEnv("REDIS_HOST");
+  const database = parseNonNegativeInt({
+    envKey: "REDIS_DB",
+    raw: getEnv("REDIS_DB"),
+    defaultValue: 0
+  });
+  const username = optionalNonEmptyEnv("REDIS_USERNAME");
+  const password = getEnv("REDIS_PASSWORD");
+  const passwordOrUndefined = password === void 0 || password === "" ? void 0 : password;
+  const tls = parseBoolean({
+    envKey: "REDIS_TLS_ENABLED",
+    raw: getEnv("REDIS_TLS_ENABLED"),
+    defaultValue: false
+  });
+  if (sentinelEnabled) {
+    const nodes = optionalNonEmptyEnv("REDIS_SENTINEL_NODES");
+    const masterName = optionalNonEmptyEnv("REDIS_SENTINEL_MASTER_NAME");
+    if (!nodes || !masterName || parseRedisSentinelNodes(nodes).length === 0) {
+      throw new Error(
+        "REDIS_SENTINEL_ENABLED=true requires non-empty REDIS_SENTINEL_NODES and REDIS_SENTINEL_MASTER_NAME."
+      );
+    }
+    if (url !== void 0 || host2 !== void 0) {
+      throw new Error(
+        "Re
+
+=== resolveOIDCConfig ===
+function resolveOIDCConfig() {
+  const issuerUrl = getEnv("OIDC_ISSUER_URL");
+  const clientId = getEnv("OIDC_CLIENT_ID");
+  const clientSecret = getEnv("OIDC_CLIENT_SECRET");
+  if (!issuerUrl && !clientId && !clientSecret) {
+    return void 0;
+  }
+  if (!issuerUrl || !clientId || !clientSecret) {
+    throw new Error(
+      "OIDC_ISSUER_URL, OIDC_CLIENT_ID, and OIDC_CLIENT_SECRET must all be set together, or all left unset (unset = fixed local admin identity, no IdP)."
+    );
+  }
+  return {
+    OIDC_ISSUER_URL: issuerUrl,
+    OIDC_CLIENT_ID: clientId,
+    OIDC_CLIENT_SECRET: clientSecret,
+    OIDC_USER_REFERENCE_CLAIM: getEnv("OIDC_USER_REFERENCE_CLAIM", { defaultValue: DEFAULT_OIDC_USER_REFERENCE_CLAIM }) ?? DEFAULT_OIDC_USER_REFERENCE_CLAIM,
+    OIDC_USER_DISPLAY_NAME_CLAIM: getEnv("OIDC_USER_DISPLAY_NAME_CLAIM", { defaultValue: DEFAULT_OIDC_USER_DISPLAY_NAME_CLAIM }) ?? DEFAULT_OIDC_USER_DISPLAY_NAME_CLAIM,
+    OIDC_USER_ROLE_CLAIM: getEnv("OIDC_USER_ROLE_CLAIM", { defaultValue: DEFAULT_OIDC_USER_ROLE_CLAIM }) ?? DEFAULT_OIDC_USER_ROLE_CLAIM,
+    OIDC_ADMIN_ROLE_VALUE: getEnv("OIDC_ADMIN_ROLE_VALUE", { defaultValue: DEFAULT_OIDC_ADMIN_ROLE_VALUE }) ?? DEFAULT_OIDC_ADMIN_ROLE_VALUE,
+    OIDC_SCOPES: parseOidcScopes(getEnv("OIDC_SCOPES", { defaultValue: DEFAULT_OIDC_SCOPES }) ?? DEFAULT_OIDC_SCOPES),
+    OIDC_ALLOWED_EMAILS: parseOidcAllowedEmails(getEnv("OIDC_ALLOWED_EMAILS")

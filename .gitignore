@@ -1,0 +1,51 @@
+# Environment & secret files (never commit real credentials)
+.env
+.env.*
+!.env.example
+!infra/trueforge/hosted.env.example
+*credentials*
+*.pem
+*.key
+*.secret*
+
+# Dependencies
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+.uv-cache/
+
+# Build & framework outputs
+.next/
+**/.next/
+dist/
+**/dist/
+build/
+**/build/
+out/
+**/.turbo/
+*.tsbuildinfo
+
+# Local runtime storage, data, backups & DB files
+data/*
+!data/.gitkeep
+backups/
+*.dump
+*.sqlite
+*.sqlite-*
+*.db
+
+# OS & temporary logs (preserve structured evidence & process-0 logs)
+.DS_Store
+**/.DS_Store
+*.log
+!tests/process-0/logs/*.log
+!project-evidence/**/*.log
+
+# Private research inputs inside evidence if ever placed
+project-evidence/**/private-*

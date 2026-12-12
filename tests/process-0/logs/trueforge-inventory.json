@@ -1,0 +1,1231 @@
+{
+  "/api/v1/auth/me": {
+    "status": 200,
+    "body": {
+      "data": {
+        "type": "default",
+        "tenant_id": "default",
+        "subject": {
+          "id": "trueforge-default",
+          "type": "user",
+          "display_name": "trueforge-default"
+        },
+        "roles": [
+          "admin"
+        ]
+      }
+    }
+  },
+  "/api/v1/capabilities": {
+    "status": 200,
+    "body": {
+      "data": {
+        "sandbox": {
+          "enabled": true,
+          "environments": {
+            "enabled": "[REDACTED]"
+          }
+        },
+        "skill": {
+          "enabled": true
+        },
+        "settings": {
+          "model_providers": {
+            "enabled": true,
+            "manage_providers": true
+          },
+          "mcp_servers": {
+            "enabled": true,
+            "manage_providers": true
+          },
+          "skills": {
+            "enabled": true,
+            "manage_providers": true
+          },
+          "sandbox_providers": {
+            "enabled": true,
+            "manage_providers": true
+          },
+          "web_search": {
+            "enabled": true,
+            "manage_providers": true
+          },
+          "memory_providers": {
+            "enabled": true,
+            "manage_providers": true
+          },
+          "auto_model_routing": {
+            "enabled": false,
+            "manage_providers": false
+          }
+        },
+        "web_search": {
+          "enabled": true
+        },
+        "auto_model_routing": {
+          "status": "not_supported"
+        },
+        "artifacts": {
+          "status": "not_supported"
+        },
+        "session_sharing": {
+          "granularity": "tenant"
+        }
+      }
+    }
+  },
+  "/api/v1/models": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "name": "ollama-local/gemma-4-e-4b",
+          "model_id": "gemma4:e4b",
+          "provider": {
+            "name": "ollama-local"
+          },
+          "properties": {
+            "context_length": 8192,
+            "max_output_tokens": "[REDACTED]",
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null,
+          "warning": "Reasoning effort is not configured for this model, which may affect TrueForge's performance."
+        },
+        {
+          "name": "ollama-local/qwen-3-5-4b",
+          "model_id": "qwen3.5:4b",
+          "provider": {
+            "name": "ollama-local"
+          },
+          "properties": {
+            "context_length": 8129,
+            "max_output_tokens": "[REDACTED]",
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null,
+          "warning": "Reasoning effort is not configured for this model, which may affect TrueForge's performance."
+        },
+        {
+          "name": "ollama-local/qwen-2-5-coder-7b",
+          "model_id": "qwen2.5-coder:7b",
+          "provider": {
+            "name": "ollama-local"
+          },
+          "properties": {
+            "context_length": 8192,
+            "max_output_tokens": "[REDACTED]",
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null,
+          "warning": "Reasoning effort is not configured for this model, which may affect TrueForge's performance."
+        },
+        {
+          "name": "ollama-local/qwen-3-embedding-0-6b",
+          "model_id": "qwen3-embedding:0.6b",
+          "provider": {
+            "name": "ollama-local"
+          },
+          "properties": {
+            "context_length": 8192,
+            "max_output_tokens": "[REDACTED]",
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null,
+          "warning": "Reasoning effort is not configured for this model, which may affect TrueForge's performance."
+        },
+        {
+          "name": "openai/chat-latest",
+          "model_id": "chat-latest",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 400000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "medium"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-3-codex",
+          "model_id": "gpt-5.3-codex",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 400000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-4",
+          "model_id": "gpt-5.4",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-4-mini",
+          "model_id": "gpt-5.4-mini",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 400000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-4-nano",
+          "model_id": "gpt-5.4-nano",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 400000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-4-pro",
+          "model_id": "gpt-5.4-pro",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-5",
+          "model_id": "gpt-5.5",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-5-pro",
+          "model_id": "gpt-5.5-pro",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-6-luna",
+          "model_id": "gpt-5.6-luna",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-6-sol",
+          "model_id": "gpt-5.6-sol",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-5-6-terra",
+          "model_id": "gpt-5.6-terra",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-6-astra",
+          "model_id": "gpt-6-astra",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-6-luna",
+          "model_id": "gpt-6-luna",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-6-sol",
+          "model_id": "gpt-6-sol",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-6-1-sol",
+          "model_id": "gpt-6.1-sol",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        },
+        {
+          "name": "openai/gpt-6-1-terra",
+          "model_id": "gpt-6.1-terra",
+          "provider": {
+            "name": "openai"
+          },
+          "properties": {
+            "context_length": 1050000,
+            "max_output_tokens": "[REDACTED]",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "auto_routing": {
+              "supported": false,
+              "unsupported_reason": "The model has no canonical model mapping."
+            }
+          },
+          "canonical_model": null
+        }
+      ]
+    }
+  },
+  "/api/v1/agents": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "01m9kcack39jkjpt14g22y858x",
+          "name": "genesis-academic-research-mcp",
+          "description": "a",
+          "manifest": {
+            "model": {
+              "type": "fixed",
+              "name": "ollama-local/qwen-2-5-coder-7b",
+              "params": {}
+            },
+            "instructions": "",
+            "mcp_servers": [
+              {
+                "name": "github",
+                "enable_tools": [
+                  "@all"
+                ],
+                "disable_tools": [],
+                "preload_tools": [],
+                "require_approval_for_tools": [
+                  "@all"
+                ],
+                "preload": false
+              }
+            ],
+            "skills": [
+              {
+                "name": "mcp-builder",
+                "preload": false
+              }
+            ],
+            "config": {
+              "iteration_limit": 512,
+              "sandbox": {
+                "enabled": true,
+                "file_downloads": true,
+                "environment_name": "[REDACTED]"
+              },
+              "dynamic_sub_agents": {
+                "enabled": false
+              },
+              "context_management": {
+                "compaction": {
+                  "enabled": true
+                },
+                "large_tool_response": {
+                  "enabled": true
+                }
+              },
+              "generative_ui": {
+                "enabled": true
+              },
+              "ask_user_questions": {
+                "enabled": true
+              },
+              "web_search": {
+                "enabled": true
+              },
+              "memory": {
+                "enabled": false
+              }
+            }
+          },
+          "created_by_subject": {
+            "subject_id": "trueforge-default",
+            "subject_type": "user",
+            "subject_display_name": "trueforge-default"
+          }
+        }
+      ],
+      "pagination": {
+        "limit": 50
+      }
+    }
+  },
+  "/api/v1/mcp-servers": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "name": "deepwiki",
+          "url": "https://mcp.deepwiki.com/mcp",
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "exa",
+          "url": "https://mcp.exa.ai/mcp",
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "github",
+          "url": "https://api.githubcopilot.com/mcp/",
+          "auth": {
+            "type": "[REDACTED]"
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "linear",
+          "url": "https://mcp.linear.app/mcp",
+          "auth": {
+            "type": "[REDACTED]"
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "parallel-web",
+          "url": "https://search.parallel.ai/mcp",
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "sentry",
+          "url": "https://mcp.sentry.dev/mcp",
+          "auth": {
+            "type": "[REDACTED]"
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        }
+      ]
+    }
+  },
+  "/api/v1/skills": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "name": "jupyter-notebook",
+          "description": "Perform data analysis in Jupyter notebooks — load data, compute, and visualize results."
+        },
+        {
+          "name": "mcp-builder",
+          "description": "Build Model Context Protocol (MCP) servers — tool definitions, transports, and packaging."
+        },
+        {
+          "name": "skill-creator",
+          "description": "Scaffold, refine, and package new Agent Skills, including SKILL.md structure and evaluation."
+        },
+        {
+          "name": "web-artifacts-builder",
+          "description": "Build self-contained web artifacts (HTML/JS/CSS) that render as interactive standalone pages."
+        },
+        {
+          "name": "wiki-architect",
+          "description": "Plan and structure a repository wiki / brief from a codebase (DeepWiki)."
+        },
+        {
+          "name": "wiki-qa",
+          "description": "Answer questions about a repository from its generated wiki (DeepWiki); companion to wiki-architect."
+        }
+      ]
+    }
+  },
+  "/api/v1/settings/configuration": {
+    "status": 200,
+    "body": {
+      "data": {
+        "manifest": {
+          "web_search": {
+            "enabled": true
+          },
+          "memory": {
+            "enabled": true
+          },
+          "auto_model_routing": {
+            "enabled": false,
+            "candidate_models": []
+          }
+        },
+        "updated_at": "2026-12-11T12:51:48.883Z"
+      }
+    }
+  },
+  "/api/v1/settings/model-providers": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "name": "ollama-local",
+          "manifest": {
+            "models": [
+              {
+                "model_id": "gemma4:e4b",
+                "name": "gemma-4-e-4b",
+                "properties": {
+                  "context_length": 8192,
+                  "max_output_tokens": "[REDACTED]"
+                }
+              },
+              {
+                "model_id": "qwen3.5:4b",
+                "name": "qwen-3-5-4b",
+                "properties": {
+                  "context_length": 8129,
+                  "max_output_tokens": "[REDACTED]"
+                }
+              },
+              {
+                "model_id": "qwen2.5-coder:7b",
+                "name": "qwen-2-5-coder-7b",
+                "properties": {
+                  "context_length": 8192,
+                  "max_output_tokens": "[REDACTED]"
+                }
+              },
+              {
+                "model_id": "qwen3-embedding:0.6b",
+                "name": "qwen-3-embedding-0-6b",
+                "properties": {
+                  "context_length": 8192,
+                  "max_output_tokens": "[REDACTED]"
+                }
+              }
+            ],
+            "type": "custom",
+            "name": "ollama-local",
+            "base_url": "http://localhost:11434/v1"
+          }
+        },
+        {
+          "name": "openai",
+          "manifest": {
+            "auth": {
+              "api_key": "[REDACTED]"
+            },
+            "models": [
+              {
+                "model_id": "chat-latest",
+                "name": "chat-latest",
+                "properties": {
+                  "context_length": 400000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "medium"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.3-codex",
+                "name": "gpt-5-3-codex",
+                "properties": {
+                  "context_length": 400000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.4",
+                "name": "gpt-5-4",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.4-mini",
+                "name": "gpt-5-4-mini",
+                "properties": {
+                  "context_length": 400000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.4-nano",
+                "name": "gpt-5-4-nano",
+                "properties": {
+                  "context_length": 400000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.4-pro",
+                "name": "gpt-5-4-pro",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.5",
+                "name": "gpt-5-5",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.5-pro",
+                "name": "gpt-5-5-pro",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "medium",
+                    "high",
+                    "xhigh"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.6-luna",
+                "name": "gpt-5-6-luna",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.6-sol",
+                "name": "gpt-5-6-sol",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-5.6-terra",
+                "name": "gpt-5-6-terra",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-6-astra",
+                "name": "gpt-6-astra",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-6-luna",
+                "name": "gpt-6-luna",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-6-sol",
+                "name": "gpt-6-sol",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-6.1-sol",
+                "name": "gpt-6-1-sol",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              },
+              {
+                "model_id": "gpt-6.1-terra",
+                "name": "gpt-6-1-terra",
+                "properties": {
+                  "context_length": 1050000,
+                  "max_output_tokens": "[REDACTED]",
+                  "reasoning_efforts": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              }
+            ],
+            "type": "openai",
+            "base_url": "https://api.openai.com/v1"
+          }
+        }
+      ]
+    }
+  },
+  "/api/v1/settings/mcp-servers": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "name": "deepwiki",
+          "manifest": {
+            "type": "remote",
+            "name": "deepwiki",
+            "url": "https://mcp.deepwiki.com/mcp",
+            "description": "Read documentation and ask questions about any public GitHub repository."
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "exa",
+          "manifest": {
+            "type": "remote",
+            "name": "exa",
+            "url": "https://mcp.exa.ai/mcp",
+            "description": "Search the web, fetch page contents, and find similar pages."
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "github",
+          "manifest": {
+            "type": "remote",
+            "name": "github",
+            "url": "https://api.githubcopilot.com/mcp/",
+            "description": "Work with issues, pull requests, repository files, and CI status.",
+            "auth": {
+              "type": "[REDACTED]",
+              "headers": "[REDACTED]"
+            }
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "linear",
+          "manifest": {
+            "type": "remote",
+            "name": "linear",
+            "url": "https://mcp.linear.app/mcp",
+            "description": "Search, read, and create Linear issues.",
+            "auth": {
+              "type": "[REDACTED]"
+            }
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "parallel-web",
+          "manifest": {
+            "type": "remote",
+            "name": "parallel-web",
+            "url": "https://search.parallel.ai/mcp",
+            "description": "Search the web and get ranked results with extracted content."
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        },
+        {
+          "name": "sentry",
+          "manifest": {
+            "type": "remote",
+            "name": "sentry",
+            "url": "https://mcp.sentry.dev/mcp",
+            "description": "Search errors, read stack traces, and check releases.",
+            "auth": {
+              "type": "[REDACTED]"
+            }
+          },
+          "auth_status": {
+            "status": "[REDACTED]"
+          }
+        }
+      ]
+    }
+  },
+  "/api/v1/settings/sandbox-providers": {
+    "status": 200,
+    "body": {
+      "data": {
+        "manifest": {
+          "type": "daytona",
+          "auth": {
+            "api_key": "[REDACTED]"
+          },
+          "exec_timeout_ms": 60000,
+          "auto_stop_interval_in_minutes": 5,
+          "auto_archive_interval_in_minutes": 60,
+          "auto_delete_interval_in_minutes": 7200
+        }
+      }
+    }
+  },
+  "/api/v1/settings/web-search-providers": {
+    "status": 200,
+    "body": {
+      "data": {
+        "name": "parallel",
+        "manifest": {
+          "type": "parallel",
+          "auth": {
+            "api_key": "[REDACTED]"
+          }
+        }
+      }
+    }
+  },
+  "/api/v1/settings/skills": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "name": "jupyter-notebook",
+          "manifest": {
+            "type": "git",
+            "name": "jupyter-notebook",
+            "url": "https://github.com/openai/skills",
+            "path": "skills/.curated/jupyter-notebook",
+            "ref": "main",
+            "description": "Perform data analysis in Jupyter notebooks — load data, compute, and visualize results."
+          }
+        },
+        {
+          "name": "mcp-builder",
+          "manifest": {
+            "type": "git",
+            "name": "mcp-builder",
+            "url": "https://github.com/anthropics/skills",
+            "path": "skills/mcp-builder",
+            "ref": "main",
+            "description": "Build Model Context Protocol (MCP) servers — tool definitions, transports, and packaging."
+          }
+        },
+        {
+          "name": "skill-creator",
+          "manifest": {
+            "type": "git",
+            "name": "skill-creator",
+            "url": "https://github.com/anthropics/skills",
+            "path": "skills/skill-creator",
+            "ref": "main",
+            "description": "Scaffold, refine, and package new Agent Skills, including SKILL.md structure and evaluation."
+          }
+        },
+        {
+          "name": "web-artifacts-builder",
+          "manifest": {
+            "type": "git",
+            "name": "web-artifacts-builder",
+            "url": "https://github.com/anthropics/skills",
+            "path": "skills/web-artifacts-builder",
+            "ref": "main",
+            "description": "Build self-contained web artifacts (HTML/JS/CSS) that render as interactive standalone pages."
+          }
+        },
+        {
+          "name": "wiki-architect",
+          "manifest": {
+            "type": "git",
+            "name": "wiki-architect",
+            "url": "https://github.com/microsoft/skills",
+            "path": ".github/plugins/deep-wiki/skills/wiki-architect",
+            "ref": "main",
+            "description": "Plan and structure a repository wiki / brief from a codebase (DeepWiki)."
+          }
+        },
+        {
+          "name": "wiki-qa",
+          "manifest": {
+            "type": "git",
+            "name": "wiki-qa",
+            "url": "https://github.com/microsoft/skills",
+            "path": ".github/plugins/deep-wiki/skills/wiki-qa",
+            "ref": "main",
+            "description": "Answer questions about a repository from its generated wiki (DeepWiki); companion to wiki-architect."
+          }
+        }
+      ]
+    }
+  },
+  "/api/v1/sandbox-environments": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "01m9k3y40zcegr18xx51a1ghch",
+          "name": "trueforge-sandbox-env",
+          "description": "",
+          "lifecycle_stage": "active",
+          "enabled": true,
+          "is_default": true,
+          "status": "ready",
+          "status_reason": null,
+          "manifest": {
+            "name": "trueforge-sandbox-env",
+            "resources": {
+              "cpu": 1,
+              "memory": 1,
+              "disk": 3
+            }
+          },
+          "created_by_subject": {
+            "subject_id": "trueforge-default",
+            "subject_type": "user",
+            "subject_display_name": "trueforge-default"
+          },
+          "created_at": "2026-12-11T17:55:38.655Z",
+          "updated_at": "2026-12-11T17:55:54.245Z"
+        }
+      ],
+      "pagination": {
+        "limit": 25
+      }
+    }
+  }
+}
