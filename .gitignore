@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 !infra/trueforge/hosted.env.example
+!Code/infra/trueforge/hosted.env.example
 *credentials*
 *.pem
 *.key
@@ -34,6 +35,8 @@ out/
 # Local runtime storage, data, backups & DB files
 data/*
 !data/.gitkeep
+Code/data/*
+!Code/data/.gitkeep
 backups/
 *.dump
 *.sqlite
@@ -45,13 +48,17 @@ backups/
 **/.DS_Store
 *.log
 !tests/process-0/logs/*.log
+!Code/tests/process-0/logs/*.log
 !project-evidence/**/*.log
+!Code/project-evidence/**/*.log
 
 # Private research inputs inside evidence if ever placed
 project-evidence/**/private-*
+Code/project-evidence/**/private-*
 
 # Stage 7 local demo credentials, runtime PIDs & packaged installers (never commit)
 .genesis-*.local
 .genesis-runtime/
 dist-packages/
 *.dmg
+*.mov

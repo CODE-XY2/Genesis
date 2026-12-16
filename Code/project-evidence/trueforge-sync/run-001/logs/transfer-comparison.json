@@ -1,0 +1,172 @@
+{
+  "transferredAt": "2026-12-12T10:24:35.644Z",
+  "sourceEndpoint": "http://127.0.0.1:8791",
+  "destinationEndpoint": "http://localhost:8790",
+  "available8790Models": [
+    "ollama-local/gemma-4-e-4b",
+    "ollama-local/qwen-3-5-4b",
+    "ollama-local/qwen-2-5-coder-7b",
+    "ollama-local/qwen-3-embedding-0-6b"
+  ],
+  "registered8790Mcps": [
+    "deepwiki",
+    "exa",
+    "github",
+    "linear",
+    "parallel-web",
+    "sentry"
+  ],
+  "agents": [
+    {
+      "name": "genesis",
+      "sourceId8791": "01m9mrp3x4k2hba6mwz4rh7xt7",
+      "destId8790": "01m9mwgy9y58zmxncsgx14cccg",
+      "modelName": "ollama-local/qwen-3-5-4b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    },
+    {
+      "name": "atlas",
+      "sourceId8791": "01m9mrp3xabdcmf7xmrpm08pv5",
+      "destId8790": "01m9mwgya6m3gxn2nnfsza0gwd",
+      "modelName": "ollama-local/qwen-3-5-4b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [
+        "parallel-web",
+        "exa"
+      ],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    },
+    {
+      "name": "hypatia",
+      "sourceId8791": "01m9mrp3xdmc2ar8p60e49yg5d",
+      "destId8790": "01m9mwgyab9w3jh28ebqx4543p",
+      "modelName": "ollama-local/qwen-3-5-4b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    },
+    {
+      "name": "archimedes",
+      "sourceId8791": "01m9mrp3xht34e3y1c4dagzzp7",
+      "destId8790": "01m9mwgyaewwxqzjz0nvydnc87",
+      "modelName": "ollama-local/qwen-3-5-4b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    },
+    {
+      "name": "newton",
+      "sourceId8791": "01m9mrp3xkdnnnvebg5tn0vph5",
+      "destId8790": "01m9mwgyagc3xy90d4ms82nw59",
+      "modelName": "ollama-local/qwen-2-5-coder-7b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    },
+    {
+      "name": "gauss",
+      "sourceId8791": "01m9mrp3xp5q0bz80w860ww5pb",
+      "destId8790": "01m9mwgyakd49ez87zg0cx4crr",
+      "modelName": "ollama-local/gemma-4-e-4b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    },
+    {
+      "name": "da-vinci",
+      "sourceId8791": "01m9mrp3xsep5bazjrgqd490g8",
+      "destId8790": "01m9mwgyap8zy6h9174vka49rj",
+      "modelName": "ollama-local/qwen-3-5-4b",
+      "maxCompletionTokens": 2048,
+      "iterationLimit": 8,
+      "dynamicSubAgentsEnabled": false,
+      "instructionsExactMatch": true,
+      "descriptionExactMatch": true,
+      "copiedMcps": [],
+      "omittedUnregisteredMcps": [
+        "genesis-mcp"
+      ]
+    }
+  ],
+  "final8790AgentCount": 8,
+  "final8790AgentsSummary": [
+    {
+      "id": "01m9mwgyap8zy6h9174vka49rj",
+      "name": "da-vinci",
+      "model": "ollama-local/qwen-3-5-4b"
+    },
+    {
+      "id": "01m9mwgyakd49ez87zg0cx4crr",
+      "name": "gauss",
+      "model": "ollama-local/gemma-4-e-4b"
+    },
+    {
+      "id": "01m9mwgyagc3xy90d4ms82nw59",
+      "name": "newton",
+      "model": "ollama-local/qwen-2-5-coder-7b"
+    },
+    {
+      "id": "01m9mwgyaewwxqzjz0nvydnc87",
+      "name": "archimedes",
+      "model": "ollama-local/qwen-3-5-4b"
+    },
+    {
+      "id": "01m9mwgyab9w3jh28ebqx4543p",
+      "name": "hypatia",
+      "model": "ollama-local/qwen-3-5-4b"
+    },
+    {
+      "id": "01m9mwgya6m3gxn2nnfsza0gwd",
+      "name": "atlas",
+      "model": "ollama-local/qwen-3-5-4b"
+    },
+    {
+      "id": "01m9mwgy9y58zmxncsgx14cccg",
+      "name": "genesis",
+      "model": "ollama-local/qwen-3-5-4b"
+    },
+    {
+      "id": "01m9kcack39jkjpt14g22y858x",
+      "name": "genesis-academic-research-mcp",
+      "model": "ollama-local/qwen-2-5-coder-7b"
+    }
+  ]
+}

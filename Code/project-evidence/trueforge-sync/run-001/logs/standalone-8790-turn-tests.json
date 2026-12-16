@@ -1,0 +1,65 @@
+[
+  {
+    "agent": "genesis",
+    "destId8790": "01m9mwgy9y58zmxncsgx14cccg",
+    "model": "ollama-local/qwen-3-5-4b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 9359,
+    "outputLength": 294
+  },
+  {
+    "agent": "atlas",
+    "destId8790": "01m9mwgya6m3gxn2nnfsza0gwd",
+    "model": "ollama-local/qwen-3-5-4b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 14158,
+    "outputLength": 608
+  },
+  {
+    "agent": "hypatia",
+    "destId8790": "01m9mwgyab9w3jh28ebqx4543p",
+    "model": "ollama-local/qwen-3-5-4b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 11294,
+    "outputLength": 844
+  },
+  {
+    "agent": "archimedes",
+    "destId8790": "01m9mwgyaewwxqzjz0nvydnc87",
+    "model": "ollama-local/qwen-3-5-4b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 7740,
+    "outputLength": 341
+  },
+  {
+    "agent": "newton",
+    "destId8790": "01m9mwgyagc3xy90d4ms82nw59",
+    "model": "ollama-local/qwen-2-5-coder-7b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 7162,
+    "outputLength": 358
+  },
+  {
+    "agent": "gauss",
+    "destId8790": "01m9mwgyakd49ez87zg0cx4crr",
+    "model": "ollama-local/gemma-4-e-4b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 11460,
+    "outputLength": 310
+  },
+  {
+    "agent": "da-vinci",
+    "destId8790": "01m9mwgyap8zy6h9174vka49rj",
+    "model": "ollama-local/qwen-3-5-4b",
+    "status": "done",
+    "schemaValid": true,
+    "elapsedMs": 9727,
+    "outputLength": 312
+  }
+]
